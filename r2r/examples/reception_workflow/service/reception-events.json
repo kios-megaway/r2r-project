@@ -1,0 +1,112 @@
+{
+  "schema_version": "r2r.workflow.v1",
+  "id": "managed_reception_events",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "visitor": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "visitor"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "visitor": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "completed",
+          "visitor_left"
+        ]
+      }
+    },
+    "required": [
+      "visitor",
+      "status"
+    ],
+    "additionalProperties": false
+  },
+  "events": {
+    "visitor_left": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  "steps": [
+    {
+      "id": "visit",
+      "type": "scope",
+      "timeout_s": 30,
+      "interrupt": {
+        "event": "visitor_left",
+        "correlation": {
+          "$ref": "input.visitor"
+        }
+      },
+      "steps": [
+        {
+          "id": "door",
+          "type": "call",
+          "capability": "open_door",
+          "inputs": {
+            "command": "press_door"
+          }
+        },
+        {
+          "id": "coffee",
+          "type": "call",
+          "capability": "make_coffee",
+          "inputs": {
+            "command": "make_coffee"
+          }
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "visitor": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "visitor_left"
+            ]
+          }
+        },
+        "required": [
+          "visitor",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": {
+        "visitor": {
+          "$ref": "input.visitor"
+        },
+        "status": "completed"
+      },
+      "on_interrupt": {
+        "steps": [],
+        "outputs": {
+          "visitor": {
+            "$ref": "input.visitor"
+          },
+          "status": "visitor_left"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "$ref": "steps.visit"
+  }
+}

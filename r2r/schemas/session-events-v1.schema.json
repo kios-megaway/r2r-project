@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R2R session_events response data",
+  "description": "Data inside r2r.api.response.v1. Cursors belong to one local session journal.",
+  "type": "object",
+  "required": [
+    "events",
+    "after",
+    "next_cursor",
+    "has_more",
+    "gap",
+    "first_cursor",
+    "total"
+  ],
+  "properties": {
+    "events": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "status",
+          "journal_cursor"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "journal_cursor": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "payload_omitted": {
+            "type": "boolean"
+          },
+          "payload_ref": {
+            "type": "object",
+            "required": [
+              "session_id",
+              "cursor"
+            ],
+            "properties": {
+              "session_id": {
+                "type": "string"
+              },
+              "cursor": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "after": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "next_cursor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "first_cursor": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "has_more": {
+      "type": "boolean"
+    },
+    "gap": {
+      "type": "boolean"
+    }
+  }
+}

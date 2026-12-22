@@ -1,0 +1,40 @@
+# ==============================================================================
+# Multinodes E2E: daemon configuration for B
+#
+# Difference with A: node_b.yaml (type=Quadruped), listening 7448,
+# Occupancy of your own socket and** active connection to A 7447**.
+#
+# Not dependent on grouping: Containers and multi-net environments are often not available, and therefore have been checked many times throughout history
+# "Two nodes can't see each other." Visible connect is more certain.
+# ==============================================================================
+
+node:
+  manifest_path: "node_b.yaml"
+  log_level: "info"
+
+network:
+  interface_ip: "127.0.0.1"
+  zenoh:
+    mode: "peer"
+    connect:
+      - "tcp/127.0.0.1:7447"
+    listen_port: 7448
+
+daemon:
+  socket_path: "/tmp/r2r_node_b.sock"
+
+tasks:
+  config_path: "test_multinode_e2e.yaml"
+
+collaboration:
+  bidding_window_ms: 800
+  stsa_weights:
+    latency: 0.3
+    energy: 0.2
+    semantic: 0.2
+    mobility: 0.2
+    reliability: 0.1
+
+extensions:
+  python_primitive_dir: "../primitives/python"
+  cpp_primitive_dir: "../primitives/cpp"

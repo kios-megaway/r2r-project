@@ -1,0 +1,189 @@
+--- a/io/zenoh-transport/src/common/pipeline.rs
++++ b/io/zenoh-transport/src/common/pipeline.rs
+@@ -55,6 +55,7 @@
+ struct StageInRefill {
+     n_ref_r: Receiver<()>,
+     s_ref_r: RingBufferReader<WBatch, RBLEN>,
++    active: Arc<AtomicBool>,
+ }
+ 
+ impl StageInRefill {
+@@ -63,11 +64,15 @@
+     }
+ 
+     fn wait(&self) -> bool {
+-        self.n_ref_r.recv().is_ok()
++        self.active.load(Ordering::Acquire)
++            && self.n_ref_r.recv().is_ok()
++            && self.active.load(Ordering::Acquire)
+     }
+ 
+     fn wait_deadline(&self, instant: Instant) -> bool {
+-        self.n_ref_r.recv_deadline(instant).is_ok()
++        self.active.load(Ordering::Acquire)
++            && self.n_ref_r.recv_deadline(instant).is_ok()
++            && self.active.load(Ordering::Acquire)
+     }
+ }
+ 
+@@ -473,6 +478,8 @@
+         config: TransmissionPipelineConf,
+         priority: &[TransportPriorityTx],
+     ) -> (TransmissionPipelineProducer, TransmissionPipelineConsumer) {
++        let active = Arc::new(AtomicBool::new(true));
++        let mut refill_wakes = vec![];
+         let mut stage_in = vec![];
+         let mut stage_out = vec![];
+ 
+@@ -501,6 +508,7 @@
+             // Create the channel for notifying that new batches are in the refill ring buffer
+             // This is a SPSC channel
+             let (n_ref_w, n_ref_r) = bounded(1);
++            refill_wakes.push(n_ref_w.clone());
+ 
+             // Create the refill ring buffer
+             // This is a SPSC ring buffer
+@@ -508,7 +516,7 @@
+             let current = Arc::new(Mutex::new(None));
+ 
+             stage_in.push(Mutex::new(StageIn {
+-                s_ref: StageInRefill { n_ref_r, s_ref_r },
++                s_ref: StageInRefill { n_ref_r, s_ref_r, active: active.clone() },
+                 s_out: StageInOut {
+                     n_out_w: n_out_w.clone(),
+                     s_out_w,
+@@ -531,13 +539,14 @@
+             });
+         }
+ 
+-        let active = Arc::new(AtomicBool::new(true));
+         let producer = TransmissionPipelineProducer {
+             stage_in: stage_in.into_boxed_slice().into(),
++            refill_wakes: refill_wakes.clone().into(),
+             active: active.clone(),
+             wait_before_drop: config.wait_before_drop,
+         };
+         let consumer = TransmissionPipelineConsumer {
++            refill_wakes: refill_wakes.into(),
+             stage_out: stage_out.into_boxed_slice(),
+             n_out_r,
+             active,
+@@ -551,6 +560,7 @@
+ pub(crate) struct TransmissionPipelineProducer {
+     // Each priority queue has its own Mutex
+     stage_in: Arc<[Mutex<StageIn>]>,
++    refill_wakes: Arc<[Sender<()>]>,
+     active: Arc<AtomicBool>,
+     wait_before_drop: Duration,
+ }
+@@ -573,6 +583,7 @@
+         };
+         // Lock the channel. We are the only one that will be writing on it.
+         let mut queue = zlock!(self.stage_in[idx]);
++        if !self.active.load(Ordering::Acquire) { return false; }
+         queue.push_network_message(&mut msg, priority, deadline_before_drop)
+     }
+ 
+@@ -586,11 +597,15 @@
+         };
+         // Lock the channel. We are the only one that will be writing on it.
+         let mut queue = zlock!(self.stage_in[priority]);
++        if !self.active.load(Ordering::Acquire) { return false; }
+         queue.push_transport_message(msg)
+     }
+ 
+     pub(crate) fn disable(&self) {
+-        self.active.store(false, Ordering::Relaxed);
++        self.active.store(false, Ordering::Release);
++        // A producer may hold stage_in while waiting for a refill. Wake it
++        // before acquiring that lock so link shutdown can break congestion.
++        for wake in self.refill_wakes.iter() { let _ = wake.try_send(()); }
+ 
+         // Acquire all the locks, in_guard first, out_guard later
+         // Use the same locking order as in drain to avoid deadlocks
+@@ -605,6 +620,7 @@
+ }
+ 
+ pub(crate) struct TransmissionPipelineConsumer {
++    refill_wakes: Arc<[Sender<()>]>,
+     // A single Mutex for all the priority queues
+     stage_out: Box<[StageOut]>,
+     n_out_r: Receiver<()>,
+@@ -643,6 +659,8 @@
+     }
+ 
+     pub(crate) fn drain(&mut self) -> Vec<(WBatch, usize)> {
++        self.active.store(false, Ordering::Release);
++        for wake in self.refill_wakes.iter() { let _ = wake.try_send(()); }
+         // Drain the remaining batches
+         let mut batches = vec![];
+ 
+@@ -996,6 +1014,41 @@
+     }
+ 
+     #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
++    async fn r2r_disable_unblocks_congested_control_producer() -> ZResult<()> {
++        let priority = TransportPriorityTx::make(Bits::from(TransportSn::MAX))?;
++        let (producer, _consumer) = TransmissionPipeline::make(CONFIG_NOT_STREAMED, &[priority]);
++        let payload = ZBuf::from(vec![0_u8; (BatchSize::MAX / 2) as usize]);
++        let message: NetworkMessage = Push {
++            wire_expr: "shutdown/test".into(),
++            ext_qos: ext::QoSType::new(Priority::Control, CongestionControl::Block, false),
++            ext_tstamp: None, ext_nodeid: ext::NodeIdType::default(),
++            payload: PushBody::Put(Put {
++                timestamp: None, encoding: Encoding::default(), ext_sinfo: None,
++                #[cfg(feature = "shared-memory")] ext_shm: None,
++                ext_attachment: None, ext_unknown: vec![], payload,
++            }),
++        }.into();
++        let writer = producer.clone();
++        let pushed = Arc::new(AtomicUsize::new(0));
++        let observed = pushed.clone();
++        let handle = task::spawn_blocking(move || {
++            for _ in 0..4 {
++                if !writer.push_network_message(message.clone()) { return; }
++                observed.fetch_add(1, Ordering::Release);
++            }
++            panic!("producer should have blocked on the undrained queue");
++        });
++        timeout(Duration::from_secs(2), async {
++            while pushed.load(Ordering::Acquire) == 0 { task::yield_now().await; }
++        }).await?;
++        tokio::time::sleep(Duration::from_millis(20)).await;
++        assert!(!handle.is_finished());
++        timeout(Duration::from_secs(2), task::spawn_blocking(move || producer.disable())).await??;
++        timeout(Duration::from_secs(2), handle).await??;
++        Ok(())
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+     #[ignore]
+     async fn tx_pipeline_thr() {
+         // Queue
+--- a/io/zenoh-transport/src/unicast/universal/transport.rs
++++ b/io/zenoh-transport/src/unicast/universal/transport.rs
+@@ -132,6 +132,11 @@
+         let mut a_guard = self.get_alive().await;
+         *a_guard = false;
+ 
++        // Routing callbacks may hold the routing write lock while a control
++        // publication waits for this peer. Release producers before callbacks.
++        let pipelines: Vec<_> = zread!(self.links).iter().map(|l| l.pipeline.clone()).collect();
++        for pipeline in pipelines { pipeline.disable(); }
++
+         // Notify the callback that we are going to close the transport
+         let callback = zwrite!(self.callback).take();
+         if let Some(cb) = callback.as_ref() {
+@@ -165,6 +170,12 @@
+             Transport,
+             Link(Box<TransportLinkUnicastUniversal>),
+         }
++
++        let pipeline = {
++            let links = zread!(self.links);
++            zlinkindex!(links, link).map(|index| links[index].pipeline.clone())
++        };
++        if let Some(pipeline) = pipeline { pipeline.disable(); }
+ 
+         // Try to remove the link
+         let target = {

@@ -1,0 +1,33 @@
+# The definition of a migration_demo task. The two tasks verify the two chains of migration:
+#   Hello — Default Environment (Perfect library, distribution package with Python)
+#   stats - Named Environment Compute (dependent on Numpy, authenticating third-party package migration)
+tasks:
+  # 1 Default environmental self-check: Move and run it, read the log host name becomes the target, and the time is now.
+  - id: "hello"
+    name: "默认环境自检"
+    type: "graph"
+    roles:
+      - id: "node"
+        requirements:
+          type: "Humanoid"
+    steps:
+      - step_id: "hi"
+        role: "node"
+        action: "R2R.Demo.Hello"
+        params:
+          who: "migration"
+
+  # 2 Named Environment + Third Party Package: After migration, run it, and calculates a Numpy result that proves reliance on being fully relocated.
+  - id: "stats"
+    name: "命名环境 numpy 统计"
+    type: "graph"
+    roles:
+      - id: "node"
+        requirements:
+          type: "Humanoid"
+    steps:
+      - step_id: "compute"
+        role: "node"
+        action: "R2R.Demo.Stats"
+        params:
+          values: [2, 4, 4, 4, 5, 5, 7, 9]   # 教科书例子：均值 5、标准差 2

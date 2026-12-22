@@ -1,0 +1,31 @@
+# Independent development workspace; data and token save to .runtime/, do not expose WebSocket to the public network.
+node:
+  manifest_path: manifest.yaml
+  log_level: info
+network:
+  interface_ip: 127.0.0.1
+  zenoh:
+    mode: peer
+    connect: []
+    listen_port: 17448
+  visualization:
+    port: 31929
+collaboration:
+  bidding_window_ms: 100
+  silent_threshold: 0.0
+  safety: {min_battery_soc: 0.0}
+tasks:
+  config_path: tasks.yaml
+  journal_dir: ../.runtime/sessions
+extensions:
+  python_primitive_dir: ../primitives/python
+  worker_pool_size: 2 # 推理服务 + 内置 TaskService 各占一个 Worker
+  worker_pool_min: 2
+  worker_pool_max: 2
+security:
+  local_auth: true
+
+time_sync:
+  enabled: false
+daemon:
+  socket_path: /tmp/r2r_multi_algorithm_workspace.sock

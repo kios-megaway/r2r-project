@@ -1,0 +1,32 @@
+# pub/sub end-to-end authentication configuration (source tree, single node to cover the real Worker+Zenoh full link).
+# The publisher and the subscriber are the two permanent languages, which are sent down by execute_task and docked by freedom topic.
+node:
+  manifest_path: "pubsub_test_manifest.yaml"
+  log_level: "info"
+
+network:
+  interface_ip: "127.0.0.1"
+  zenoh:
+    mode: "peer"
+    connect: []
+    listen_port: 7447
+  visualization:
+    port: 30928
+
+collaboration:
+  bidding_window_ms: 500
+  silent_threshold: 0.1
+
+tasks:
+  config_path: "pubsub_test_tasks.yaml"
+
+time_sync:
+  enabled: false
+
+extensions:
+  python_primitive_dir: "../primitives/python"
+  cpp_primitive_dir: "../primitives/cpp"
+  worker_pool_size: 4
+
+daemon:
+  socket_path: "/tmp/r2r_pubsub_test.sock"

@@ -1,0 +1,23 @@
+# ==============================================================================
+# Dead Worker Recovery Return Test Job Definition
+#
+# Used by run_e2e_kill_worker.sh. With the least-intended primitive (Math.Add):
+# This test is about process pool dispatches, not the primitive itself, and the task should be completed as soon as possible.
+# There are multiple rounds of the daemon life cycle.
+# ==============================================================================
+
+tasks:
+  - id: "kill_worker_probe"
+    name: "Dead Worker Recycling Probe"
+    type: "graph"
+    roles:
+      - id: "worker"
+        requirements:
+          type: "Humanoid"
+    steps:
+      - step_id: "add"
+        role: "worker"
+        action: "R2R.Math.Add"
+        params:
+          a: 2
+          b: 3

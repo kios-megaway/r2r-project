@@ -1,0 +1,71 @@
+# Retains an example of the time cycle in execute(); the action is still a simulated double and does not drive hardware.
+# Visible launch of P0 is a business record; robots and models are still testing doubles.
+# The Resident Coordinator + Request/Result Stream test client.
+# Resource READY is treated separately from the results of the single operation, as detailed in README.md.
+tasks:
+  - id: manual_resident_business_demo
+    type: graph
+    steps:
+      - step_id: camera
+        action: R2R.Test.CameraStream
+        background: true
+        params:
+          evidence_dir: /tmp/r2r-resident-camera
+        outputs:
+          frames: camera_frames
+      - step_id: pick
+        action: R2R.Test.ManualResidentAction
+        background: true
+        params:
+          channel: demo
+          evidence_dir: /tmp/r2r-resident
+          load_ms: 1200
+      - step_id: verify
+        action: R2R.VLM.ResidentMilestone
+        background: true
+        inputs:
+          image: camera_frames
+        params:
+          channel: demo
+          milestone:
+            criteria:
+              - id: held
+                description: The requested object is visibly held; uncertainty must not pass
+            observation:
+              settle_ms: 100
+              timeout_ms: 2500
+              max_age_ms: 1000
+            evaluator:
+              timeout_ms: 3000
+      - step_id: pack
+        action: R2R.Test.ManualResidentAction
+        background: true
+        params:
+          channel: demo
+          evidence_dir: /tmp/r2r-resident
+          load_ms: 2000
+      - step_id: coordinator
+        action: R2R.Core.OperationPipeline
+        background: true
+        params:
+          channel: demo
+          record_business: true
+          steps:
+            - step_id: pick
+              milestone: verify
+            - pack
+          ready_timeout_ms: 10000
+          operation_timeout_ms: 8000
+        inputs:
+          requests: operation_requests
+        outputs:
+          results: operation_results
+      - step_id: client
+        action: R2R.Test.OperationClient
+        inputs:
+          results: operation_results
+        outputs:
+          requests: operation_requests
+        params:
+          evidence_dir: /tmp/r2r-resident
+          case: action_fail

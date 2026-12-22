@@ -1,0 +1,42 @@
+# ==============================================================================
+# Multinodes E2E: daemon configuration for Node A
+#
+# Three places, unlike the single node configuration, are exactly what "two daemons running together" need to open up:
+#   Node, node.
+#   I'm sorry, I'm sorry, I'm sorry, I'm sorry, I'm sorry, but I'm sorry, I'm sorry, I'm sorry, but I'm sorry.
+#   One each, or the second one won't be taken.
+#
+# A only listens and does not actively connect; one-way connections are sufficient (see e2e_node_b.yaml).
+# Two-way Zenoh Peer session, neither of which needs to match the address of each other.
+# ==============================================================================
+
+node:
+  manifest_path: "node_a.yaml"
+  log_level: "info"
+
+network:
+  interface_ip: "127.0.0.1"
+  zenoh:
+    mode: "peer"
+    connect: []
+    listen_port: 7447
+
+daemon:
+  socket_path: "/tmp/r2r_node_a.sock"
+
+tasks:
+  config_path: "test_multinode_e2e.yaml"
+
+collaboration:
+  # Loose the bid window: Cross-node bids are made via the network, and B's response at default values may not be forthcoming
+  bidding_window_ms: 800
+  stsa_weights:
+    latency: 0.3
+    energy: 0.2
+    semantic: 0.2
+    mobility: 0.2
+    reliability: 0.1
+
+extensions:
+  python_primitive_dir: "../primitives/python"
+  cpp_primitive_dir: "../primitives/cpp"

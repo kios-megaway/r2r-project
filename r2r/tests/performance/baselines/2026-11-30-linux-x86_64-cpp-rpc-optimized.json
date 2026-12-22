@@ -1,0 +1,4757 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "status": "passed",
+  "goal_met": false,
+  "source_head": "b24c68e1b8b11e623cef6457cf0d6d68c20c5be4",
+  "source_state": "modified worktree; borrowed Topic CDR and negotiated native RPC/local IPC",
+  "scope": "C++ SDK application APIs; same-host separate processes; no Daemon task dispatch",
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "cpu_model": "Intel(R) Core(TM) i9-14900HX",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "ros_distro": "humble",
+    "ros_packages": {
+      "rmw_fastrtps_cpp": "6.2.11",
+      "rclcpp_action": "16.0.21",
+      "rclcpp": "16.0.21",
+      "rmw_dds_common": "1.6.0",
+      "rmw_cyclonedds_cpp": "1.3.5"
+    },
+    "zenoh_runtime": "upstream defaults"
+  },
+  "binary": {
+    "path": "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/communication_benchmark",
+    "sha256": "d0b7ab13b7e5ad0d2e4ca0377a42469a6c92c57b77da37a62506b1ab7bce2fcb",
+    "linked_libraries": "linux-vdso.so.1 (0x00007ffd595f8000)\n\tlibrclcpp_action.so => /opt/ros/humble/lib/librclcpp_action.so (0x00007e7bcde19000)\n\tlibstd_msgs__rosidl_typesupport_cpp.so => /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_cpp.so (0x00007e7bcde0e000)\n\tlibr2r_benchmark_interfaces__rosidl_typesupport_cpp.so => ${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/libr2r_benchmark_interfaces__rosidl_typesupport_cpp.so (0x00007e7bcde06000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007e7bcd800000)\n\tlibr2r_core.so => ${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/runtime-build/lib/libr2r_core.so (0x00007e7bcd000000)\n\tlibzenohc.so => ${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/runtime-build/lib/libzenohc.so (0x00007e7bcc000000)\n\tlibrclcpp.so => /opt/ros/humble/lib/librclcpp.so (0x00007e7bcbe09000)\n\tliblibstatistics_collector.so => /opt/ros/humble/lib/liblibstatistics_collector.so (0x00007e7bcddd7000)\n\tlibstatistics_msgs__rosidl_typesupport_cpp.so => /opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_cpp.so (0x00007e7bcddd0000)\n\tlibrcl_action.so => /opt/ros/humble/lib/librcl_action.so (0x00007e7bcddbd000)\n\tlibrcl.so => /opt/ros/humble/lib/librcl.so (0x00007e7bcdd7f000)\n\tlibtracetools.so => /opt/ros/humble/lib/libtracetools.so (0x00007e7bcdd7a000)\n\tlibrmw_implementation.so => /opt/ros/humble/lib/librmw_implementation.so (0x00007e7bcdd6d000)\n\tlibspdlog.so.1 => /lib/x86_64-linux-gnu/libspdlog.so.1 (0x00007e7bcdcf2000)\n\tlibfmt.so.8 => /lib/x86_64-linux-gnu/libfmt.so.8 (0x00007e7bcdccf000)\n\tlibrmw.so => /opt/ros/humble/lib/librmw.so (0x00007e7bcdcc3000)\n\tlibrcutils.so => /opt/ros/humble/lib/librcutils.so (0x00007e7bcdcab000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007e7bcba00000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007e7bcdc8b000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007e7bcb600000)\n\tlibrosidl_typesupport_cpp.so => /opt/ros/humble/lib/librosidl_typesupport_cpp.so (0x00007e7bcdc83000)\n\tlibaction_msgs__rosidl_typesupport_cpp.so => /opt/ros/humble/lib/libaction_msgs__rosidl_typesupport_cpp.so (0x00007e7bcdc7d000)\n\tlibr2r_proto.so => ${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/runtime-build/lib/libr2r_proto.so (0x00007e7bccfba000)\n\tlibyaml-cpp.so.0.7 => /lib/x86_64-linux-gnu/libyaml-cpp.so.0.7 (0x00007e7bccf7b000)\n\tlibsqlite3.so.0 => /lib/x86_64-linux-gnu/libsqlite3.so.0 (0x00007e7bcbcbc000)\n\tlibwebsockets.so.16 => /lib/x86_64-linux-gnu/libwebsockets.so.16 (0x00007e7bcbc56000)\n\tlibprotobuf.so.23 => /lib/x86_64-linux-gnu/libprotobuf.so.23 (0x00007e7bcb200000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007e7bcb919000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007e7bcdfb7000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007e7bcdc76000)\n\tlibrt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007e7bcdc71000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007e7bcdc6c000)\n\tlibrcl_yaml_param_parser.so => /opt/ros/humble/lib/librcl_yaml_param_parser.so (0x00007e7bcdc5e000)\n\tlibrosgraph_msgs__rosidl_typesupport_cpp.so => /opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_cpp.so (0x00007e7bcdc58000)\n\tlibament_index_cpp.so => /opt/ros/humble/lib/libament_index_cpp.so (0x00007e7bcdc4d000)\n\tlibrcl_logging_interface.so => /opt/ros/humble/lib/librcl_logging_interface.so (0x00007e7bcdc48000)\n\tlibrcl_interfaces__rosidl_typesupport_cpp.so => /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_cpp.so (0x00007e7bcd7f5000)\n\tlibrcpputils.so => /opt/ros/humble/lib/librcpputils.so (0x00007e7bcd7e7000)\n\tlibrcl_logging_spdlog.so => /opt/ros/humble/lib/librcl_logging_spdlog.so (0x00007e7bcd7df000)\n\tlibrcl_interfaces__rosidl_typesupport_c.so => /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_c.so (0x00007e7bcd7d6000)\n\tlibrcl_interfaces__rosidl_generator_c.so => /opt/ros/humble/lib/librcl_interfaces__rosidl_generator_c.so (0x00007e7bccf5f000)\n\tlibrosidl_runtime_c.so => /opt/ros/humble/lib/librosidl_runtime_c.so (0x00007e7bcd7cb000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007e7bcb874000)\n\tlibev.so.4 => /lib/x86_64-linux-gnu/libev.so.4 (0x00007e7bccf4d000)\n\tlibuv.so.1 => /lib/x86_64-linux-gnu/libuv.so.1 (0x00007e7bcb842000)\n\tlibcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007e7bcbc4b000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007e7bcbc2f000)\n\tlibyaml.so => /opt/ros/humble/lib/libyaml.so (0x00007e7bcb5de000)\n\tlibrosidl_typesupport_c.so => /opt/ros/humble/lib/librosidl_typesupport_c.so (0x00007e7bccf47000)\n\tlibbuiltin_interfaces__rosidl_generator_c.so => /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_generator_c.so (0x00007e7bcb83d000)"
+  },
+  "source_sha256": {
+    "tests/performance/cpp/benchmark_host.hpp": "b3478d88bfdb937a30626b467551145d1d17b76bbaa77335d3a1bea2217d0067",
+    "tests/performance/cpp/CMakeLists.txt": "ec5fd7846cb33fdea27bc288519cff0160e2dd2120466bc38d4ff58951324884",
+    "tests/performance/cpp/package.xml": "78e2d6d0f1cc5d3c88192f5b45fbb6337259a91fdc44f1a301c1e2ade09b4c0d",
+    "tests/performance/cpp/communication_benchmark.cpp": "3e576e8a65e1feb57d27ca9caccef11062c8104fd6d006a1679f6ca6281c03ed",
+    "tests/performance/cpp/srv/Echo.srv": "51358522bf9b016762bc11a9c9c9f9c7fb693cca67f3609fd65f5ff8ea9faa25",
+    "tests/performance/cpp/action/Run.action": "719acd27f8778154e6800b8cc5e0cf84d84ddb424949b7b4848a60281f9363e9",
+    "tests/performance/run_cpp_baseline.py": "75e4e520a3b4b1282cbb6bb6a07124b72451bb8f87777563b603c2b4fc80342b",
+    "cpp_sdk/include/r2r/arbitration.hpp": "99e12a74451b574697abdfd2a86511b2e0e8b77e0dce5ce293ff91d30e85740d",
+    "cpp_sdk/include/r2r/primitive.hpp": "b592b5f9ff6d52a39c2ebdf5010548f7eae2372e071696fb531157c8b6e4b49a",
+    "cpp_sdk/include/r2r/device_lease.hpp": "efe9b1a871969e373cbd53df257822e0014d37c9d680b4f8dca0936718a9b4a3",
+    "cpp_sdk/include/r2r/memory.hpp": "4449dd09713601001a830a9db9dadcaa17305d2464804f5bba8347f159fa4178",
+    "cpp_sdk/include/r2r/primitive_abi.h": "2e4de2406b7d6517cc4fa845601bfb3efad4de496c7e541a9765ebd87d6cdf5d",
+    "cpp_sdk/include/r2r/ros.hpp": "5e9991ef5f228c9f9e2211783d3173bb8e89c16c5fd8a9553401650576356acd",
+    "cpp_sdk/include/r2r/testing.hpp": "a6ca1ac3cda76b1b52fdc4f41e4a54d6a95ea639195cc13c941b271a47b219c7",
+    "cpp_sdk/include/r2r/resources.hpp": "4bb51a9f6441c2ff307f8df0b84754b927fa703841ba27b2a6302866f7755a31",
+    "cpp_sdk/include/r2r/detail/json_size.hpp": "73d3ef5c3c2658ab187bcc9af84f3a4c8a32f7200878cd35f4f0118d7c0a175e",
+    "cpp_sdk/include/r2r/detail/topic_value.hpp": "0de75e90535caf24dbe3b1ee8e52c6cb1535422c7cfbb4777b12c7c468fb148a",
+    "r2r_core/include/r2r/types.hpp": "67bc180b41e26b9ed970a1e78549c725152a52fc1daf0d1b543bc4098f96ce1c",
+    "r2r_core/include/r2r/system.hpp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r2r_core/include/r2r/collab/task_scheduler.hpp": "a662bc3adad42bd7a26a7fa8b36548611a5a8e575ffeef02bb9c411e85136d55",
+    "r2r_core/include/r2r/collab/foreach_plan.hpp": "2e5e8899b8e1946d0faa81ae887bc0f152fb17595c8df3007d0e6ff097079a66",
+    "r2r_core/include/r2r/collab/milestone_plan.hpp": "e2bce882943b3cfd8279c1304c84589fc14de108e6f477726b9b0f6502f8361f",
+    "r2r_core/include/r2r/collab/session_debugger.hpp": "0f7dcbef5ec75767610bdfaee83933e4aa15b98bd5426c11435323deeb2749ce",
+    "r2r_core/include/r2r/collab/task_goal.hpp": "f77c2b4fcb2e71d595a53233ef1dee0f1aa9df531148c6fe6b1dbf0c1e465b88",
+    "r2r_core/include/r2r/collab/device_authority.hpp": "6f2ca7f4ec3b1c92ef7a0500bbf130033a531b37df7510c38af9d476e41a8301",
+    "r2r_core/include/r2r/collab/task_journal.hpp": "960a7337b09380b4c5f70a4148545703f20faec42cdf3ac6653b19245016e47b",
+    "r2r_core/include/r2r/collab/flow_asset.hpp": "1619fb44f6fd24aaf3ae54d604d2c6fe1a98220ef8287791b21c0ff4ea618423",
+    "r2r_core/include/r2r/collab/task_composition.hpp": "3a1bda21e2ff80145061f244918e506c7ee082de510c952df0cb33f09ee8bd3c",
+    "r2r_core/include/r2r/collab/task_data.hpp": "c73aeb0a2a942eb9a722eff6bac30fe0ade42803a032adb2f3baaa5d31861c9b",
+    "r2r_core/include/r2r/collab/task_control.hpp": "2dfdfa73960424f98e3560aaab26263ebf8a53d97918c6d0b5a584dfcbccc596",
+    "r2r_core/include/r2r/collab/conversation.hpp": "fc5fb76b03226b6ce8a587fa6426792d82d1b96684d53f58bdfa04cbc93b16d6",
+    "r2r_core/include/r2r/collab/task_registry.hpp": "d261c553fff8e528a87ae3a869ffd8ab2f3ecaa76a781c42e5bd9913ae16a85a",
+    "r2r_core/include/r2r/collab/scheduler_policy.hpp": "21572e2d9b2282146eaa8c16c6afaccd23d6f3236b1aeab07c330a2625f5f356",
+    "r2r_core/include/r2r/collab/task_event.hpp": "200a2025619052adc127965bb8085f12da5d1e6f6d35a565f806330e1b32f047",
+    "r2r_core/include/r2r/collab/stsa_bidder.hpp": "a81e8c3e99f67c46c9feeb995a0236009f683f36bc3b8c85bc55ce2b3f5528a0",
+    "r2r_core/include/r2r/collab/stream_capture.hpp": "f70171743a00d8aa61e883274b9f57fc8418d17f4906bac59318b926d5e5564a",
+    "r2r_core/include/r2r/collab/task_arbitration.hpp": "b07e7bc2a97531f0d6ccd6f3cb4a58d35d4e12a06698bfbf65cd49d8ed1f1085",
+    "r2r_core/include/r2r/collab/operation_observation.hpp": "ec284686f84b4a387227b16228fe1580ca547b3f57f0cedeb6b46136c997671e",
+    "r2r_core/include/r2r/collab/collaboration_manager.hpp": "9dc76240d8bd53fe80626ebbc76eaca5ba563ff43d280d0473517f5e977554a6",
+    "r2r_core/include/r2r/collab/task_config_enhancer.hpp": "b27a7221a583d9f46111e77af08dd7ee6bc9d8ca7990e3edb7329ac69df502b2",
+    "r2r_core/include/r2r/collab/plan_validator.hpp": "62632495da5c769a54db5cd29b59f283872515418251a1ad91f26ef13fdf4649",
+    "r2r_core/include/r2r/collab/policies/stsa_policy.hpp": "590e467b147c44464ceca13e9a344e173e1aaa907d755c1db94fa2c329b884c3",
+    "r2r_core/include/r2r/semantic/crdt_graph.hpp": "d0ad733bfa93dd68547a33a8deec04eb411bcbbbd81fa06d56800084f7ffdc3e",
+    "r2r_core/include/r2r/transport/stream_sha256.hpp": "16a7874c8e65c48f0aea6dba681d3b14c5fd7a394af0036cbee1c0f82fd7220c",
+    "r2r_core/include/r2r/transport/file_commit.hpp": "6c48b389ff3ffba7ea45d5fd92259d19cc1df2d6b53a9c8d1d8aed031cba8495",
+    "r2r_core/include/r2r/transport/zenoh_transport.hpp": "8865d54089f4798524dbd5744b17237096dacb33cefbb9baf56c795ffb0665cc",
+    "r2r_core/include/r2r/transport/websocket_transport.hpp": "24c65bcca7178100103f13a6ead45964be01c0f8b63915e13d4263f12adf2d77",
+    "r2r_core/include/r2r/transport/transport_manager.hpp": "538a0d11941956d0508e6a1c163f2aaa705bd5c3e33ee55c59e71f34303a52f2",
+    "r2r_core/include/r2r/transport/transport_layer.hpp": "a7ead5dfe4ba0e4dc346f06aa538dbc591697700966e2d94c7988edcccaaff5c",
+    "r2r_core/include/r2r/transport/grpc_transport.hpp": "fec6f6cda9f9efeac5830cad654ebb72ce2e2551407b31b8cebed41ba8bf58d8",
+    "r2r_core/include/r2r/transport/stream_transport.hpp": "4e54506acd0c517fb284efc45bccec2da88f8c8cb4f8b05f038a5d0cdaeebc2c",
+    "r2r_core/include/r2r/transport/blob_transfer.hpp": "f088b7884199957855300c4115486f84dbf9318de706443d2085183e9f8d477b",
+    "r2r_core/include/r2r/transport/link_metrics.hpp": "894d7b673e8e660c3f5f7eea6aa1b3ad49d091feaac780eb13315fe388c0fd49",
+    "r2r_core/include/r2r/transport/file_transfer_registry.hpp": "97e1cb9f1cd66349dc422a5035161eb095a2fcb4d1520e18fb875d95ba33095b",
+    "r2r_core/include/r2r/python/py_wrappers.hpp": "7167d26c5293f2bbce3439cd42781ca215a833f408a5a07fa08466f8503b9b18",
+    "r2r_core/include/r2r/core/rpc_execution.hpp": "45fc7990c2499517ef8dfe3364f197f35367f73daf433f0938e44f4e66c53c43",
+    "r2r_core/include/r2r/core/crypto.hpp": "0c9dfdf6125f34bce8599dba32a2e38e6522dae490c97a475c64ca0bf23a9654",
+    "r2r_core/include/r2r/core/worker_zenoh_module.hpp": "4ed036382c901f35490691960aefe7e959fd7dd9015e70f51c2e9bc32bd6875f",
+    "r2r_core/include/r2r/core/shm_ring_buffer.hpp": "f0e4adbc978502896f56fcadd6df8292f67ea622e6dbcb778a5fcd231937bd83",
+    "r2r_core/include/r2r/core/r2r_context.hpp": "874707309f66088a8e72c82f217bba78f65453687b2768c538bc4a67e97c037b",
+    "r2r_core/include/r2r/core/primitive_registry.hpp": "e0d4cf375f7bab09124586ee570ad1967ee36b5d0d350e79990cb872b598b5dd",
+    "r2r_core/include/r2r/core/daemon_server.hpp": "24a30882dba351b7ddf3d8518a0e536746c960ddd5b42090e8a660e4ea08949b",
+    "r2r_core/include/r2r/core/config_loader.hpp": "3fc1590656ac189737077a551ef6ab078d98cfea237c883ffb70b2582d3e7e52",
+    "r2r_core/include/r2r/core/signal_router.hpp": "c4d435e1ef96a701ebb0b97999c407cdf8f1ca1e3420387544c3515434de6040",
+    "r2r_core/include/r2r/core/websocket_server.hpp": "2b7e6ed37e5c891b83ffd0b01c579e31129ce7621cabfea9b15616c568b4899a",
+    "r2r_core/include/r2r/core/robot_model.hpp": "75e16e56c2b307230962478768e3a938938c19cb2722a6c388026facff23149f",
+    "r2r_core/include/r2r/core/native_message_codec.hpp": "c97151a415528844fe54bd2a67be796ea3626a8324a2ff83234325e1228fdbcf",
+    "r2r_core/include/r2r/core/signal_compiler.hpp": "199da0ad1f36590a03caf16a0f28289206c17fb9643e0bca727803027ec6a773",
+    "r2r_core/include/r2r/core/memory_client.hpp": "e647dc2d2afc02e5684190d2e74032ec3c863e7bb34ac8ee3b590458705d5bd0",
+    "r2r_core/include/r2r/core/manifest_parser.hpp": "f00a4600984e77673e7681a41e531fdfb18182d8db2b8b56ce0d7633763f6bdc",
+    "r2r_core/include/r2r/core/system_signals.hpp": "9526f443cb689d2b5e7d512f88eeb83c3374c675f6fba9e90c256c4056dd2306",
+    "r2r_core/include/r2r/core/worker_cpu_affinity.hpp": "459feb1e415b3d1bdfe46e3a18d0d8194367b38358c23e0c62a63c20637f2771",
+    "r2r_core/include/r2r/core/workflow_service.hpp": "f914dc0dd9509e7daeebd1b8c9b03950df20013fb3ace604ae156496215e7fe9",
+    "r2r_core/include/r2r/core/python_process_pool.hpp": "ef28e7b3457021900e8dec655bbdd136586caaedf14f6f70adc44bc8400f0fdc",
+    "r2r_core/include/r2r/core/signal_statistics.hpp": "b5f35d6e06c7b8eabf19da3f5e7f541d9957a7de0a6fa690141067d679507213",
+    "r2r_core/include/r2r/core/worker_pipe_codec.hpp": "868758737988bcf34b554c79d2edf57d765c050baab6edaafe9836074d4ad771",
+    "r2r_core/include/r2r/core/capture_wire.hpp": "da659046beb58ae963f220601a6bc6216f2cd061647641b6e4eccfd91cc8130d",
+    "r2r_core/include/r2r/core/local_rpc_transport.hpp": "2bd8404dae99e77f18bd6f69ae39f312cd707e4eccebfd8f3ac668b3ca0e2c56",
+    "r2r_core/include/r2r/core/native_rpc.hpp": "4288d47a7edba6c693522fff7e392b9849471162b4f25682ac42fe03df5ed814",
+    "r2r_core/include/r2r/core/daemon_protocol.hpp": "212f03f86b3634c8eb0161aee8865490d50ebcc4fa06c9fef5a6b61393a3a3d9",
+    "r2r_core/include/r2r/core/resource_store.hpp": "1954be7d5a861cf1ef65370f4ffe959cb35c7def037cda925b8398bee5ae1047",
+    "r2r_core/include/r2r/core/python_primitive_adapter.hpp": "0ceb4ede5c3ebdf616cbd4fa1f02e37ec2b6572e6bc80d1b85da855bf09e4c67",
+    "r2r_core/include/r2r/core/primitives.hpp": "410c5668f2e357a72e49a1354a041723b6774018f04c455375fae482d95c8983",
+    "r2r_core/include/r2r/core/primitive_spec.hpp": "5f44d70b8cda756a07303860e59e6f408e0cede15faebd28b335fc3f00e5f52a",
+    "r2r_core/include/r2r/core/runtime_resources.hpp": "10f7320218c16a187a409a25e3c9ecb315cfab16e92cad2dbefdd8459e559363",
+    "r2r_core/include/r2r/core/time_manager.hpp": "75c6e824055daf494f435d3a4034a82df5261970190c3442d9620afe155e0520",
+    "r2r_core/include/r2r/core/request_contract.hpp": "72823b9d6c763c73e6fc755ece82d849d9728b798a6465eba0940b364af4596f",
+    "r2r_core/include/r2r/core/native_rpc_codec.hpp": "3858fd9c7cbda12b80ef4e2241fb543a17fd86ad205e6ce46eb82a11b374b27c",
+    "r2r_core/include/r2r/core/auth_manager.hpp": "63f6d08b2759f5f143c7e7735d0862abb515d7df33a91e3b44add62d3e449429",
+    "r2r_core/include/r2r/core/time_barrier.hpp": "0669af3c19ff9d7298b3099b6cb1aa3a17735c28838b9961e3fbd1abdd854259",
+    "r2r_core/include/r2r/core/worker_time.hpp": "95b8c6e4b685ef9244541c5211798b99022cd03357bad256dfc179533bd95e60",
+    "r2r_core/include/r2r/core/primitive_catalog.hpp": "703ec41dfff8469e8fb9572ac9de269b5cc7bcb486ddce15d9942cc55027d4ea",
+    "r2r_core/include/r2r/core/thread_pool.hpp": "0212ada0d90d6ea44bf0f92db97bfb2a9fd1069e5da5f50835a8b02aa0d6e70b",
+    "r2r_core/include/r2r/core/worker_zenoh_bridge.hpp": "0e6b6dbcd75812bb6b49d22a7cac670bf631669d6dbb93575f3727163277d695",
+    "r2r_core/include/r2r/core/worker_cancel.hpp": "24c9826366ef822157ec932387a81c47ba97dd9717695ce7c1724851677154af",
+    "r2r_core/include/r2r/core/signal_wire.hpp": "118bd274e4d714c643aae130cdd3bada0cf764e2a3b1fc14f7f605b43587afe2",
+    "r2r_core/include/r2r/core/msg_types.hpp": "f35aad87dd5a709aa4860e3459e732363701742da200b306fb948a0635b605b4",
+    "r2r_core/include/r2r/core/worker_run_loop.hpp": "6c4e46dd5451a48c93efa09ee23f3e5e42915f0f1199395273126e6a0c1aae86",
+    "r2r_core/include/r2r/core/signal_waiter.hpp": "83ba61df6680f66fafa2c5a453e2f49a86347cf1aa090b91e7acc3188719af43",
+    "r2r_core/include/r2r/core/shm_signal_queue.hpp": "72024c14532fb49a915d2b2499e03fcb11c7ebeafdeee220cf1420f994348e72",
+    "r2r_core/include/r2r/core/plugin_loader.hpp": "89b8e92c2ad98493394a328ac9162a0a397a07511270391aaea1115ae32101bc",
+    "r2r_core/include/r2r/core/native_primitive.hpp": "b75a7ac3bf69f262f537b72acb8261478deef70b5db96c6ed7f9374d3eb5382b",
+    "r2r_core/include/r2r/core/memory_store.hpp": "5eabcfb72815b1f5cabc71327ae0b59eee18f1b683ece9db7cb8c4e02b7d23cc",
+    "r2r_core/include/r2r/core/worker_blob_store.hpp": "ba913536d62da63205864290723123c81ad7a34cb8b12a4e6c597b95e424ca76",
+    "r2r_core/include/r2r/core/job_manager.hpp": "72c3c142de295f2030360add0036eb394ddf389f2fb563772b3af84d83d5dadf",
+    "r2r_core/include/r2r/core/stream_manager.hpp": "b054283b6dcb477d0b1b6ba45fceb763ef944c15e1d5c0f098e069388e0c68ec",
+    "r2r_core/include/r2r/core/key_manager.hpp": "101c22109d9b46a0dfd4e072206aa018bb5cbeea431f44389230b485417e9f04",
+    "r2r_core/include/r2r/core/bounded_executor.hpp": "46ce2fadcc479a10d4aea8b405406c40ee8efdb35b39382b8956fa39ff9671ae",
+    "r2r_core/include/r2r/core/primitive_factory.hpp": "8bb38acab5ea2e93419ccafaf455cf9d985993fd8c3d94359f1bdb67ecac5d79",
+    "r2r_core/include/r2r/core/cpu_affinity_policy.hpp": "6f80bf1269de88b6ecb2dc4f49f2089dded87abef0173b11b33c8f2b4bb74511",
+    "r2r_core/include/r2r/core/signal_message.hpp": "6cafd41fccc688de260fac9a0db674a5faee43189ff11985f78d3359c946b3e4",
+    "r2r_core/include/r2r/core/task_launch_ledger.hpp": "71cca222416566483dc7fb4de5a2e841031f19f0ff39a6dda2f083c8b59deac5",
+    "r2r_core/include/r2r/hardware/monitor_backend.hpp": "afd6a90e2c78c61982d5f1392bea148b4a97f75d240a506a0d366ee1b3d71a8c",
+    "r2r_core/include/r2r/hardware/linux_battery.hpp": "c1abcdf803e424eedcc7ece206789eae171ec150812ef41f78782f905f8512c1",
+    "r2r_core/include/r2r/hardware/resource_monitor.hpp": "46ca7f069edafec3effec7e6c8c3922c71b31d51fea14af432aee0cd16abacd4",
+    "r2r_core/include/r2r/safety/guardian.hpp": "11ae0b10dfa92fc01b2325258ee157e98d47f623a2755243a357044496198016",
+    "r2r_core/src/core/worker_zenoh_bridge.cpp": "5990af881d7ebb7aeebe3b8f07c9e5d53788892d1799b06230fc1dce34550356",
+    "r2r_core/src/core/shm_ring_buffer.cpp": "b080357492b66e07d801db72684c58016a63a2b457c10c71af83b120eb7f4e48",
+    "r2r_core/src/core/native_message_codec.cpp": "bb42c6f7ebe4b8242ea93b50174e113094b8096d769b800b72b40538089bd1fa",
+    "r2r_core/src/core/msg_types.cpp": "558f35d2b3c68d83ccf53f31174df752cf75f1314edcfa6c2e073f826b8addba",
+    "r2r_core/src/core/local_rpc_transport.cpp": "a759383e50c768e17783cd279002e0b02df0a5585f8dc48d340059484e08248a",
+    "r2r_core/src/native_worker.cpp": "24f4e796468c397f73e56f81f2152ef9da4f6acc8a896c064e56bbf379216fcb",
+    "deps/patches/zenoh-0.11-r2r/routing-lifetime.patch": "71bce84cc084cf72d33c6587f2f62ba361e0f13bec5dbba449039ed9e91342b3",
+    "deps/patches/zenoh-0.11-r2r/keyexpr-empty-chunk.patch": "6757141772ddc5c5665c71ed19f73cf16d3b5af4d0e7e313c68a92c5f8e4839a",
+    "deps/patches/zenoh-0.11-r2r/pipeline-ready-batch.patch": "ffc41fb60eca40ea1335edc9855cb00c1c7689f259a2835204145df6d44ff2b1"
+  },
+  "libraries_sha256": {
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/runtime-build/lib/libr2r_proto.so": "7ef39efc79d2f18d3114ce6b5c2296b06aaecd73b635fd4ba32e7abd9ece762e",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/runtime-build/lib/libzenohc.so": "de94ba8917610cb439278aacd6f22d8a7c6441b4032bda5d30c4f00351acdc0c",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/runtime-build/lib/libr2r_core.so": "4ee8ce149336f2c0a991ab4096017de4144fad33c923f848d8b439a7afdabd37",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/libr2r_benchmark_interfaces__rosidl_typesupport_introspection_c.so": "d1c400b68a5ac8af9c44dd7495c095f0672428ba1a2426cadc848669f2cbf770",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/libr2r_benchmark_interfaces__rosidl_typesupport_fastrtps_cpp.so": "5e2d23b8c1020999217dc181ba20ee4fe4074cba1595625d99b99f779524e000",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/libr2r_benchmark_interfaces__rosidl_generator_c.so": "c51c5a3503cae5ac3c92e89e5bde4ffe5e48993b8197938b53b8c5666a605f60",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/libr2r_benchmark_interfaces__rosidl_typesupport_cpp.so": "afe2bdd9530e8726db83543a9aa31bfdf865f5c74009750989ba51ab18355941",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/libr2r_benchmark_interfaces__rosidl_typesupport_fastrtps_c.so": "ecd57c7f2ac9613f7ea167b4d90c2b24ed23ef3909c9fdecd4a07af06a96d93c",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/libr2r_benchmark_interfaces__rosidl_typesupport_c.so": "bca46a73abe2de69df0d26d56e9afc1e489c21373d2ebdf21689f6b08c544ebd",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/libr2r_benchmark_interfaces__rosidl_typesupport_introspection_cpp.so": "cb8134a1d6e4144ad697561d710f90c056c01f93868ad400e8fefcfb5a6d842c",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/install/lib/libr2r_benchmark_interfaces__rosidl_typesupport_introspection_c.so": "baf675d63e529c5527bb28bf611a3823927c0e5b049713dc45f121350fe5ed5c",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/install/lib/libr2r_benchmark_interfaces__rosidl_generator_py.so": "b36d9d8c5e5200fe9e17cd9c4b1ee267e88326202547e5bc648bcaec4c3908d7",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/install/lib/libr2r_benchmark_interfaces__rosidl_typesupport_fastrtps_cpp.so": "9e4d6f8a54b7760381807c77b2e6238a2b6a43691af4561526a33a30df458110",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/install/lib/libr2r_benchmark_interfaces__rosidl_generator_c.so": "4fd9ebe6c7352a9c35c7d419c9326a2bdb379973e74806f2d095d074de8fbd43",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/install/lib/libr2r_benchmark_interfaces__rosidl_typesupport_cpp.so": "28051b732dfa7d0c2abf4a2db26af2d8e97faec41170fd3c033e9535d2cd49ee",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/install/lib/libr2r_benchmark_interfaces__rosidl_typesupport_fastrtps_c.so": "f1f1ce1c29bec0b22a0a078b21c56fe2c1f0d15c2c13b1ceb04bf6f0f368f4b8",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/install/lib/libr2r_benchmark_interfaces__rosidl_typesupport_c.so": "85470a94d995d62a3c0d043a20ff431f0dde348b26f17df93b99cf63ee9cde20",
+    "${WORKSPACE}/artifacts/verification/cpp-service-small-optimization-2026-11-30/benchmark-build/install/lib/libr2r_benchmark_interfaces__rosidl_typesupport_introspection_cpp.so": "8123125c0d4494d5751592cc957a4f8cf31d92aadccbc6fa8a5e402bfe8788a4",
+    "/opt/ros/humble/lib/libclass_loader.so": "7750ddeb943b22596709fef19d33c9cba6809fa0a48b17791a46c9cacdf0c66d",
+    "/opt/ros/humble/lib/liblifecycle_msgs__rosidl_generator_py.so": "6279ca19c594327b37e0cda2ffb4c84baba959fdd2b50061e4fda072e6f14aff",
+    "/opt/ros/humble/lib/librosbag2_interfaces__rosidl_typesupport_introspection_c.so": "dbb24c14a11d9fa49d12a7d38b552e45d1deb659204e823ae81b13ac2121628f",
+    "/opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_cpp.so": "be6b629b249a9999cf11cb54657b69d4de9d952f3993275016240bc168578b6e",
+    "/opt/ros/humble/lib/librosbag2_interfaces__rosidl_typesupport_introspection_cpp.so": "4fc601a1233eb1a7afb39d81ac3ddd55b5666010ae65ff3b281da7452c32eb8b",
+    "/opt/ros/humble/lib/libament_index_cpp.so": "512d31ee3ace65980c2daefbf529289179b8324da00b5c3d89dc3e93998d95bf",
+    "/opt/ros/humble/lib/libgeometry_msgs__rosidl_generator_c.so": "a853a4319042c3e70a67a211a7e18d3313077ef193d1e50b23faa59789de3d74",
+    "/opt/ros/humble/lib/libexample_interfaces__rosidl_typesupport_cpp.so": "f926ea0d4f62e33caf81680723b2b3b3da838dcc960a755482a087ba020de19e",
+    "/opt/ros/humble/lib/liblifecycle_msgs__rosidl_generator_c.so": "e16fa9de9c9f639396f279623e825d2a73e1076944286fba270a5ff4d1353222",
+    "/opt/ros/humble/lib/libstd_srvs__rosidl_typesupport_introspection_c.so": "35985ac58e6293daba65519b8f0e85e71be48336c0bfaa38d6dcabd7c276c1c4",
+    "/opt/ros/humble/lib/libdiagnostic_msgs__rosidl_generator_py.so": "a3fd448c7ef3cc20e9fdfe8b87da34deafa10ac2e1b0f1b283f10e3dffe9a434",
+    "/opt/ros/humble/lib/libnav_msgs__rosidl_generator_c.so": "d6188292922fc4abf096550cca0cdb346bd360005b9c24b1ba9c8d742cacc866",
+    "/opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_introspection_c.so": "673758f64b0085a6bb2d30c9b45d546533f34642ff0b08ed8c071dfb8b481a98",
+    "/opt/ros/humble/lib/liblifecycle_msgs__rosidl_typesupport_introspection_c.so": "b21afefb7ed7fdec8192fa91c49abb71ca6b60e70e3529d6ea65a400a1f501c6",
+    "/opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_introspection_cpp.so": "3d4c25e60e6cf9d7493612e00db4cdf5654064b47643b0163685e30af6f02055",
+    "/opt/ros/humble/lib/libexample_interfaces__rosidl_typesupport_c.so": "7c59630993bd99fdf7d56c811bea665b98e0628855fd97c415fef4a8774f22ba",
+    "/opt/ros/humble/lib/libstatistics_msgs__rosidl_generator_c.so": "4715f89e7cbe11e93e7bb4dd74d6136f395780c856b7dbcdb07123e897ae8cfb",
+    "/opt/ros/humble/lib/libtf2_msgs__rosidl_typesupport_c.so": "c3df06a10523ffdf9318594c4f80d1ec42e87b1b37478355e8b6aedb51aab64a",
+    "/opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_fastrtps_c.so": "b7d1a83635a934d7dc369968b307aa4f5c8cad693c776a989005edcc9dc2dbdf",
+    "/opt/ros/humble/lib/libstd_srvs__rosidl_typesupport_fastrtps_cpp.so": "979685b0eb88d74a35d2fcc33775038e43fc25976985a023d0bd3c03dfcff0cd",
+    "/opt/ros/humble/lib/libstatic_transform_broadcaster_node.so": "49878e21e96c90215224b076a34cfbae004aa2b735d9f63b89bad7cbd449baf8",
+    "/opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_fastrtps_cpp.so": "616ef89002d42751ca5613e6a778c6aecb9ae7c76b76e9b94761abe4bc0d06bb",
+    "/opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_fastrtps_cpp.so": "616cd956b335f8a3e905e46abaf4597184bb7374ca98590c07202d745c98256b",
+    "/opt/ros/humble/lib/librcl.so": "43f86a53ec1a6c75e7330b216253d8497cdee1fc1674fdd678166c804cf1921c",
+    "/opt/ros/humble/lib/librosbag2_storage.so": "57e7b2efb6dc74c67b528baff589c87a33d536b72908f383d10eac9f33121cc9",
+    "/opt/ros/humble/lib/libunique_identifier_msgs__rosidl_generator_py.so": "90626120612104eef63a54c332faa85fff6e686ff2e6453a7690b4de681313a5",
+    "/opt/ros/humble/lib/libyaml.so": "100d20b4cf923f304bc06876a7759a3e9a3db03afc06ac1b757379ba4118c206",
+    "/opt/ros/humble/lib/libtf2_msgs__rosidl_typesupport_introspection_cpp.so": "4efb6fc0d2ae8b8d7a882a96f478352152d90f81a1a0c7ca644e8952f7865cfc",
+    "/opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_fastrtps_c.so": "0cae561c0a93240a4e1383be54a93b144ae00b12c93415cc6858faefaf95f29b",
+    "/opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_introspection_c.so": "96da25b41c15a5a1c4427d2ad1754b70eeb4c14c0ad14acb26cd8cbddbfef3cb",
+    "/opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_introspection_c.so": "4c04d0168433db582ac93cee673b16f09a0fb0c8e778078100ab76412adb0814",
+    "/opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_cpp.so": "d8e584ed526e0d8e4d245560250c7c857cdeae2ef36c1fabfc0e21826a99e440",
+    "/opt/ros/humble/lib/libvisualization_msgs__rosidl_typesupport_fastrtps_cpp.so": "c4dcdf135f9e62c220c846b0c831022af2a102f7b8970a73da231cb3a8e97cbb",
+    "/opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_introspection_cpp.so": "f2838a4e54f3862c9d1ef7579c136fb81287ec0f9d4da91bfd482b8c6d1f7bcf",
+    "/opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_fastrtps_c.so": "53f39bc7e23b6a7a439a2628bc79d4f7bfb0c7c8c098e5e07aec6c27eedd7f0f",
+    "/opt/ros/humble/lib/libvisualization_msgs__rosidl_generator_c.so": "fe161990b328a7be2efe78c19f4589c4528f65bcc61c7757460c314335395b91",
+    "/opt/ros/humble/lib/libmap_msgs__rosidl_typesupport_introspection_c.so": "3038b780fb7376d62aaeea254d49b35b7d5f27016818c5c6fdef20911039537f",
+    "/opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_introspection_cpp.so": "42f334204e4daab7c5f301c86312d6e90bb6d549556e35069f4b65990d093fc4",
+    "/opt/ros/humble/lib/libpcl_msgs__rosidl_typesupport_introspection_c.so": "a20c2aa80647f4bd25dfa7d915a8598afb66ed20fdd8a73c8d0c604798f151b6",
+    "/opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_introspection_cpp.so": "c846d2ced9ea1b2ab295d2b62c53d041431c6b23fcf59cf702cde531a59f8344",
+    "/opt/ros/humble/lib/libactionlib_msgs__rosidl_typesupport_fastrtps_cpp.so": "9e2448b983ed55bc17ba75237c7610248ef11efae229d405e192b4a81554c127",
+    "/opt/ros/humble/lib/libshape_msgs__rosidl_typesupport_c.so": "a95eb93638dc072167a31fcd3a9a43fada134a1fb95c75c3f14b56a3ad7f8886",
+    "/opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_c.so": "d1bd291bc70dd51d0d44b21270e960ee030cdabc3993642e80939d55dbf0b0f2",
+    "/opt/ros/humble/lib/libtrajectory_msgs__rosidl_typesupport_cpp.so": "843be274a6d709d8bc18b43eb6dd46ecdfdba72cd684d6e757992f3faee1f65e",
+    "/opt/ros/humble/lib/librviz_default_plugins.so": "1a513cf9227e15db98df875105fc21a53c4d3b5a51376655f2fbe2e4ff64e9dc",
+    "/opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_c.so": "68ae5aa0ad86ab84ff0f6898453d6554ce40d92872e8680ae7335222d62c4729",
+    "/opt/ros/humble/lib/libstatistics_msgs__rosidl_generator_py.so": "6f9e7ea8b74912d9f887ab660ff54caede907d5f18a7351925664931f73a19d6",
+    "/opt/ros/humble/lib/libactionlib_msgs__rosidl_typesupport_introspection_c.so": "fd58c4ea32b4d88e5de3d9b10c98ab87cad3d588d629bb7f6d12398b949d7d6a",
+    "/opt/ros/humble/lib/libexample_interfaces__rosidl_typesupport_fastrtps_cpp.so": "cbcb01a93b0b8f5b07fa9d8fc18b501c8eface8090afc49af093a8fa573c3773",
+    "/opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_cpp.so": "0e0c094d9b39fe8757744dd653d6949a9a9749bdab067c259305a87e92742ab0",
+    "/opt/ros/humble/lib/libtf2_ros.so": "5c1b0707d9e097a4b2514633bda8f13abda70c765ce9a16b78105eb8f578c326",
+    "/opt/ros/humble/lib/libunique_identifier_msgs__rosidl_typesupport_fastrtps_c.so": "1ebb3657ffa5a826979a7d0efb9e083774cb14d6b1bcec32c1ef2abaaaa48bf5",
+    "/opt/ros/humble/lib/librosbag2_interfaces__rosidl_typesupport_fastrtps_cpp.so": "d5e7080d651cab033280fb4580894b54b5e17753646885c1e4c893ef1aa7c97f",
+    "/opt/ros/humble/lib/libresource_retriever.so": "a0bd7e64fab64c2dc1ac191c04c9cd93787c2996bd6b9235a4130940f172c29c",
+    "/opt/ros/humble/lib/libmap_msgs__rosidl_typesupport_fastrtps_cpp.so": "b13dfaa02c884c13747e3598375fbc61131a46c0afc038e71b6195b211ea2a81",
+    "/opt/ros/humble/lib/libaction_msgs__rosidl_generator_py.so": "544ac1b89ae85af704952e22eb7ade832944db31ef289a39cddab9d99c266ff7",
+    "/opt/ros/humble/lib/libactionlib_msgs__rosidl_typesupport_fastrtps_c.so": "bbf12a32c60ca6ba60eb504ac35b355b46e9863ab12e2acccfdd3a300d1423bc",
+    "/opt/ros/humble/lib/libcomposition_interfaces__rosidl_typesupport_introspection_c.so": "37bb0177cbd61f658ea77041fd21852cbdbc0beed820e7e9f4c4c6110fc3f4e8",
+    "/opt/ros/humble/lib/libvisualization_msgs__rosidl_typesupport_introspection_cpp.so": "0c8d8f42e72eae179a25ec6229acadb1e417b25be43ad96ff2b3aa19f1a379d6",
+    "/opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_introspection_c.so": "8ab17c7b321c746548b9db6f8938b83dbd1a791f391056199cf5ac5ae4dd4daa",
+    "/opt/ros/humble/lib/libvisualization_msgs__rosidl_typesupport_fastrtps_c.so": "533593dc6db0c42400ad494173d99acb9268d0c5dcc47d28ee993855e31e61b1",
+    "/opt/ros/humble/lib/libaction_msgs__rosidl_typesupport_cpp.so": "f4ab3b53117d0475ca17e1015b59ada152ff375a2e1a8d77dc9e7fed93e27019",
+    "/opt/ros/humble/lib/libcomposition_interfaces__rosidl_generator_c.so": "41c165b09a114bef948324fe564b454ef0f02f5b1743a0aa306848fcc62f9543",
+    "/opt/ros/humble/lib/libunique_identifier_msgs__rosidl_typesupport_introspection_c.so": "516736690ced4ab6eeed60d544cdc8c83b0d99fcba30b43a96faab3b8e18a804",
+    "/opt/ros/humble/lib/libdiagnostic_msgs__rosidl_generator_c.so": "2e772eca17caec2f296587dc57252a0decfc475b96f0221917a8383b9fef06ef",
+    "/opt/ros/humble/lib/librosbag2_compression.so": "1cbaf4fe3550a03fe0d24c58d4b8f20ed686f8f4145874ba232221f0b9b58c29",
+    "/opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_fastrtps_c.so": "4874547e611654988254609911f529b03052b685829fb626b68f7e3f8b3f40c6",
+    "/opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_fastrtps_cpp.so": "5eebb405abbb6c1d089c62544e8622bc4028705e595d28f8c41e422ef521fc71",
+    "/opt/ros/humble/lib/libtrajectory_msgs__rosidl_typesupport_fastrtps_c.so": "eef7596e0e4e113f39923b54a4471a64591f37259c902738ed0f5f688bfd1a2c",
+    "/opt/ros/humble/lib/libshape_msgs__rosidl_typesupport_fastrtps_c.so": "312aeeced8e9c43e273049ea93685de9f0d4ef8d2e1bc9a8e38545677423b48c",
+    "/opt/ros/humble/lib/libtracetools_status.so": "a0b15ade9410cf3cacdb9be157e0957ce93108e436b27cdccb81825951ca1041",
+    "/opt/ros/humble/lib/librosidl_typesupport_introspection_cpp.so": "ff3a872917ae7fc15463dc88b664bd49e095898a70b54a66f33a3b05bea963e3",
+    "/opt/ros/humble/lib/libpcl_msgs__rosidl_generator_c.so": "f8a87be15a794fe5c430d95ff3d9a64f9cfb45721d262b41d67dbe024c985657",
+    "/opt/ros/humble/lib/libstd_srvs__rosidl_typesupport_fastrtps_c.so": "8b52efc09c3be163b202afb2c6f9ff916aedb557b96f1e74c57c0f23848279fc",
+    "/opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_c.so": "c0aab57402cf2f37f633b416ffaf7c1ef0e7ca93c514440f26692f2b4bb98a9f",
+    "/opt/ros/humble/lib/libmap_msgs__rosidl_typesupport_fastrtps_c.so": "acce4bba55cea3e4ba82957262dfd4ed906676cb5fb910b8e99fec617507de5d",
+    "/opt/ros/humble/lib/librosidl_typesupport_c.so": "ae872aaa9ca8d55153662d87c1f5bf66bddf103a03b809eb299ffeb87c9381f5",
+    "/opt/ros/humble/lib/libtf2_msgs__rosidl_typesupport_cpp.so": "66cbe91732bde6198bf436a2eb9ccbbc03d27c407fa1cf9a05ffbb786597c7f4",
+    "/opt/ros/humble/lib/libtf2_msgs__rosidl_typesupport_fastrtps_c.so": "fe0e753a57eceb97b484b3be71d63a4e67e1ab76bbd10d9e480297d59284d174",
+    "/opt/ros/humble/lib/libstereo_msgs__rosidl_generator_py.so": "9101f366354468b7ac202c1d811cf77998d354f39fa3aee81e9d67247bbc3a51",
+    "/opt/ros/humble/lib/libdiagnostic_msgs__rosidl_typesupport_introspection_cpp.so": "1539723bad6a2ab60541d2e85b6549e47a59f395cbb9443f0fbd28ed2e81dc1e",
+    "/opt/ros/humble/lib/libimage_transport_plugins.so": "5f785b916d48a38f6bbccb49d3c7b16af2c5fab1328bda11be1d19712f9c2fdb",
+    "/opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_c.so": "f7cc58243270996bfc72f8036c7a60b0e5670cc9bfcb1364c279a30206b10db9",
+    "/opt/ros/humble/lib/libactionlib_msgs__rosidl_generator_py.so": "874bbec816ac1e3f4c8dde905cc1eef065449cf375436f5f309765c5a3597c53",
+    "/opt/ros/humble/lib/libshape_msgs__rosidl_typesupport_introspection_c.so": "2adf8e0fb3ed8cf8b97179725bc71d7e160ecef15c37f3e3165da5882246f7fc",
+    "/opt/ros/humble/lib/librviz_rendering.so": "cf5ce12e34ea6f67ea535e7926f91e9a2c6e920b454e545385dc8b52b0262199",
+    "/opt/ros/humble/lib/libcomposition_interfaces__rosidl_typesupport_introspection_cpp.so": "5c808b49e7b41895081aaf9ad2ab766769c465c37e51510654de5dcd19841747",
+    "/opt/ros/humble/lib/libmap_msgs__rosidl_typesupport_introspection_cpp.so": "e0eb051aaa70bf59e2260259014a9545976243d372e1cec71c019709e1128917",
+    "/opt/ros/humble/lib/libtrajectory_msgs__rosidl_generator_c.so": "8f6894a9ab0b82954537336def7604c9e5c6be3ce9d6a298fa6fbd5515bc0189",
+    "/opt/ros/humble/lib/librosbag2_interfaces__rosidl_generator_py.so": "0a7d5c2720c29950772a20af130d65359da58e82782e3914a4f3ac3e64e59815",
+    "/opt/ros/humble/lib/libexample_interfaces__rosidl_typesupport_introspection_c.so": "713a6cb7e3d77c8b4c17a7437dfff1b10a35b66732f5155ed7055f1eaea88256",
+    "/opt/ros/humble/lib/libinteractive_markers.so": "3549efc5ea220ee3fec4cbb2142e894c6dfaf7a65a4f1e89891b9d56cb18a85d",
+    "/opt/ros/humble/lib/librosgraph_msgs__rosidl_generator_c.so": "9b587c48058070f3748c77bcea69078b3b30704ee60b0936cd397203e0544d78",
+    "/opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_c.so": "c7014b26e6237795f8e486c23a5f30278936e36fbb370c4c77f42db54cb9bd83",
+    "/opt/ros/humble/lib/libvisualization_msgs__rosidl_typesupport_c.so": "c221a1a0f2f1dbf4eb7ab8ddeeb24664b3bdc96a8a33fc08d37db7d33cedf7dc",
+    "/opt/ros/humble/lib/librosidl_typesupport_fastrtps_cpp.so": "fa513d6a3607640c07a15020ab5da3e2d89429de504807fc66da3f4bdd77e6bd",
+    "/opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_cpp.so": "74b18da1b785f747246c06613682a08ff74cad600d5751feb8cd8b1162a2d8cf",
+    "/opt/ros/humble/lib/liblifecycle_msgs__rosidl_typesupport_cpp.so": "eccc516aab52e5335afb1e0dc86a1290d474769bec4425d06d00db398a9032b6",
+    "/opt/ros/humble/lib/libexample_interfaces__rosidl_typesupport_introspection_cpp.so": "5715d6834d0a301786ddcfd6a0afb7444d9085f08d68227e240fb355421ec3f5",
+    "/opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_introspection_c.so": "ce6f4bdaf5f02ee54df68fd597d4bd34e782a292ea1eedb51185a706ff5f8efe",
+    "/opt/ros/humble/lib/librclcpp.so": "cd2a15b5df569fd66e7c9d0c336bff58d92b39932a701a670b6e02611b4f4119",
+    "/opt/ros/humble/lib/libpcl_msgs__rosidl_typesupport_introspection_cpp.so": "f700422d37b0bfdbbe9e8a61f6b83c438700845c817b033608e21150e227c81c",
+    "/opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_fastrtps_cpp.so": "c128e44f4aef53d93158e85b6a90c9b9aac1a03b74b382c776d470cf3a809660",
+    "/opt/ros/humble/lib/libmap_msgs__rosidl_generator_py.so": "e85b5d3dc2344263b4d0e1f97bdfb0c890e8ec37c161030b459bcda3c7731c3e",
+    "/opt/ros/humble/lib/librcl_logging_interface.so": "e671d1f9f84da3abcdce0390f923b08121e5da546980c23b5ef7a49025cc7341",
+    "/opt/ros/humble/lib/librmw_implementation.so": "10da394c1ba2fea1e16eaaf2193be3cfcc2c266ca77829147fd13fa4ae9a3c91",
+    "/opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_introspection_c.so": "05a73365ed59673318a1cfa80dfc73b65186a3eeffec3730bcee8b9d5eb9ebee",
+    "/opt/ros/humble/lib/libtrajectory_msgs__rosidl_generator_py.so": "84f0a74f82dc5214754e9618045df94bd2f94f0fb4145adac7204499a3b504d6",
+    "/opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_c.so": "9c508c941e6cf575c86bf189e2d944f3b3df2658c9e9082acc4b81ef186494e3",
+    "/opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_introspection_cpp.so": "e768ef3d028097b76b044556787a934b0d81696545d9d547fe03c7fe6cb322c4",
+    "/opt/ros/humble/lib/libtracetools.so": "2f1130f9099a313ce83e38911a17e67646a59fd78ad598f8c192487a5f52f34b",
+    "/opt/ros/humble/lib/libsensor_msgs__rosidl_generator_c.so": "d4da13e391f3a9fdbb6af02a4cb894c3d69e0e652ebaf76ad878acfc7953a659",
+    "/opt/ros/humble/lib/libtest_plugin.so": "30f0ec409c06407b9d3930a47d57141da0f8b4dfd0cc1ec5f11e605dfecc799e",
+    "/opt/ros/humble/lib/libstd_srvs__rosidl_generator_c.so": "eb1371a1b626edc913f4d2333fea4d714f863fa2bdb414e042edc9e8afa98e6c",
+    "/opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_fastrtps_cpp.so": "52c8941e171016bdda4afa88de0cf9cc0e20b89226792a90fcab7a325f049607",
+    "/opt/ros/humble/lib/libunique_identifier_msgs__rosidl_typesupport_fastrtps_cpp.so": "ca6f2a63b3d060e540b3ad13368ef15298f0a2683fa41bc80a01c81ed5265182",
+    "/opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_fastrtps_cpp.so": "921695e877a53153a986953950a8efb312d143cc7af327e5d96132ba19dc4c34",
+    "/opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_cpp.so": "ca605754eeb16788d731946b3d46ae5bf2dc1bc56f338cfbf44801886d15736a",
+    "/opt/ros/humble/lib/libshape_msgs__rosidl_generator_c.so": "2b7bbaa7f0b081331568478832cfdb89c04593b4070f9f2b155d01db8ffa6944",
+    "/opt/ros/humble/lib/libaction_msgs__rosidl_typesupport_c.so": "8f8102835992ced7e5669e0b7b1e6d60764dd77463ed6b69a712c1d947b13d0c",
+    "/opt/ros/humble/lib/librviz_common.so": "259c8bbbc9a905b837cd00c83a6e4bbe791639f57beef598859b883263e6afb2",
+    "/opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_cpp.so": "cb7c2602e305d6b80005b8d33ceb6fb9381a71e858b5ef4a467b74146f8b4e59",
+    "/opt/ros/humble/lib/libtrajectory_msgs__rosidl_typesupport_introspection_c.so": "2a07628be01fd9fe94bb19d080082166e483b247567da5581cbfd5576b517d25",
+    "/opt/ros/humble/lib/libdiagnostic_msgs__rosidl_typesupport_fastrtps_c.so": "37f82a0a41787700db91be32c091f5bb0750b53148e260468e89a34dff431742",
+    "/opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_fastrtps_c.so": "c862721da784061a856625ad559b13eb90098010d0fa4522c3f0aa7230e60cd7",
+    "/opt/ros/humble/lib/libshape_msgs__rosidl_generator_py.so": "0b479c2ddef728b98b68ca43a409843003529a63cd4ec37425f054349d945e60",
+    "/opt/ros/humble/lib/librmw.so": "758059e7ab478777dd806b426b01eeaf1e5b77ebffa32a28bf977937aeffa24c",
+    "/opt/ros/humble/lib/librmw_cyclonedds_cpp.so": "49c2fb5524cbb9ed51bce6460c9c0f781262b0d30287734018f11f17abde17f0",
+    "/opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_introspection_cpp.so": "b5a02180790c9f5d1fc2f6c3a8e35a433c4e0cd3bae9321e96e9095aa60bce38",
+    "/opt/ros/humble/lib/libunique_identifier_msgs__rosidl_generator_c.so": "bdc670bdd249b71feff47971301714a174c0ae582579e30d44178e15aca54ec6",
+    "/opt/ros/humble/lib/librcl_logging_spdlog.so": "ead77d2b8a383d1ce310136f44ef9a8551fe9b966353a900e8ecd88f04d098cb",
+    "/opt/ros/humble/lib/libstereo_msgs__rosidl_generator_c.so": "f08353df6bb680a33a9fcb41ff7b5f4af8608df626af33bf42da04c1ab0e6cbe",
+    "/opt/ros/humble/lib/libpcl_msgs__rosidl_typesupport_fastrtps_c.so": "0beab5c53d769f2cb73c7dc5f265878814300a6221ba920365ddbe6cb8aca904",
+    "/opt/ros/humble/lib/libexample_interfaces__rosidl_typesupport_fastrtps_c.so": "397887d46a9d2e8d462d6d17d824f8fa60c9a1457d76ed0949098ed079663dad",
+    "/opt/ros/humble/lib/librcpputils.so": "27aecc8a30a6e309b1b36ae1620c9a226573b560b11dbc8544133ff36eed2cdf",
+    "/opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_cpp.so": "d3a115376fa3b2fd6ffe853da10ee0896a1795a01aef6845736bab12a0f89239",
+    "/opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_c.so": "1e715c1ad1473f644031332d334a8807dcb1b52e138b430099218f06a8e2d695",
+    "/opt/ros/humble/lib/libtf2_msgs__rosidl_generator_py.so": "c5ac1e731418cf9205600a4cb1af94877bc1cb33f52b7d7659e00453ab42126c",
+    "/opt/ros/humble/lib/librmw_dds_common.so": "d5a8c2f711016a747a08e9ed95fec95d1d6a35e209be840cdc20737b391314b8",
+    "/opt/ros/humble/lib/librosbag2_interfaces__rosidl_typesupport_cpp.so": "262d648ebf15311746f9966d59773bda4977cc68deb08532bbc1494055ee5436",
+    "/opt/ros/humble/lib/libstd_msgs__rosidl_generator_c.so": "7f6288adb078f0f32053d287379ed38efff2cbc7941191099e4b7c3e777c0e2b",
+    "/opt/ros/humble/lib/librcl_yaml_param_parser.so": "bc719bcbebc8ddec01e220229893f0b1e9dbae5d6331563952e211b702051207",
+    "/opt/ros/humble/lib/libtf2_msgs__rosidl_typesupport_introspection_c.so": "57c2b561f07661c5bf0b405caeb867afd9cfdbace24c02ca0366b1d15b2b0c07",
+    "/opt/ros/humble/lib/libshape_msgs__rosidl_typesupport_introspection_cpp.so": "01e9b6a12a8701dd08a8f7ff15ad6625cc57b19c62d4ae8ee008f887e6991246",
+    "/opt/ros/humble/lib/libdiagnostic_msgs__rosidl_typesupport_fastrtps_cpp.so": "6873cbcf1b7c80dd448e5ee853249fd6df74cff05e26f5f5c9337833fdd325a3",
+    "/opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_introspection_cpp.so": "1cbd2305e7ddfe16b1ad0bc7132c4ef817633ba09a01dcf2f3a3c5984ea5ae62",
+    "/opt/ros/humble/lib/libgeometry_msgs__rosidl_generator_py.so": "6317366fe00043ed43138d71a5a54770f4d0de8379fa66d54a7e5c0752e71b57",
+    "/opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_fastrtps_c.so": "af0628725392df61540c8822a0f8d986e4191aebd2a0d42c41f2b282513f9e51",
+    "/opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_fastrtps_c.so": "39747e59e864684721ca17b0e3779fc8d47657d3c9a3b5096c90f495deca5038",
+    "/opt/ros/humble/lib/libbuiltin_interfaces__rosidl_generator_py.so": "c0b2fb6930d3a52638bf0fc680332962af0e0636fd9c6cbfd488796bb7dd8405",
+    "/opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_cpp.so": "f8758c2a984acc9eed0b2be601759bf71832e470c1d0dba485b188587bc21c45",
+    "/opt/ros/humble/lib/libfake_plugin.so": "5c764feee45ce5f2d1aced32028855986db93996267e5a05ae082d5cb73a8c64",
+    "/opt/ros/humble/lib/librcl_interfaces__rosidl_generator_py.so": "6636f99e6a3bf537126efce8df867819d0cd205174649e120f0bf5842b46c070",
+    "/opt/ros/humble/lib/libaction_msgs__rosidl_typesupport_fastrtps_c.so": "e846cccc2965124f500edb18fc947baf149b45ffd9373f94d87e142397429360",
+    "/opt/ros/humble/lib/libunique_identifier_msgs__rosidl_typesupport_c.so": "7f17538dc019d92f8a5be265f632603ea162a201ec5656d55460a2743295e928",
+    "/opt/ros/humble/lib/libtf2_msgs__rosidl_typesupport_fastrtps_cpp.so": "ef39d47a13248f652ba0c08062060b541895ddfc19f782561603819de9751c4f",
+    "/opt/ros/humble/lib/librosbag2_interfaces__rosidl_typesupport_c.so": "9cbf13da9794afa5314c0bcc1673e3af936a2f913a74147ab1083dc9c6496ab6",
+    "/opt/ros/humble/lib/libexample_interfaces__rosidl_generator_c.so": "cebce605ad2a00f84615e86af6aaf4b6faf160310f8d03809d3da58bbd7c98b3",
+    "/opt/ros/humble/lib/librosbag2_cpp.so": "1e36795bf5999fe8b1ae231e3f36e542cb90f064ddc19c7cf20c658cc608f446",
+    "/opt/ros/humble/lib/librcl_lifecycle.so": "8c24bc5b2ec8c29605f30483a8c7c84c828a42444adb43525a2a6b71bfde74a5",
+    "/opt/ros/humble/lib/libcomposition_interfaces__rosidl_typesupport_fastrtps_cpp.so": "9b1e7e8131b3fdd36e8019555941661624a1a511107c75457cc77feb0742029e",
+    "/opt/ros/humble/lib/libpcl_msgs__rosidl_typesupport_cpp.so": "4c53d20a1e76a25caffbc961e0da3955f91cb3ca6c3c564761ef7d78385f636d",
+    "/opt/ros/humble/lib/libmap_msgs__rosidl_typesupport_cpp.so": "51a00b57fba512e296ea266a9e2a89c485e07483af7f5cfdb01965bfe91bcb4e",
+    "/opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_cpp.so": "a636d0a35e3d376027e17dbc8e0772e0c5049df948642b38f1f31dae85e4b2a7",
+    "/opt/ros/humble/lib/libimage_transport.so": "02c6deab3670d6187dfc58f3a7a02720e80f06da28b75ae0c9eed0234b27ae10",
+    "/opt/ros/humble/lib/librcutils.so": "0ffe97d7ca8b02edb2259a25992f135df6005b0bda4f20e327401a93411b0bed",
+    "/opt/ros/humble/lib/librosbag2_interfaces__rosidl_typesupport_fastrtps_c.so": "de42019470ca6bbcc061a55f7b418ecfc552169dbe22b2fcf813e32674421d7b",
+    "/opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_c.so": "e65b465aeec7ec2f4d081ff54c8625f90444259bc92925d62ae9cabf17099067",
+    "/opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_fastrtps_cpp.so": "78f8da0259ee097848e2e15697a5a172587f8513a3b40991e9ca700742d69844",
+    "/opt/ros/humble/lib/librosidl_typesupport_cpp.so": "42fca7631866947fba14c7569eb2953ecfb76d7cc52eda02184be28916da0ccf",
+    "/opt/ros/humble/lib/libcomposition_interfaces__rosidl_generator_py.so": "260b219176b94fed87b3040e4ecd254993fc850a00381305c395117b3c99ec76",
+    "/opt/ros/humble/lib/libaction_msgs__rosidl_typesupport_fastrtps_cpp.so": "de2a8c5476c3764b8281a8017b7a8531d0836b6fd70449eac4359f0ce32b5588",
+    "/opt/ros/humble/lib/libunique_identifier_msgs__rosidl_typesupport_introspection_cpp.so": "3460be14da4a1eca170d062ecb364c484d9221b2df31daf1b3b04e98835b14cc",
+    "/opt/ros/humble/lib/librmw_dds_common__rosidl_generator_py.so": "525a26e32d90e0d2cdef0e585a2ec528310762f1b329abafbe7394e130f994bb",
+    "/opt/ros/humble/lib/libsensor_msgs__rosidl_generator_py.so": "62d8ddab41bfd858c3ac7803e04a90e8aec4773651be9ea3654399610db23219",
+    "/opt/ros/humble/lib/libcomposition_interfaces__rosidl_typesupport_cpp.so": "d80bb6ed121bce00ac0de522f944c56d48d7e5377557702ced2bf29f2ca5c12c",
+    "/opt/ros/humble/lib/libpcl_msgs__rosidl_generator_py.so": "f476ccce2f7d92398557f3e23ea669f70d592e38f867add8cad1e6ed9f4f12e8",
+    "/opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_introspection_c.so": "4a3f892d015cb947b6009afec29ecad2fc450831243d963382ed6f2506b4d70c",
+    "/opt/ros/humble/lib/libstereo_msgs__rosidl_typesupport_fastrtps_cpp.so": "00bb3c116820d43d49e22158a740f28a7e54acc5aebd4a4cae803bd502c48d4e",
+    "/opt/ros/humble/lib/libtrajectory_msgs__rosidl_typesupport_c.so": "5daff7d64c37c69d501541fc917a81e3326335c958e57e60acb206c942348654",
+    "/opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_introspection_cpp.so": "44241c4e73c06b6cfe520293241c3d7055c13de0ad7796c8f026197bb721fd03",
+    "/opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_fastrtps_c.so": "013bbbdb759257329d24472b61584f9b6c46fcf82ec1a04950f84ee703369c97",
+    "/opt/ros/humble/lib/librmw_dds_common__rosidl_generator_c.so": "efef0df637a5f7f92574083e5272f5542a1dd0592c72eca9255443dff27236e3",
+    "/opt/ros/humble/lib/libkdl_parser.so": "517ca1ee63ea5e5cf01f2b703469a5cd6a25c2753915c82ccbf8903dbffa5b50",
+    "/opt/ros/humble/lib/librosbag2_storage_default_plugins.so": "c0461e0949971e2693c052ef57ce126930fe68039e611900be0246739ee40edd",
+    "/opt/ros/humble/lib/librosidl_runtime_c.so": "3f445f190b04b6e96f167b7ffda0bd2455aea2bf7c9c0ff40c223538c3f82688",
+    "/opt/ros/humble/lib/libexample_interfaces__rosidl_generator_py.so": "2ccb5eada4e15c0c4edd2da293358d06a7aa07dd344609ccf0a63e7d374f614b",
+    "/opt/ros/humble/lib/libstereo_msgs__rosidl_typesupport_introspection_c.so": "291e05ae0c503ed5019b40415b029123fa82b28ef558e8b82d2b27cdb790e558",
+    "/opt/ros/humble/lib/liblifecycle_msgs__rosidl_typesupport_c.so": "044c8941d71f961e702df85e23b837472fe1f84177c011cd4729d01b8e2a2f6e",
+    "/opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_introspection_c.so": "3c48089e3fc60aea2b5de728068d41075c8ca1d2fb1417da1b6d639c3dc7036e",
+    "/opt/ros/humble/lib/librosidl_typesupport_fastrtps_c.so": "5ac89745240230aeed06dfd5f59397b7fdf2c832885fc90cd08f6099f0c0630e",
+    "/opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_introspection_c.so": "8ede85bce1d11775a8cc85c228c930b8f2c29274437f492f0942a2ff2aa9c7a7",
+    "/opt/ros/humble/lib/libaction_msgs__rosidl_typesupport_introspection_c.so": "a16755b12641a8d495fe8538ffdf6cdf4f8339a3651b4003b5b7ebb3e7c6b06f",
+    "/opt/ros/humble/lib/libbuiltin_interfaces__rosidl_generator_c.so": "df0d194edccde639a7419d86bc8d51a018246a1cd0a474959a843938645a3d01",
+    "/opt/ros/humble/lib/libdiagnostic_msgs__rosidl_typesupport_introspection_c.so": "14df29625d8234cef459faeea8aed9f125657f7bc3134fa46eac153b34d2ef85",
+    "/opt/ros/humble/lib/librcl_interfaces__rosidl_generator_c.so": "74c68263af27563641e8c84e131338c7ad4e83752a910fc86894125f996e84e2",
+    "/opt/ros/humble/lib/liburdf_xml_parser.so": "0112db2b2b90a30763bee663777822b2e1d37ff44ec57a5dc6f92ebd74823f38",
+    "/opt/ros/humble/lib/librosbag2_compression_zstd.so": "0cd8244d50272b4e68a9680eaafaaf93727aaf1ae0d5b818c990a8b146fd5120",
+    "/opt/ros/humble/lib/libaction_msgs__rosidl_generator_c.so": "0c05a5d525c3990085eaccd671b8835431ab9c03200ab20d1d9c19c5d83684c7",
+    "/opt/ros/humble/lib/libvisualization_msgs__rosidl_generator_py.so": "633ed04cd4143836a4fc9517a01f4d599013c7140ecca377c9aa216fda2ea204",
+    "/opt/ros/humble/lib/libpcd_to_pointcloud_lib.so": "dfefc17bcebb8225946215f8c9f01e483d48f326ce13c30eeb266e2257ca65ed",
+    "/opt/ros/humble/lib/libactionlib_msgs__rosidl_typesupport_introspection_cpp.so": "2aab8e3b9bda894acce61c5ddf44070fdb6945494da4d4920363ff23c092b8f5",
+    "/opt/ros/humble/lib/libtf2_msgs__rosidl_generator_c.so": "3d9698757eabaf19ad677387a6d13e99f084e82a276ad88a9078bcadeb2540c6",
+    "/opt/ros/humble/lib/libvisualization_msgs__rosidl_typesupport_cpp.so": "8dc1d4a4339122fe36230226a8ff9a37acdc74f8165a088ddd2908c757f07149",
+    "/opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_fastrtps_cpp.so": "ceca290468f49901deb863d3d0ac21c3768d1f5fdf3da9d56bc4e0e466bfc2d8",
+    "/opt/ros/humble/lib/librosbag2_transport.so": "b9c46dcead625f088b72fc473e315e5b3411fb98fa84ac79f83463e42da6dd6b",
+    "/opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_fastrtps_cpp.so": "9a8b5cd27193f37668cf46ac431c4b0281566258e1f693e083aa4242e7de99dc",
+    "/opt/ros/humble/lib/libnav_msgs__rosidl_generator_py.so": "abdd8ef54d9f0cb8cb40159d5777f5bfed3a3fabd6324009682087d029661bb6",
+    "/opt/ros/humble/lib/liblifecycle_msgs__rosidl_typesupport_introspection_cpp.so": "8f9c4fbe70b8151e3970174eba3a4c4b30c5c7f9144490e28ed681976316ef75",
+    "/opt/ros/humble/lib/libaction_msgs__rosidl_typesupport_introspection_cpp.so": "b74efca64fcc5954ac6637f759e2657b678f85937b65c940c72054e82d38b6a1",
+    "/opt/ros/humble/lib/libstereo_msgs__rosidl_typesupport_c.so": "116407cf127dd92988886225685cd66f7c0cdab5bd212bff4bdd57f71ef42ee7",
+    "/opt/ros/humble/lib/libtrajectory_msgs__rosidl_typesupport_fastrtps_cpp.so": "debc017d1f3c01276d9916e961e57e806d5b2ce469bace97ac1a7acaa8d48f19",
+    "/opt/ros/humble/lib/libstereo_msgs__rosidl_typesupport_introspection_cpp.so": "7e7219e57aca6f8f04dcf395835342abbcdc2a1485d34ca751d3ea75dfa743d4",
+    "/opt/ros/humble/lib/libcomposition_interfaces__rosidl_typesupport_c.so": "f0fc35421a84cbf17e8499e0fb0637c00f6d070886c120b28fee8b0fd54a36b6",
+    "/opt/ros/humble/lib/libcomposition_interfaces__rosidl_typesupport_fastrtps_c.so": "cecb0db2760b279d3eec15d4c2e82e6186b8124a2f792b19af4c8c3c3d116238",
+    "/opt/ros/humble/lib/libmap_msgs__rosidl_generator_c.so": "6a3bbace090c1bad8635c2ceeab856194ae7794af07f3a72264886a3c4dc228b",
+    "/opt/ros/humble/lib/librclcpp_lifecycle.so": "4d915c07a206e024632e38d6661735e101a50eb1994e4e850fdbd9bbc263475e",
+    "/opt/ros/humble/lib/librobot_state_publisher_node.so": "dd9358d0918740b8d3620a19e8a9d236f4e3b41984a8262ff535521502735206",
+    "/opt/ros/humble/lib/libpcl_msgs__rosidl_typesupport_c.so": "ecc4a9e9856ead98c9e40f7e9f559946beacf01a186a3bade9c9dceb2c89e7df",
+    "/opt/ros/humble/lib/libtf2_eigen_kdl.so": "fe23aa628e569581fe8467d59181f1bb72827dca05a183791a291b597f7ba50c",
+    "/opt/ros/humble/lib/libdiagnostic_msgs__rosidl_typesupport_c.so": "3e0007eea80c38d5d6e3dafeafa1ca6cd6da2136c9f1454b6e19c95aa64b8900",
+    "/opt/ros/humble/lib/libstd_srvs__rosidl_typesupport_cpp.so": "30a4057d60fb5587769c6291317804a71c46343ef9c6cca1db6a26406b16ce0f",
+    "/opt/ros/humble/lib/liblaser_geometry.so": "9509c9a97a07eadb4ba9de18b65c951d864cbd7110d1febb6237b50f2dcbc014",
+    "/opt/ros/humble/lib/librcl_action.so": "62966a2fbaa7b41c44133666f454c8d842c1d95d8c9fb82c8cd34b5d98773a63",
+    "/opt/ros/humble/lib/libstd_srvs__rosidl_generator_py.so": "0cbfdd7637157e3b6c62a30b16e033d64afa7e99301c1e54e11d8f1cd5913b83",
+    "/opt/ros/humble/lib/librosbag2_interfaces__rosidl_generator_c.so": "810f461f9c87d721f5188ad5133c68c8002027e93bab121503bdcce8d5c3ffeb",
+    "/opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_fastrtps_c.so": "c499161586e863556a87142044f34044d6be5c1b8b985ef43167fe011d61112e",
+    "/opt/ros/humble/lib/librosgraph_msgs__rosidl_generator_py.so": "d23a0f0bad8e720dad58de633b3d5e762ce90329862a174b744b1068f56825ee",
+    "/opt/ros/humble/lib/libkeyboard_handler.so": "04e7be9c877e02d8c5c4bdb49f3c218f7c379c633f1d950f87c9e0aa64602bda",
+    "/opt/ros/humble/lib/libvisualization_msgs__rosidl_typesupport_introspection_c.so": "c02a29b12e93c0c14fa8e38ff5b65e1eaf87c91a6d718e1e4cad9db7dad248c2",
+    "/opt/ros/humble/lib/libdiagnostic_msgs__rosidl_typesupport_cpp.so": "9b6cce959412fc3cc0fc54e53287f40559c6dcf17df7d2d93af70793c2d77ab6",
+    "/opt/ros/humble/lib/libtf2.so": "49348b6b14ff7b938d6a386b0d969a8ed2d218c997c0b3c95718ea359641fb18",
+    "/opt/ros/humble/lib/liburdf.so": "e476fcb0c785ad911e4d3bf90c06ef1a2073fa244c9f18e74bb25fb32c95a586",
+    "/opt/ros/humble/lib/libshape_msgs__rosidl_typesupport_fastrtps_cpp.so": "d212e47e28818bdb7f8607d0946d259e9322c8ca2f93be7662ea95b445a07fc9",
+    "/opt/ros/humble/lib/libstd_srvs__rosidl_typesupport_introspection_cpp.so": "23f4630c9de8e0ae06e6edcd446dd4b4a078d2d9ce1f094be88a32e4b34b79f1",
+    "/opt/ros/humble/lib/libstd_msgs__rosidl_generator_py.so": "e51604522e7a804d21f462d8d5aa61c8d2e6fb9c7f5fcbe92f73ffcb76dbedcf",
+    "/opt/ros/humble/lib/libshape_msgs__rosidl_typesupport_cpp.so": "8f07824245c9e4d4e7875ddc44f1d2ed9715c30c821c33958818695ea1d78ce3",
+    "/opt/ros/humble/lib/libactionlib_msgs__rosidl_generator_c.so": "155dabd9a8b0c1707462da744ceee566e64e043a1ded6385774254e5159a7652",
+    "/opt/ros/humble/lib/libcomponent_manager.so": "821bcda835a18f71221b584f8281bbdc445f2303c700f1b5a696d3228d4d92dd",
+    "/opt/ros/humble/lib/librosidl_typesupport_introspection_c.so": "d9152be4e2244c286fd93233fe7761642a0c1f1f1c06da5c2c06ca73bbd49180",
+    "/opt/ros/humble/lib/libstereo_msgs__rosidl_typesupport_fastrtps_c.so": "7810c5d34621208e1cb4a8a126282324dfa7c9fd52b4b2492a40578780127610",
+    "/opt/ros/humble/lib/libactionlib_msgs__rosidl_typesupport_cpp.so": "1bd45988615aa2fa071534aa6d9eee0863540f0ea5c7d8bd3051aed859c39328",
+    "/opt/ros/humble/lib/libactionlib_msgs__rosidl_typesupport_c.so": "c99c17445e584b84a4bc2ff3a7a23c10086158679a3de41c670d254d88d22a34",
+    "/opt/ros/humble/lib/libstd_srvs__rosidl_typesupport_c.so": "aaa69ba5fbf82c260acd221240250de4f1608aa80968a277aa913923f2b75a94",
+    "/opt/ros/humble/lib/liblifecycle_msgs__rosidl_typesupport_fastrtps_cpp.so": "b95612dc0fdbce16db004c19cbb9cdb99c7927808f595cac8a45e041a03b9cf4",
+    "/opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_c.so": "10b46e8613961f592ffc1347c0a1676f90fe9669d47828fcbec30bf1ff19f531",
+    "/opt/ros/humble/lib/librclcpp_action.so": "0c3c4c44b2f5db83afea6b9453d980ce597e2e244f515edf8c5f40f4c8c8eec6",
+    "/opt/ros/humble/lib/liblibstatistics_collector.so": "39a9a1dd1a0388df3f8d77e77fad860de1e09f242f6ff157eb2c885341d67cf5",
+    "/opt/ros/humble/lib/libstereo_msgs__rosidl_typesupport_cpp.so": "26b3c3ced5c6b1d81addb512b1c05d1476106ce064bfe2b7dab7563d1820d8f9",
+    "/opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_introspection_cpp.so": "0441e90db69b4924a5d294dd862e6fa6794e93fe5ed23d942e6e20ce690dd433",
+    "/opt/ros/humble/lib/libtrajectory_msgs__rosidl_typesupport_introspection_cpp.so": "b9702b638743fc0e7b0275ac9041336a0bcb0e99e0dd17eea4ef135fbcf3326f",
+    "/opt/ros/humble/lib/liblifecycle_msgs__rosidl_typesupport_fastrtps_c.so": "f218e93137d0b4ae2c8b38b406858a4b7b5689c58037beb231eb75bb681f14c7",
+    "/opt/ros/humble/lib/libfastcdr.so": "ae755da75d58c90c2db06398beff0b08b382e19c72ac223a9a57cb782d9a5575",
+    "/opt/ros/humble/lib/libmap_msgs__rosidl_typesupport_c.so": "7021300296521733ccfc752877494a5c471cef50cf1059fa5f371f3db848578e",
+    "/opt/ros/humble/lib/libunique_identifier_msgs__rosidl_typesupport_cpp.so": "55b6c765eaab92026142ee19870b2c04847dc343a7482c60f75a3f576beb40cc",
+    "/opt/ros/humble/lib/libpcl_msgs__rosidl_typesupport_fastrtps_cpp.so": "192f11df736940078de54a95ef268e2610bdacb9faa909a9095fa69f5a5058c1",
+    "/opt/ros/humble/lib/libmessage_filters.so": "c78f24d8e1e4e005987548182164358ba17393046f3fac1036a3f75ac12bfd9c",
+    "/opt/ros/humble/lib/libconverter_test_plugins.so": "de6783eecfbf78624a510048b526563294788d7785a5b83bdcc3bd31bfadc78d",
+    "${WORKSPACE}/artifacts/verification/cpp-communication-2026-11-30/fastdds-overlay/opt/ros/humble/lib/librmw_fastrtps_cpp.so": "585c7af5428bf7aed6045a826e4f40c17629ada83dc0a1ee367c1621d403baab",
+    "${WORKSPACE}/artifacts/verification/cpp-communication-2026-11-30/fastdds-overlay/opt/ros/humble/lib/libfastrtps.so": "5b0a6bb929c71de135a3910a9d386c7f080400ef7b2a1f9522e4475e0827076f",
+    "${WORKSPACE}/artifacts/verification/cpp-communication-2026-11-30/fastdds-overlay/opt/ros/humble/lib/librmw_fastrtps_shared_cpp.so": "32d96444284918fc1ea24a525832894084ef4a6db30964a0fb54046c170a355a",
+    "/lib/x86_64-linux-gnu/libcrypto.so.3": "7cc817ff1841b59516d684f357bc0c3fc2cc52c3fa9b4ffb8ce8bdc215f02915",
+    "/lib/x86_64-linux-gnu/libspdlog.so.1": "1de96ba8296808433bf3ad601f2410c179a3e422a05ad012b49e4ad364f72bc0",
+    "/lib/x86_64-linux-gnu/libfmt.so.8": "d463bedd51d449b2346d329fad8080e0900120ad0aeab8bf93e325b6cff4a587",
+    "/lib/x86_64-linux-gnu/libstdc++.so.6": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128",
+    "/lib/x86_64-linux-gnu/libgcc_s.so.1": "fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a",
+    "/lib/x86_64-linux-gnu/libc.so.6": "4ebb1967c395ca547dcfeaeeab7a2819724604a331aede44e8a749a7e1a4628e",
+    "/lib/x86_64-linux-gnu/libyaml-cpp.so.0.7": "0ff4f6210a56b6c232c1497514a86424279f2250fe8d25ee26f600b3dab0a2b5",
+    "/lib/x86_64-linux-gnu/libsqlite3.so.0": "f5a7fc236f80f3185608d14e9f4dea3e3fd647582e123e8a00f253629fe16830",
+    "/lib/x86_64-linux-gnu/libwebsockets.so.16": "201f642c099180567f066a62c36cd1eb2060786f4d7dac2368b2b77113f0d232",
+    "/lib/x86_64-linux-gnu/libprotobuf.so.23": "4698f37e13553d965c752239367336d048d803453a236cdbb04b683cbe42b590",
+    "/lib/x86_64-linux-gnu/libm.so.6": "045fdb0436a8fb0d651f039e3444a9cbffc011d379c82b979cebf43571053eca",
+    "/lib/x86_64-linux-gnu/libdl.so.2": "9cb9b7e3171939e7409e26773f44f3f22e200ec2e6936a5d7484a4f9b81d92f2",
+    "/lib/x86_64-linux-gnu/librt.so.1": "37bf90d672ac5b85c5f0b7d443f2463af7662de8cb130535dcc4b12520e02419",
+    "/lib/x86_64-linux-gnu/libpthread.so.0": "fbed9505adacada2abb37c6b43be2df6de81e742712c6025694ba48de62c7e78",
+    "/lib/x86_64-linux-gnu/libssl.so.3": "51fc92556f11ddce62f3f988d3fe973fab8fb4742032e61a713688581c924262",
+    "/lib/x86_64-linux-gnu/libev.so.4": "e3a5c6cd1e86f87618dfd9eab1305349d05d923fae98e0d84e143881b40762c6",
+    "/lib/x86_64-linux-gnu/libuv.so.1": "553416c6997adcb8b61eb6a15747736f5deccc6a79e5dca0e7747ba96703c750",
+    "/lib/x86_64-linux-gnu/libcap.so.2": "00e8d9ef4e9c081a3c8d8164cfd06165937c9bcb6d4f9b47c6dcfa53d9e52046",
+    "/lib/x86_64-linux-gnu/libz.so.1": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370"
+  },
+  "summary": {
+    "aggregation": "median/min/max of per-run statistics; percentiles are not pooled",
+    "expected_runs": 162,
+    "passed_runs": 162,
+    "complete": true,
+    "completed_events": 43605,
+    "cases": {
+      "r2r/action_cancel/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 6487.871,
+            "min": 6476.604,
+            "max": 6784.578
+          },
+          "p95_us": {
+            "median": 7695.986,
+            "min": 7599.817,
+            "max": 8169.319
+          },
+          "p99_us": {
+            "median": 7852.746,
+            "min": 7812.28,
+            "max": 8305.734
+          },
+          "completions_per_s": {
+            "median": 148.52230708438645,
+            "min": 143.68110225336912,
+            "max": 150.14868946943082
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 21.020816525720317,
+            "min": 20.793122991814105,
+            "max": 21.552165338005373
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.5,
+            "min": 50.25,
+            "max": 51.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 50.75,
+            "min": 50.25,
+            "max": 51.0
+          }
+        }
+      },
+      "r2r/action_cancel/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 6827.653,
+            "min": 6538.895,
+            "max": 6983.304
+          },
+          "p95_us": {
+            "median": 8107.973,
+            "min": 7523.907,
+            "max": 8194.244
+          },
+          "p99_us": {
+            "median": 8208.693,
+            "min": 8035.804,
+            "max": 8410.487
+          },
+          "completions_per_s": {
+            "median": 569.1873911969842,
+            "min": 547.2927006302798,
+            "max": 586.6412449203027
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 79.6862347675778,
+            "min": 41.0648871444212,
+            "max": 103.98561311975317
+          },
+          "aggregate_rss_before_mib": {
+            "median": 51.0,
+            "min": 50.25,
+            "max": 51.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 51.0,
+            "min": 50.25,
+            "max": 51.75
+          }
+        }
+      },
+      "r2r/action_feedback/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 13147.441,
+            "min": 13092.846,
+            "max": 13176.703
+          },
+          "p95_us": {
+            "median": 13513.813,
+            "min": 13488.28,
+            "max": 13573.218
+          },
+          "p99_us": {
+            "median": 13631.998,
+            "min": 13609.409,
+            "max": 13700.511
+          },
+          "completions_per_s": {
+            "median": 75.8800928477011,
+            "min": 75.61925662246283,
+            "max": 76.12191496509485
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 8.318118228470912,
+            "min": 6.850972346858537,
+            "max": 9.864412070201144
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.25,
+            "min": 50.25,
+            "max": 50.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 50.25,
+            "min": 50.25,
+            "max": 50.5
+          }
+        }
+      },
+      "r2r/action_feedback/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 13275.231,
+            "min": 12599.341,
+            "max": 13398.326
+          },
+          "p95_us": {
+            "median": 13734.879,
+            "min": 13007.597,
+            "max": 13806.923
+          },
+          "p99_us": {
+            "median": 14146.733,
+            "min": 13103.753,
+            "max": 14375.27
+          },
+          "completions_per_s": {
+            "median": 297.7479964276791,
+            "min": 292.01228997965086,
+            "max": 310.5827465004336
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 29.774799642767913,
+            "min": 12.42330986001734,
+            "max": 35.0414747975581
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.75,
+            "min": 50.5,
+            "max": 51.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 50.75,
+            "min": 50.75,
+            "max": 51.5
+          }
+        }
+      },
+      "r2r/action_short/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 136.881,
+            "min": 53.164,
+            "max": 170.817
+          },
+          "p95_us": {
+            "median": 322.895,
+            "min": 108.429,
+            "max": 622.588
+          },
+          "p99_us": {
+            "median": 482.561,
+            "min": 244.522,
+            "max": 901.397
+          },
+          "completions_per_s": {
+            "median": 6735.361214391015,
+            "min": 4363.634586447005,
+            "max": 14534.578100441106
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 134.70722428782028,
+            "min": 116.36358897192014,
+            "max": 145.3457810044111
+          },
+          "aggregate_rss_before_mib": {
+            "median": 51.0,
+            "min": 50.75,
+            "max": 51.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 51.5,
+            "min": 51.25,
+            "max": 51.75
+          }
+        }
+      },
+      "r2r/action_short/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 133.931,
+            "min": 121.259,
+            "max": 246.406
+          },
+          "p95_us": {
+            "median": 474.266,
+            "min": 242.92,
+            "max": 773.523
+          },
+          "p99_us": {
+            "median": 633.044,
+            "min": 422.022,
+            "max": 928.444
+          },
+          "completions_per_s": {
+            "median": 17919.94693784245,
+            "min": 12379.492602974631,
+            "max": 29034.827178417752
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 268.7992040676368,
+            "min": 268.222339731117,
+            "max": 338.73965041487384
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.75,
+            "min": 50.5,
+            "max": 51.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 52.25,
+            "min": 52.0,
+            "max": 52.75
+          }
+        }
+      },
+      "r2r/service/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 6682.705,
+            "min": 5369.807,
+            "max": 7197.887
+          },
+          "p95_us": {
+            "median": 7605.876,
+            "min": 7461.264,
+            "max": 10946.62
+          },
+          "p99_us": {
+            "median": 7605.876,
+            "min": 7461.264,
+            "max": 10946.62
+          },
+          "completions_per_s": {
+            "median": 173.99511024288975,
+            "min": 130.26112068838862,
+            "max": 180.29733497764502
+          },
+          "confirmed_payload_mib_s": {
+            "median": 173.99511024288975,
+            "min": 130.26112068838862,
+            "max": 180.29733497764502
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 102.83772685925415,
+            "min": 100.73401119325196,
+            "max": 113.87200103851265
+          },
+          "aggregate_rss_before_mib": {
+            "median": 64.9921875,
+            "min": 64.59375,
+            "max": 65.40625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 105.96875,
+            "min": 105.3671875,
+            "max": 106.08984375
+          }
+        }
+      },
+      "r2r/service/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 6964.372,
+            "min": 5328.153,
+            "max": 9122.439
+          },
+          "p95_us": {
+            "median": 13407.391,
+            "min": 7785.188,
+            "max": 19761.307
+          },
+          "p99_us": {
+            "median": 13407.391,
+            "min": 7785.188,
+            "max": 19761.307
+          },
+          "completions_per_s": {
+            "median": 501.6473836052658,
+            "min": 358.065164354643,
+            "max": 692.5480373188622
+          },
+          "confirmed_payload_mib_s": {
+            "median": 501.6473836052658,
+            "min": 358.065164354643,
+            "max": 692.5480373188622
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 301.52855945654153,
+            "min": 218.69938020595643,
+            "max": 343.2324203614977
+          },
+          "aggregate_rss_before_mib": {
+            "median": 66.26953125,
+            "min": 65.48046875,
+            "max": 69.375
+          },
+          "aggregate_rss_after_mib": {
+            "median": 130.12109375,
+            "min": 126.99609375,
+            "max": 131.625
+          }
+        }
+      },
+      "r2r/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 187.424,
+            "min": 120.086,
+            "max": 202.764
+          },
+          "p95_us": {
+            "median": 265.938,
+            "min": 260.753,
+            "max": 440.689
+          },
+          "p99_us": {
+            "median": 415.431,
+            "min": 365.822,
+            "max": 547.003
+          },
+          "completions_per_s": {
+            "median": 5263.863898938726,
+            "min": 4296.186731865978,
+            "max": 7719.225025830457
+          },
+          "confirmed_payload_mib_s": {
+            "median": 1.2851230222018375,
+            "min": 1.0488737138344673,
+            "max": 1.8845764223218888
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 105.2772779787745,
+            "min": 100.24435707687283,
+            "max": 154.38450051660914
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.75,
+            "min": 50.75,
+            "max": 51.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 51.75,
+            "min": 51.5,
+            "max": 51.75
+          }
+        }
+      },
+      "r2r/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 301.019,
+            "min": 214.048,
+            "max": 313.216
+          },
+          "p95_us": {
+            "median": 736.503,
+            "min": 425.687,
+            "max": 817.525
+          },
+          "p99_us": {
+            "median": 904.411,
+            "min": 709.276,
+            "max": 1047.225
+          },
+          "completions_per_s": {
+            "median": 12305.572467741864,
+            "min": 10202.832132751904,
+            "max": 13112.714247272179
+          },
+          "confirmed_payload_mib_s": {
+            "median": 3.004290153257291,
+            "min": 2.490925813660133,
+            "max": 3.2013462517754343
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 221.06136287629127,
+            "min": 205.0928744623644,
+            "max": 262.2542849454436
+          },
+          "aggregate_rss_before_mib": {
+            "median": 51.0,
+            "min": 50.5,
+            "max": 51.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 52.5,
+            "min": 52.5,
+            "max": 52.5
+          }
+        }
+      },
+      "r2r/service/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 637.833,
+            "min": 397.891,
+            "max": 657.443
+          },
+          "p95_us": {
+            "median": 1023.39,
+            "min": 887.76,
+            "max": 1116.535
+          },
+          "p99_us": {
+            "median": 1204.038,
+            "min": 984.85,
+            "max": 1257.261
+          },
+          "completions_per_s": {
+            "median": 1619.7375516568725,
+            "min": 1498.8224052126725,
+            "max": 2072.5403062284695
+          },
+          "confirmed_payload_mib_s": {
+            "median": 101.23359697855453,
+            "min": 93.67640032579203,
+            "max": 129.53376913927934
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 99.92149368084483,
+            "min": 96.71854762399525,
+            "max": 102.58337827160193
+          },
+          "aggregate_rss_before_mib": {
+            "median": 54.75,
+            "min": 54.5,
+            "max": 55.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 93.0,
+            "min": 92.0,
+            "max": 93.0
+          }
+        }
+      },
+      "r2r/service/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 307,
+        "metrics": {
+          "p50_us": {
+            "median": 1204.588,
+            "min": 506.26,
+            "max": 1484.302
+          },
+          "p95_us": {
+            "median": 2290.973,
+            "min": 1111.424,
+            "max": 2583.798
+          },
+          "p99_us": {
+            "median": 2488.62,
+            "min": 1680.025,
+            "max": 2972.641
+          },
+          "completions_per_s": {
+            "median": 3074.688869779525,
+            "min": 2536.5144055180276,
+            "max": 6695.755909293576
+          },
+          "confirmed_payload_mib_s": {
+            "median": 192.1680543612203,
+            "min": 158.53215034487673,
+            "max": 418.4847443308485
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 256.13011912397025,
+            "min": 250.3818297866063,
+            "max": 261.72335801798994
+          },
+          "aggregate_rss_before_mib": {
+            "median": 55.25,
+            "min": 55.0,
+            "max": 55.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 94.5,
+            "min": 94.25,
+            "max": 95.0
+          }
+        }
+      },
+      "r2r/topic/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 2695.777,
+            "min": 2424.013,
+            "max": 5477.542
+          },
+          "p95_us": {
+            "median": 3184.901,
+            "min": 2803.794,
+            "max": 7328.348
+          },
+          "p99_us": {
+            "median": 3304.425,
+            "min": 3302.486,
+            "max": 7984.904
+          },
+          "completions_per_s": {
+            "median": 381.4356301074207,
+            "min": 212.80113800260415,
+            "max": 408.6428685918628
+          },
+          "confirmed_payload_mib_s": {
+            "median": 381.4356301074207,
+            "min": 212.80113800260415,
+            "max": 408.6428685918628
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 122.05940163437464,
+            "min": 121.29664866148437,
+            "max": 122.59286057755885
+          },
+          "aggregate_rss_before_mib": {
+            "median": 60.0390625,
+            "min": 59.2578125,
+            "max": 62.16015625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 61.0625,
+            "min": 59.66796875,
+            "max": 62.87109375
+          }
+        }
+      },
+      "r2r/topic/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 4822.425,
+            "min": 4703.912,
+            "max": 5159.983
+          },
+          "p95_us": {
+            "median": 12821.687,
+            "min": 7136.189,
+            "max": 12943.445
+          },
+          "p99_us": {
+            "median": 13777.123,
+            "min": 8567.762,
+            "max": 18397.482
+          },
+          "completions_per_s": {
+            "median": 658.1430559490702,
+            "min": 605.5465410869716,
+            "max": 750.7037866767689
+          },
+          "confirmed_payload_mib_s": {
+            "median": 658.1430559490702,
+            "min": 605.5465410869716,
+            "max": 750.7037866767689
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 240.22521173656605,
+            "min": 236.16315102391897,
+            "max": 250.09436126064668
+          },
+          "aggregate_rss_before_mib": {
+            "median": 61.30078125,
+            "min": 60.34765625,
+            "max": 61.60546875
+          },
+          "aggregate_rss_after_mib": {
+            "median": 66.33984375,
+            "min": 65.66015625,
+            "max": 68.19921875
+          }
+        }
+      },
+      "r2r/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 109.245,
+            "min": 45.31,
+            "max": 132.878
+          },
+          "p95_us": {
+            "median": 351.982,
+            "min": 62.089,
+            "max": 625.034
+          },
+          "p99_us": {
+            "median": 500.157,
+            "min": 144.196,
+            "max": 856.025
+          },
+          "completions_per_s": {
+            "median": 5813.06181425853,
+            "min": 5458.744717982143,
+            "max": 20181.296660419208
+          },
+          "confirmed_payload_mib_s": {
+            "median": 1.4192045444967114,
+            "min": 1.332701347163609,
+            "max": 4.927074379985158
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 134.54197773612805,
+            "min": 109.17489435964285,
+            "max": 155.01498171356081
+          },
+          "aggregate_rss_before_mib": {
+            "median": 49.5,
+            "min": 49.5,
+            "max": 49.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 49.5,
+            "min": 49.5,
+            "max": 49.75
+          }
+        }
+      },
+      "r2r/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 249.239,
+            "min": 127.964,
+            "max": 552.618
+          },
+          "p95_us": {
+            "median": 869.617,
+            "min": 205.604,
+            "max": 912.389
+          },
+          "p99_us": {
+            "median": 970.366,
+            "min": 239.351,
+            "max": 1005.667
+          },
+          "completions_per_s": {
+            "median": 9968.893894233592,
+            "min": 7944.567469014135,
+            "max": 29029.125260046534
+          },
+          "confirmed_payload_mib_s": {
+            "median": 2.433811985896873,
+            "min": 1.939591667239779,
+            "max": 7.087188784191048
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 199.37787788467185,
+            "min": 105.92756625352177,
+            "max": 338.67312803387625
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.0,
+            "min": 49.25,
+            "max": 50.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 50.0,
+            "min": 49.25,
+            "max": 50.0
+          }
+        }
+      },
+      "r2r/topic/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 494.684,
+            "min": 457.064,
+            "max": 569.084
+          },
+          "p95_us": {
+            "median": 1049.476,
+            "min": 700.861,
+            "max": 1446.103
+          },
+          "p99_us": {
+            "median": 1138.391,
+            "min": 788.433,
+            "max": 1518.849
+          },
+          "completions_per_s": {
+            "median": 1746.940453618827,
+            "min": 1296.46661679707,
+            "max": 2233.1023268375416
+          },
+          "confirmed_payload_mib_s": {
+            "median": 109.18377835117668,
+            "min": 81.02916354981687,
+            "max": 139.56889542734635
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 104.8164272171296,
+            "min": 103.71732934376558,
+            "max": 119.09879076466888
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.5,
+            "min": 50.0,
+            "max": 51.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 50.5,
+            "min": 50.0,
+            "max": 51.25
+          }
+        }
+      },
+      "r2r/topic/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 279.889,
+            "min": 224.435,
+            "max": 372.334
+          },
+          "p95_us": {
+            "median": 800.664,
+            "min": 419.509,
+            "max": 837.292
+          },
+          "p99_us": {
+            "median": 1111.416,
+            "min": 466.699,
+            "max": 1407.373
+          },
+          "completions_per_s": {
+            "median": 11679.51231339838,
+            "min": 11007.515913519892,
+            "max": 12116.160049627792
+          },
+          "confirmed_payload_mib_s": {
+            "median": 729.9695195873987,
+            "min": 687.9697445949932,
+            "max": 757.260003101737
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 330.22547740559673,
+            "min": 302.90400124069487,
+            "max": 369.85122325761535
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.5,
+            "min": 50.25,
+            "max": 50.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 50.75,
+            "min": 50.75,
+            "max": 50.75
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_cancel/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 6952.51,
+            "min": 6802.528,
+            "max": 7170.078
+          },
+          "p95_us": {
+            "median": 7285.117,
+            "min": 7013.223,
+            "max": 7589.915
+          },
+          "p99_us": {
+            "median": 7574.603,
+            "min": 7105.136,
+            "max": 7656.394
+          },
+          "completions_per_s": {
+            "median": 143.33062143675508,
+            "min": 138.96942823499631,
+            "max": 147.61031868988096
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 30.099430501718565,
+            "min": 11.808825495190476,
+            "max": 30.573274211699186
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.0,
+            "min": 38.0,
+            "max": 38.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.0,
+            "min": 38.0,
+            "max": 38.25
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_cancel/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 6925.43,
+            "min": 6732.562,
+            "max": 7329.62
+          },
+          "p95_us": {
+            "median": 7471.835,
+            "min": 7049.935,
+            "max": 8041.605
+          },
+          "p99_us": {
+            "median": 7604.41,
+            "min": 7402.687,
+            "max": 8404.598
+          },
+          "completions_per_s": {
+            "median": 566.4387702233652,
+            "min": 532.7733217978674,
+            "max": 587.4602370929596
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 79.30142783127113,
+            "min": 41.12221659650718,
+            "max": 95.89919792361614
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.0,
+            "min": 37.75,
+            "max": 38.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.25,
+            "min": 37.75,
+            "max": 38.25
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_feedback/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 13278.374,
+            "min": 12735.817,
+            "max": 13313.195
+          },
+          "p95_us": {
+            "median": 13554.856,
+            "min": 13106.184,
+            "max": 13599.836
+          },
+          "p99_us": {
+            "median": 13666.038,
+            "min": 13187.636,
+            "max": 13750.493
+          },
+          "completions_per_s": {
+            "median": 75.52767055831902,
+            "min": 75.24581007777547,
+            "max": 78.21108064291576
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 12.084427289331042,
+            "min": 7.821108064291576,
+            "max": 12.791787713221833
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.5,
+            "min": 37.25,
+            "max": 38.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 37.75,
+            "min": 37.25,
+            "max": 38.25
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_feedback/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 13422.047,
+            "min": 13234.437,
+            "max": 13759.212
+          },
+          "p95_us": {
+            "median": 14271.325,
+            "min": 14059.4,
+            "max": 14562.352
+          },
+          "p99_us": {
+            "median": 14558.992,
+            "min": 14288.245,
+            "max": 14739.638
+          },
+          "completions_per_s": {
+            "median": 291.7694147249091,
+            "min": 287.7199932963543,
+            "max": 298.4211931282767
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 57.543998659270855,
+            "min": 41.778967037958736,
+            "max": 61.27157709223091
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.75,
+            "min": 37.75,
+            "max": 37.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 37.75,
+            "min": 37.75,
+            "max": 38.0
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_short/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 395.498,
+            "min": 251.912,
+            "max": 458.241
+          },
+          "p95_us": {
+            "median": 648.87,
+            "min": 392.71,
+            "max": 783.955
+          },
+          "p99_us": {
+            "median": 732.977,
+            "min": 518.535,
+            "max": 1020.318
+          },
+          "completions_per_s": {
+            "median": 2517.391799836203,
+            "min": 2023.7056747830372,
+            "max": 4093.524089918514
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 136.4508029972838,
+            "min": 125.86958999181014,
+            "max": 148.40508281742274
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.75,
+            "min": 37.25,
+            "max": 38.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 37.75,
+            "min": 37.25,
+            "max": 38.25
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_short/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 1798.586,
+            "min": 1650.971,
+            "max": 2871.904
+          },
+          "p95_us": {
+            "median": 3426.997,
+            "min": 3225.404,
+            "max": 7268.691
+          },
+          "p99_us": {
+            "median": 4665.352,
+            "min": 4412.219,
+            "max": 8766.516
+          },
+          "completions_per_s": {
+            "median": 2122.4988314582683,
+            "min": 1195.7432115625115,
+            "max": 2330.932710914213
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 151.51062620942386,
+            "min": 149.46790144531394,
+            "max": 155.64991430693968
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.25,
+            "min": 38.0,
+            "max": 38.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 39.4375,
+            "min": 39.03125,
+            "max": 39.703125
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 4175.678,
+            "min": 2661.082,
+            "max": 4377.374
+          },
+          "p95_us": {
+            "median": 10708.754,
+            "min": 7140.139,
+            "max": 108563.983
+          },
+          "p99_us": {
+            "median": 10708.754,
+            "min": 7140.139,
+            "max": 108563.983
+          },
+          "completions_per_s": {
+            "median": 98.6925030203542,
+            "min": 49.23237260357248,
+            "max": 217.31332268032926
+          },
+          "confirmed_payload_mib_s": {
+            "median": 98.6925030203542,
+            "min": 49.23237260357248,
+            "max": 217.31332268032926
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 57.13776490652085,
+            "min": 20.729420043609466,
+            "max": 114.37543298964697
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.34375,
+            "min": 49.859375,
+            "max": 52.7890625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 65.79296875,
+            "min": 55.8671875,
+            "max": 70.47265625
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 108051.098,
+            "min": 15747.033,
+            "max": 115582.752
+          },
+          "p95_us": {
+            "median": 120106.969,
+            "min": 113612.971,
+            "max": 128137.425
+          },
+          "p99_us": {
+            "median": 120106.969,
+            "min": 113612.971,
+            "max": 128137.425
+          },
+          "completions_per_s": {
+            "median": 40.6030299609352,
+            "min": 39.267167922536444,
+            "max": 52.420497432005355
+          },
+          "confirmed_payload_mib_s": {
+            "median": 40.6030299609352,
+            "min": 39.267167922536444,
+            "max": 52.420497432005355
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 49.60063316530919,
+            "min": 38.466028384043874,
+            "max": 49.66152388295244
+          },
+          "aggregate_rss_before_mib": {
+            "median": 51.72265625,
+            "min": 50.75,
+            "max": 53.69140625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 69.4453125,
+            "min": 63.91015625,
+            "max": 72.29296875
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 47.987,
+            "min": 24.901,
+            "max": 100.29
+          },
+          "p95_us": {
+            "median": 54.311,
+            "min": 41.834,
+            "max": 169.278
+          },
+          "p99_us": {
+            "median": 101.664,
+            "min": 94.776,
+            "max": 277.363
+          },
+          "completions_per_s": {
+            "median": 19814.19437368025,
+            "min": 9672.115603447,
+            "max": 31887.148405658525
+          },
+          "confirmed_payload_mib_s": {
+            "median": 4.83744979826178,
+            "min": 2.361356348497803,
+            "max": 7.784948341225226
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 193.44231206894003,
+            "min": 66.04731457893416,
+            "max": 212.58098937105686
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.75,
+            "min": 37.5,
+            "max": 38.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 37.75,
+            "min": 37.5,
+            "max": 38.5
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 89.079,
+            "min": 74.702,
+            "max": 228.227
+          },
+          "p95_us": {
+            "median": 249.494,
+            "min": 181.786,
+            "max": 386.546
+          },
+          "p99_us": {
+            "median": 365.667,
+            "min": 232.682,
+            "max": 501.257
+          },
+          "completions_per_s": {
+            "median": 34207.58026295595,
+            "min": 18078.811686939345,
+            "max": 45313.96574158457
+          },
+          "confirmed_payload_mib_s": {
+            "median": 8.35146002513573,
+            "min": 4.413772384506676,
+            "max": 11.062979917379046
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 285.0631688579663,
+            "min": 226.56982870792285,
+            "max": 331.4448809272213
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.75,
+            "min": 37.25,
+            "max": 37.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 37.75,
+            "min": 37.5,
+            "max": 38.0
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 193.916,
+            "min": 74.153,
+            "max": 558.427
+          },
+          "p95_us": {
+            "median": 636.279,
+            "min": 137.159,
+            "max": 1068.694
+          },
+          "p99_us": {
+            "median": 762.479,
+            "min": 224.414,
+            "max": 1196.529
+          },
+          "completions_per_s": {
+            "median": 3940.3498284608104,
+            "min": 1823.8616771631325,
+            "max": 11803.298038193505
+          },
+          "confirmed_payload_mib_s": {
+            "median": 246.27186427880065,
+            "min": 113.99135482269578,
+            "max": 737.706127387094
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 109.43170062978795,
+            "min": 78.68865358795671,
+            "max": 118.21049485382431
+          },
+          "aggregate_rss_before_mib": {
+            "median": 40.40234375,
+            "min": 39.95703125,
+            "max": 40.81640625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 42.92578125,
+            "min": 42.35546875,
+            "max": 43.45703125
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 307,
+        "metrics": {
+          "p50_us": {
+            "median": 276.937,
+            "min": 211.545,
+            "max": 405.981
+          },
+          "p95_us": {
+            "median": 646.684,
+            "min": 421.536,
+            "max": 720.238
+          },
+          "p99_us": {
+            "median": 1116.753,
+            "min": 710.292,
+            "max": 1205.285
+          },
+          "completions_per_s": {
+            "median": 10463.354130073329,
+            "min": 8720.13623181951,
+            "max": 16481.76488671122
+          },
+          "confirmed_payload_mib_s": {
+            "median": 653.959633129583,
+            "min": 545.0085144887194,
+            "max": 1030.1103054194512
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 340.8522305597203,
+            "min": 340.8258674290987,
+            "max": 375.805714029246
+          },
+          "aggregate_rss_before_mib": {
+            "median": 40.2578125,
+            "min": 40.1953125,
+            "max": 40.47265625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 44.69140625,
+            "min": 44.0546875,
+            "max": 45.2109375
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 3430.902,
+            "min": 2430.054,
+            "max": 4165.296
+          },
+          "p95_us": {
+            "median": 105529.444,
+            "min": 105157.496,
+            "max": 106506.196
+          },
+          "p99_us": {
+            "median": 155774.027,
+            "min": 107447.169,
+            "max": 205935.547
+          },
+          "completions_per_s": {
+            "median": 81.01129333317068,
+            "min": 61.88338352374841,
+            "max": 102.05547722066281
+          },
+          "confirmed_payload_mib_s": {
+            "median": 81.01129333317068,
+            "min": 61.88338352374841,
+            "max": 102.05547722066281
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 40.822190888265126,
+            "min": 30.941691761874203,
+            "max": 45.36632426657559
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.109375,
+            "min": 55.94921875,
+            "max": 63.703125
+          },
+          "aggregate_rss_after_mib": {
+            "median": 60.62109375,
+            "min": 56.28515625,
+            "max": 63.74609375
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 111142.915,
+            "min": 111125.046,
+            "max": 116106.276
+          },
+          "p95_us": {
+            "median": 403312.666,
+            "min": 314156.052,
+            "max": 413956.044
+          },
+          "p99_us": {
+            "median": 602016.481,
+            "min": 410031.435,
+            "max": 697733.429
+          },
+          "completions_per_s": {
+            "median": 30.96386245357991,
+            "min": 29.577318518061194,
+            "max": 32.65580481326075
+          },
+          "confirmed_payload_mib_s": {
+            "median": 30.96386245357991,
+            "min": 29.577318518061194,
+            "max": 32.65580481326075
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 30.369898476332498,
+            "min": 29.281545332880587,
+            "max": 31.892778327187308
+          },
+          "aggregate_rss_before_mib": {
+            "median": 60.5546875,
+            "min": 59.671875,
+            "max": 63.78515625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 64.07421875,
+            "min": 62.55859375,
+            "max": 69.59375
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 46.47,
+            "min": 39.184,
+            "max": 65.826
+          },
+          "p95_us": {
+            "median": 60.907,
+            "min": 43.123,
+            "max": 117.579
+          },
+          "p99_us": {
+            "median": 162.52,
+            "min": 48.827,
+            "max": 198.136
+          },
+          "completions_per_s": {
+            "median": 19491.342238147947,
+            "min": 12447.110670870637,
+            "max": 24475.59607662722
+          },
+          "confirmed_payload_mib_s": {
+            "median": 4.758628476110339,
+            "min": 3.0388453786305267,
+            "max": 5.975487323395317
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 165.96147561160853,
+            "min": 163.17064051084813,
+            "max": 259.88456317530597
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.5,
+            "min": 37.5,
+            "max": 37.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 37.75,
+            "min": 37.5,
+            "max": 37.75
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 46.91,
+            "min": 33.0,
+            "max": 76.934
+          },
+          "p95_us": {
+            "median": 119.646,
+            "min": 56.349,
+            "max": 180.246
+          },
+          "p99_us": {
+            "median": 190.287,
+            "min": 147.032,
+            "max": 191.692
+          },
+          "completions_per_s": {
+            "median": 64873.1546020259,
+            "min": 45476.15007099206,
+            "max": 78582.00346389471
+          },
+          "confirmed_payload_mib_s": {
+            "median": 15.838172510260229,
+            "min": 11.102575700925795,
+            "max": 19.18505943942742
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 378.9679172582671,
+            "min": 324.3657730101295,
+            "max": 392.9100173194736
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.25,
+            "min": 37.0,
+            "max": 37.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 37.25,
+            "min": 37.0,
+            "max": 37.5
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 220.524,
+            "min": 73.135,
+            "max": 296.408
+          },
+          "p95_us": {
+            "median": 453.445,
+            "min": 125.94,
+            "max": 488.335
+          },
+          "p99_us": {
+            "median": 634.146,
+            "min": 187.135,
+            "max": 652.423
+          },
+          "completions_per_s": {
+            "median": 4128.840864536337,
+            "min": 3064.3925401040883,
+            "max": 11697.61706672972
+          },
+          "confirmed_payload_mib_s": {
+            "median": 258.05255403352106,
+            "min": 191.52453375650552,
+            "max": 731.1010666706075
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 116.9761706672972,
+            "min": 112.36105980381656,
+            "max": 123.86522593609013
+          },
+          "aggregate_rss_before_mib": {
+            "median": 40.6015625,
+            "min": 40.19921875,
+            "max": 40.953125
+          },
+          "aggregate_rss_after_mib": {
+            "median": 42.2421875,
+            "min": 42.06640625,
+            "max": 43.03125
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 138.183,
+            "min": 130.303,
+            "max": 187.247
+          },
+          "p95_us": {
+            "median": 434.647,
+            "min": 207.471,
+            "max": 642.818
+          },
+          "p99_us": {
+            "median": 559.696,
+            "min": 283.439,
+            "max": 822.105
+          },
+          "completions_per_s": {
+            "median": 18659.0105014777,
+            "min": 16144.57879305174,
+            "max": 20897.34887873185
+          },
+          "confirmed_payload_mib_s": {
+            "median": 1166.1881563423563,
+            "min": 1009.0361745657337,
+            "max": 1306.0843049207406
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 310.9835083579617,
+            "min": 295.9839445392819,
+            "max": 348.28914797886415
+          },
+          "aggregate_rss_before_mib": {
+            "median": 40.4765625,
+            "min": 40.1328125,
+            "max": 40.8203125
+          },
+          "aggregate_rss_after_mib": {
+            "median": 43.078125,
+            "min": 43.0078125,
+            "max": 44.234375
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_cancel/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 6651.569,
+            "min": 6650.05,
+            "max": 6827.653
+          },
+          "p95_us": {
+            "median": 7040.856,
+            "min": 6943.035,
+            "max": 7078.341
+          },
+          "p99_us": {
+            "median": 7146.434,
+            "min": 7056.92,
+            "max": 7178.033
+          },
+          "completions_per_s": {
+            "median": 149.84193810777248,
+            "min": 146.0096305324126,
+            "max": 150.02067554946288
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 24.00330808791406,
+            "min": 16.482613191854973,
+            "max": 30.662022411806646
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.5,
+            "min": 56.25,
+            "max": 56.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.5,
+            "min": 56.5,
+            "max": 56.5
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_cancel/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 6640.355,
+            "min": 6517.337,
+            "max": 6718.676
+          },
+          "p95_us": {
+            "median": 7063.761,
+            "min": 7046.742,
+            "max": 7119.689
+          },
+          "p99_us": {
+            "median": 7355.094,
+            "min": 7181.39,
+            "max": 7432.093
+          },
+          "completions_per_s": {
+            "median": 593.4287803392393,
+            "min": 584.6291399496753,
+            "max": 601.8447564922574
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 84.25826590891603,
+            "min": 83.08002924749348,
+            "max": 87.69437099245128
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.5,
+            "min": 56.0,
+            "max": 56.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.5,
+            "min": 56.5,
+            "max": 56.5
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_feedback/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 13187.215,
+            "min": 13114.249,
+            "max": 13248.052
+          },
+          "p95_us": {
+            "median": 13517.129,
+            "min": 13429.761,
+            "max": 13535.285
+          },
+          "p99_us": {
+            "median": 13604.875,
+            "min": 13480.219,
+            "max": 13632.02
+          },
+          "completions_per_s": {
+            "median": 75.68355288531602,
+            "min": 75.53176011377349,
+            "max": 76.15162261726189
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 15.861669623892436,
+            "min": 9.899710940244049,
+            "max": 15.893546105916364
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.5,
+            "min": 56.25,
+            "max": 56.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.5,
+            "min": 56.5,
+            "max": 56.75
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_feedback/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 12841.997,
+            "min": 12775.543,
+            "max": 13006.054
+          },
+          "p95_us": {
+            "median": 13439.765,
+            "min": 13276.974,
+            "max": 13695.64
+          },
+          "p99_us": {
+            "median": 13614.284,
+            "min": 13395.281,
+            "max": 14680.312
+          },
+          "completions_per_s": {
+            "median": 306.5920883047023,
+            "min": 305.64266235591515,
+            "max": 309.3703965008253
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 37.12444758009904,
+            "min": 36.67711948270983,
+            "max": 42.922892362658324
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.75,
+            "min": 56.25,
+            "max": 56.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.75,
+            "min": 56.25,
+            "max": 56.75
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_short/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 134.043,
+            "min": 116.6,
+            "max": 290.032
+          },
+          "p95_us": {
+            "median": 281.597,
+            "min": 183.216,
+            "max": 437.932
+          },
+          "p99_us": {
+            "median": 426.141,
+            "min": 198.972,
+            "max": 486.209
+          },
+          "completions_per_s": {
+            "median": 6763.216390032705,
+            "min": 3864.3269832737246,
+            "max": 8157.11539601966
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 217.5230772271909,
+            "min": 202.89649170098113,
+            "max": 218.97852905217775
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.5,
+            "min": 56.25,
+            "max": 56.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.5,
+            "min": 56.25,
+            "max": 56.5
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_short/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 453.213,
+            "min": 416.674,
+            "max": 640.301
+          },
+          "p95_us": {
+            "median": 766.623,
+            "min": 670.249,
+            "max": 1047.123
+          },
+          "p99_us": {
+            "median": 962.277,
+            "min": 811.548,
+            "max": 1484.967
+          },
+          "completions_per_s": {
+            "median": 8858.45281983599,
+            "min": 5974.17459907613,
+            "max": 9466.46468596881
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 268.2164994357829,
+            "min": 265.7535845950797,
+            "max": 278.79481462355267
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.5,
+            "min": 56.25,
+            "max": 56.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.75,
+            "min": 56.5,
+            "max": 57.0
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 22372.938,
+            "min": 3557.984,
+            "max": 22906.667
+          },
+          "p95_us": {
+            "median": 33428.705,
+            "min": 6101.264,
+            "max": 33476.327
+          },
+          "p99_us": {
+            "median": 33428.705,
+            "min": 6101.264,
+            "max": 33476.327
+          },
+          "completions_per_s": {
+            "median": 46.49314799034016,
+            "min": 38.0516241819081,
+            "max": 245.6763611162179
+          },
+          "confirmed_payload_mib_s": {
+            "median": 46.49314799034016,
+            "min": 38.0516241819081,
+            "max": 245.6763611162179
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 12.235038944826359,
+            "min": 10.013585311028447,
+            "max": 90.51234356913291
+          },
+          "aggregate_rss_before_mib": {
+            "median": 66.49609375,
+            "min": 65.734375,
+            "max": 67.5390625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 69.5390625,
+            "min": 68.984375,
+            "max": 70.49609375
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 20314.38,
+            "min": 18130.577,
+            "max": 22917.093
+          },
+          "p95_us": {
+            "median": 34192.713,
+            "min": 31429.838,
+            "max": 41624.001
+          },
+          "p99_us": {
+            "median": 34192.713,
+            "min": 31429.838,
+            "max": 41624.001
+          },
+          "completions_per_s": {
+            "median": 178.69511615807983,
+            "min": 153.7240309949071,
+            "max": 185.30273864183937
+          },
+          "confirmed_payload_mib_s": {
+            "median": 178.69511615807983,
+            "min": 153.7240309949071,
+            "max": 185.30273864183937
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 121.36107710124247,
+            "min": 103.45506724941463,
+            "max": 146.2916357698732
+          },
+          "aggregate_rss_before_mib": {
+            "median": 66.37890625,
+            "min": 66.015625,
+            "max": 67.234375
+          },
+          "aggregate_rss_after_mib": {
+            "median": 86.33984375,
+            "min": 83.49609375,
+            "max": 86.67578125
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 53.14,
+            "min": 49.314,
+            "max": 117.034
+          },
+          "p95_us": {
+            "median": 130.217,
+            "min": 62.298,
+            "max": 182.982
+          },
+          "p99_us": {
+            "median": 167.796,
+            "min": 101.213,
+            "max": 266.222
+          },
+          "completions_per_s": {
+            "median": 18417.20343606081,
+            "min": 7891.662831756956,
+            "max": 19460.672122314736
+          },
+          "confirmed_payload_mib_s": {
+            "median": 4.496387557632033,
+            "min": 1.926675496034413,
+            "max": 4.751140654861996
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 157.83325663513912,
+            "min": 122.78135624040543,
+            "max": 194.6067212231474
+          },
+          "aggregate_rss_before_mib": {
+            "median": 55.5,
+            "min": 55.5,
+            "max": 55.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 55.5,
+            "min": 55.5,
+            "max": 55.75
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 88.922,
+            "min": 75.955,
+            "max": 98.514
+          },
+          "p95_us": {
+            "median": 113.119,
+            "min": 112.262,
+            "max": 141.415
+          },
+          "p99_us": {
+            "median": 183.223,
+            "min": 170.738,
+            "max": 191.654
+          },
+          "completions_per_s": {
+            "median": 42807.391495212956,
+            "min": 39311.967191804666,
+            "max": 49191.819400433706
+          },
+          "confirmed_payload_mib_s": {
+            "median": 10.451023314260976,
+            "min": 9.597648240186686,
+            "max": 12.00972153330901
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 285.38260996808634,
+            "min": 196.55983595902336,
+            "max": 327.94546266955797
+          },
+          "aggregate_rss_before_mib": {
+            "median": 55.75,
+            "min": 55.25,
+            "max": 55.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 55.75,
+            "min": 55.25,
+            "max": 56.0
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 82.54,
+            "min": 75.501,
+            "max": 203.143
+          },
+          "p95_us": {
+            "median": 176.315,
+            "min": 139.499,
+            "max": 587.466
+          },
+          "p99_us": {
+            "median": 247.931,
+            "min": 191.712,
+            "max": 676.482
+          },
+          "completions_per_s": {
+            "median": 10287.477030207016,
+            "min": 4292.409401939028,
+            "max": 11544.492647832134
+          },
+          "confirmed_payload_mib_s": {
+            "median": 642.9673143879385,
+            "min": 268.27558762118923,
+            "max": 721.5307904895084
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 114.46425071837407,
+            "min": 102.87477030207017,
+            "max": 153.92656863776176
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.75,
+            "min": 56.25,
+            "max": 57.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.75,
+            "min": 56.75,
+            "max": 57.5
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 307,
+        "metrics": {
+          "p50_us": {
+            "median": 292.001,
+            "min": 149.436,
+            "max": 321.327
+          },
+          "p95_us": {
+            "median": 465.909,
+            "min": 242.799,
+            "max": 755.758
+          },
+          "p99_us": {
+            "median": 551.766,
+            "min": 353.273,
+            "max": 856.057
+          },
+          "completions_per_s": {
+            "median": 13068.896069923276,
+            "min": 10256.18205571706,
+            "max": 23817.991443522344
+          },
+          "confirmed_payload_mib_s": {
+            "median": 816.8060043702047,
+            "min": 641.0113784823162,
+            "max": 1488.6244652201465
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 340.55755231070435,
+            "min": 334.07759139143513,
+            "max": 387.91517008994043
+          },
+          "aggregate_rss_before_mib": {
+            "median": 57.0,
+            "min": 56.75,
+            "max": 57.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 58.69140625,
+            "min": 58.55078125,
+            "max": 58.6953125
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 10862.063,
+            "min": 3020.256,
+            "max": 13720.139
+          },
+          "p95_us": {
+            "median": 24059.129,
+            "min": 13122.312,
+            "max": 24199.131
+          },
+          "p99_us": {
+            "median": 24253.942,
+            "min": 14235.51,
+            "max": 34001.586
+          },
+          "completions_per_s": {
+            "median": 76.89323791061926,
+            "min": 69.73762325289802,
+            "max": 221.50082259203487
+          },
+          "confirmed_payload_mib_s": {
+            "median": 76.89323791061926,
+            "min": 69.73762325289802,
+            "max": 221.50082259203487
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 30.684554231275126,
+            "min": 29.988362785141508,
+            "max": 81.95530435905289
+          },
+          "aggregate_rss_before_mib": {
+            "median": 68.76171875,
+            "min": 68.3359375,
+            "max": 69.734375
+          },
+          "aggregate_rss_after_mib": {
+            "median": 70.76171875,
+            "min": 70.734375,
+            "max": 72.3359375
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 15029.764,
+            "min": 12677.994,
+            "max": 20055.096
+          },
+          "p95_us": {
+            "median": 32943.836,
+            "min": 25119.543,
+            "max": 33219.719
+          },
+          "p99_us": {
+            "median": 34504.902,
+            "min": 29685.878,
+            "max": 34971.128
+          },
+          "completions_per_s": {
+            "median": 246.24114977911947,
+            "min": 214.52087283265942,
+            "max": 254.52766278415936
+          },
+          "confirmed_payload_mib_s": {
+            "median": 246.24114977911947,
+            "min": 214.52087283265942,
+            "max": 254.52766278415936
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 101.81106511366376,
+            "min": 77.22751421975738,
+            "max": 108.34610590281255
+          },
+          "aggregate_rss_before_mib": {
+            "median": 70.12890625,
+            "min": 67.7421875,
+            "max": 71.2109375
+          },
+          "aggregate_rss_after_mib": {
+            "median": 85.953125,
+            "min": 82.078125,
+            "max": 87.6171875
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 60.559,
+            "min": 39.587,
+            "max": 73.635
+          },
+          "p95_us": {
+            "median": 93.201,
+            "min": 54.716,
+            "max": 142.52
+          },
+          "p99_us": {
+            "median": 149.152,
+            "min": 119.473,
+            "max": 236.164
+          },
+          "completions_per_s": {
+            "median": 15428.547977178503,
+            "min": 10556.476940502147,
+            "max": 22418.111682100418
+          },
+          "confirmed_payload_mib_s": {
+            "median": 3.7667353459908455,
+            "min": 2.577264878052282,
+            "max": 5.473171797387797
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 175.94128234170248,
+            "min": 154.28547977178505,
+            "max": 224.18111682100417
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.25,
+            "min": 55.5,
+            "max": 56.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.25,
+            "min": 55.75,
+            "max": 56.25
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 73.045,
+            "min": 33.06,
+            "max": 164.547
+          },
+          "p95_us": {
+            "median": 93.152,
+            "min": 78.033,
+            "max": 207.664
+          },
+          "p99_us": {
+            "median": 121.467,
+            "min": 87.266,
+            "max": 276.366
+          },
+          "completions_per_s": {
+            "median": 52466.27795567246,
+            "min": 25345.816204137907,
+            "max": 91392.68282763477
+          },
+          "confirmed_payload_mib_s": {
+            "median": 12.809149891521598,
+            "min": 6.187943409213356,
+            "max": 22.31266670596552
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 295.7011890482756,
+            "min": 262.3313897783624,
+            "max": 304.64227609211594
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.0,
+            "min": 56.0,
+            "max": 56.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.0,
+            "min": 56.0,
+            "max": 56.25
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 116.643,
+            "min": 67.766,
+            "max": 313.939
+          },
+          "p95_us": {
+            "median": 149.596,
+            "min": 80.91,
+            "max": 664.503
+          },
+          "p99_us": {
+            "median": 183.817,
+            "min": 151.169,
+            "max": 783.36
+          },
+          "completions_per_s": {
+            "median": 8096.335380005955,
+            "min": 2907.815727917776,
+            "max": 14140.762714089378
+          },
+          "confirmed_payload_mib_s": {
+            "median": 506.0209612503722,
+            "min": 181.738482994861,
+            "max": 883.7976696305861
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 135.69806730282951,
+            "min": 134.93892300009924,
+            "max": 141.4076271408938
+          },
+          "aggregate_rss_before_mib": {
+            "median": 57.25,
+            "min": 57.25,
+            "max": 57.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 57.5,
+            "min": 57.25,
+            "max": 57.5
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 141.293,
+            "min": 139.171,
+            "max": 207.862
+          },
+          "p95_us": {
+            "median": 399.567,
+            "min": 179.422,
+            "max": 500.029
+          },
+          "p99_us": {
+            "median": 557.103,
+            "min": 268.742,
+            "max": 964.204
+          },
+          "completions_per_s": {
+            "median": 17958.639636639255,
+            "min": 17008.556607963146,
+            "max": 28514.989260542166
+          },
+          "confirmed_payload_mib_s": {
+            "median": 1122.4149772899534,
+            "min": 1063.0347879976966,
+            "max": 1782.1868287838854
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 299.3106606106543,
+            "min": 285.14989260542166,
+            "max": 368.5187265058682
+          },
+          "aggregate_rss_before_mib": {
+            "median": 57.25,
+            "min": 56.75,
+            "max": 57.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 58.0,
+            "min": 57.25,
+            "max": 58.0
+          }
+        }
+      }
+    }
+  },
+  "controlled_small_summary": {
+    "aggregation": "median/min/max of per-run statistics; percentiles are not pooled",
+    "expected_runs": 36,
+    "passed_runs": 36,
+    "complete": true,
+    "completed_events": 16200,
+    "cases": {
+      "r2r/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 89.535,
+            "min": 35.242,
+            "max": 92.912
+          },
+          "p95_us": {
+            "median": 101.634,
+            "min": 45.847,
+            "max": 122.095
+          },
+          "p99_us": {
+            "median": 151.372,
+            "min": 135.463,
+            "max": 165.083
+          },
+          "completions_per_s": {
+            "median": 12393.95883743179,
+            "min": 10427.421030794363,
+            "max": 25463.380475953018
+          },
+          "confirmed_payload_mib_s": {
+            "median": 3.0258688567948706,
+            "min": 2.54575708759628,
+            "max": 6.216645624011967
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 84.87793491984341,
+            "min": 69.51614020529577,
+            "max": 123.93958837431789
+          },
+          "aggregate_rss_before_mib": {
+            "median": 52.0,
+            "min": 51.5,
+            "max": 52.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 53.0,
+            "min": 52.75,
+            "max": 53.0
+          }
+        }
+      },
+      "r2r/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 199.177,
+            "min": 138.44,
+            "max": 207.476
+          },
+          "p95_us": {
+            "median": 327.884,
+            "min": 256.284,
+            "max": 328.06
+          },
+          "p99_us": {
+            "median": 348.037,
+            "min": 295.549,
+            "max": 362.014
+          },
+          "completions_per_s": {
+            "median": 18657.167763573383,
+            "min": 18370.791837159097,
+            "max": 25796.553503062332
+          },
+          "confirmed_payload_mib_s": {
+            "median": 4.554972598528658,
+            "min": 4.48505660086892,
+            "max": 6.297986695083577
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 248.7622368476451,
+            "min": 244.9438911621213,
+            "max": 257.9655350306233
+          },
+          "aggregate_rss_before_mib": {
+            "median": 51.75,
+            "min": 51.75,
+            "max": 51.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 54.5,
+            "min": 54.5,
+            "max": 54.5
+          }
+        }
+      },
+      "r2r/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 53.501,
+            "min": 41.991,
+            "max": 65.71
+          },
+          "p95_us": {
+            "median": 77.435,
+            "min": 51.381,
+            "max": 85.46
+          },
+          "p99_us": {
+            "median": 98.756,
+            "min": 58.912,
+            "max": 155.97
+          },
+          "completions_per_s": {
+            "median": 16393.043098512462,
+            "min": 14453.941647703095,
+            "max": 23074.155953143774
+          },
+          "confirmed_payload_mib_s": {
+            "median": 4.002207787722769,
+            "min": 3.5287943475837635,
+            "max": 5.633338855747992
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 153.82770635429185,
+            "min": 144.53941647703095,
+            "max": 163.93043098512464
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.5,
+            "min": 50.5,
+            "max": 50.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 50.5,
+            "min": 50.5,
+            "max": 50.75
+          }
+        }
+      },
+      "r2r/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 48.496,
+            "min": 43.039,
+            "max": 93.45
+          },
+          "p95_us": {
+            "median": 75.045,
+            "min": 59.448,
+            "max": 136.008
+          },
+          "p99_us": {
+            "median": 150.961,
+            "min": 75.273,
+            "max": 217.286
+          },
+          "completions_per_s": {
+            "median": 73719.63733870143,
+            "min": 41597.830922704365,
+            "max": 88720.22844867357
+          },
+          "confirmed_payload_mib_s": {
+            "median": 17.997958334643904,
+            "min": 10.15572044011337,
+            "max": 21.660212023601947
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 346.6485910225364,
+            "min": 295.7340948289119,
+            "max": 491.4642489246761
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.5,
+            "min": 50.5,
+            "max": 50.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 50.5,
+            "min": 50.5,
+            "max": 50.75
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 31.395,
+            "min": 20.536,
+            "max": 52.857
+          },
+          "p95_us": {
+            "median": 34.992,
+            "min": 27.095,
+            "max": 71.982
+          },
+          "p99_us": {
+            "median": 47.848,
+            "min": 46.197,
+            "max": 78.373
+          },
+          "completions_per_s": {
+            "median": 30208.754577633277,
+            "min": 17176.174012964002,
+            "max": 42398.7038433577
+          },
+          "confirmed_payload_mib_s": {
+            "median": 7.375184223054999,
+            "min": 4.19340185863379,
+            "max": 10.351246055507252
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 141.32901281119234,
+            "min": 100.69584859211093,
+            "max": 171.76174012964003
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.25,
+            "min": 38.0,
+            "max": 38.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.25,
+            "min": 38.0,
+            "max": 38.5
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 63.229,
+            "min": 62.896,
+            "max": 77.087
+          },
+          "p95_us": {
+            "median": 94.335,
+            "min": 91.773,
+            "max": 109.62
+          },
+          "p99_us": {
+            "median": 121.065,
+            "min": 119.796,
+            "max": 145.818
+          },
+          "completions_per_s": {
+            "median": 60028.54957817938,
+            "min": 50636.8384181018,
+            "max": 61008.18465469266
+          },
+          "confirmed_payload_mib_s": {
+            "median": 14.6554076118602,
+            "min": 12.362509379419384,
+            "max": 14.894576331712075
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 300.1427478908969,
+            "min": 253.18419209050896,
+            "max": 508.40153878910553
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.0,
+            "min": 37.75,
+            "max": 38.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.25,
+            "min": 38.0,
+            "max": 38.25
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 33.252,
+            "min": 21.832,
+            "max": 38.245
+          },
+          "p95_us": {
+            "median": 39.246,
+            "min": 24.373,
+            "max": 42.866
+          },
+          "p99_us": {
+            "median": 44.48,
+            "min": 30.231,
+            "max": 47.406
+          },
+          "completions_per_s": {
+            "median": 28709.08178308279,
+            "min": 25293.298987281603,
+            "max": 43723.09117007802
+          },
+          "confirmed_payload_mib_s": {
+            "median": 7.009053169697947,
+            "min": 6.175121823066798,
+            "max": 10.674582805194829
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 168.62199324854402,
+            "min": 145.7436372335934,
+            "max": 287.09081783082786
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.25,
+            "min": 37.75,
+            "max": 38.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.25,
+            "min": 37.75,
+            "max": 38.5
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 52.897,
+            "min": 30.398,
+            "max": 55.887
+          },
+          "p95_us": {
+            "median": 76.402,
+            "min": 42.533,
+            "max": 90.089
+          },
+          "p99_us": {
+            "median": 89.609,
+            "min": 50.998,
+            "max": 119.042
+          },
+          "completions_per_s": {
+            "median": 72350.06143123133,
+            "min": 65860.6638623196,
+            "max": 123759.18525203042
+          },
+          "confirmed_payload_mib_s": {
+            "median": 17.66358921660921,
+            "min": 16.079263638261622,
+            "max": 30.21464483692149
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 329.303319311598,
+            "min": 241.16687143743772,
+            "max": 412.53061750676807
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.5,
+            "min": 38.25,
+            "max": 38.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.5,
+            "min": 38.25,
+            "max": 38.5
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 22.996,
+            "min": 20.351,
+            "max": 51.473
+          },
+          "p95_us": {
+            "median": 31.271,
+            "min": 25.109,
+            "max": 71.625
+          },
+          "p99_us": {
+            "median": 46.213,
+            "min": 36.86,
+            "max": 112.251
+          },
+          "completions_per_s": {
+            "median": 42043.39298590075,
+            "min": 16964.68145587277,
+            "max": 46874.245617609595
+          },
+          "confirmed_payload_mib_s": {
+            "median": 10.264500240698425,
+            "min": 4.141767933562688,
+            "max": 11.443907621486717
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 156.24748539203196,
+            "min": 140.14464328633585,
+            "max": 169.64681455872773
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.25,
+            "min": 55.5,
+            "max": 56.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.25,
+            "min": 55.75,
+            "max": 56.25
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 96.232,
+            "min": 43.8,
+            "max": 127.327
+          },
+          "p95_us": {
+            "median": 200.535,
+            "min": 67.686,
+            "max": 229.207
+          },
+          "p99_us": {
+            "median": 287.225,
+            "min": 82.106,
+            "max": 312.11
+          },
+          "completions_per_s": {
+            "median": 36367.41637085309,
+            "min": 28976.25864053923,
+            "max": 85164.63317179495
+          },
+          "confirmed_payload_mib_s": {
+            "median": 8.878763762415305,
+            "min": 7.074281894662898,
+            "max": 20.79214677045775
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 338.05635080629094,
+            "min": 303.0618030904424,
+            "max": 425.82316585897473
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.0,
+            "min": 55.75,
+            "max": 56.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.25,
+            "min": 56.25,
+            "max": 56.5
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 19.545,
+            "min": 18.83,
+            "max": 54.276
+          },
+          "p95_us": {
+            "median": 21.756,
+            "min": 21.604,
+            "max": 77.351
+          },
+          "p99_us": {
+            "median": 29.286,
+            "min": 25.036,
+            "max": 118.462
+          },
+          "completions_per_s": {
+            "median": 49475.32245129113,
+            "min": 16027.43469421391,
+            "max": 50424.778332674454
+          },
+          "confirmed_payload_mib_s": {
+            "median": 12.07893614533475,
+            "min": 3.9129479233920677,
+            "max": 12.310736897625599
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 168.08259444224817,
+            "min": 164.9177415043038,
+            "max": 213.69912925618544
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.25,
+            "min": 56.25,
+            "max": 56.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.25,
+            "min": 56.25,
+            "max": 56.25
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 37.705,
+            "min": 36.537,
+            "max": 39.219
+          },
+          "p95_us": {
+            "median": 53.658,
+            "min": 53.088,
+            "max": 57.226
+          },
+          "p99_us": {
+            "median": 63.477,
+            "min": 61.556,
+            "max": 67.879
+          },
+          "completions_per_s": {
+            "median": 102874.96080035347,
+            "min": 98180.71141743493,
+            "max": 104213.58087069404
+          },
+          "confirmed_payload_mib_s": {
+            "median": 25.115957226648796,
+            "min": 23.9699002483972,
+            "max": 25.442768767259288
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 347.37860290231356,
+            "min": 171.45826800058913,
+            "max": 490.90355708717465
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.5,
+            "min": 56.25,
+            "max": 56.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.5,
+            "min": 56.25,
+            "max": 56.5
+          }
+        }
+      }
+    }
+  },
+  "json_service_summary": {
+    "aggregation": "median/min/max of per-run statistics; percentiles are not pooled",
+    "expected_runs": 18,
+    "passed_runs": 18,
+    "complete": true,
+    "completed_events": 4635,
+    "cases": {
+      "r2r/service/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 21903.643,
+            "min": 19218.843,
+            "max": 24646.251
+          },
+          "p95_us": {
+            "median": 36192.947,
+            "min": 26275.083,
+            "max": 36458.845
+          },
+          "p99_us": {
+            "median": 36192.947,
+            "min": 26275.083,
+            "max": 36458.845
+          },
+          "completions_per_s": {
+            "median": 40.19492082594893,
+            "min": 37.89315781637463,
+            "max": 49.10817867509391
+          },
+          "confirmed_payload_mib_s": {
+            "median": 40.19492082594893,
+            "min": 37.89315781637463,
+            "max": 49.10817867509391
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 101.71321308605823,
+            "min": 100.8009983330875,
+            "max": 103.66058528797353
+          },
+          "aggregate_rss_before_mib": {
+            "median": 89.96875,
+            "min": 89.6875,
+            "max": 93.296875
+          },
+          "aggregate_rss_after_mib": {
+            "median": 157.87109375,
+            "min": 154.875,
+            "max": 159.125
+          }
+        }
+      },
+      "r2r/service/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 32337.874,
+            "min": 32182.512,
+            "max": 32945.896
+          },
+          "p95_us": {
+            "median": 48660.522,
+            "min": 43123.008,
+            "max": 49260.353
+          },
+          "p99_us": {
+            "median": 48660.522,
+            "min": 43123.008,
+            "max": 49260.353
+          },
+          "completions_per_s": {
+            "median": 109.0426974013725,
+            "min": 106.55237851070248,
+            "max": 110.51861178502419
+          },
+          "confirmed_payload_mib_s": {
+            "median": 109.0426974013725,
+            "min": 106.55237851070248,
+            "max": 110.51861178502419
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 241.14485662948462,
+            "min": 241.04175215040237,
+            "max": 250.1210687766337
+          },
+          "aggregate_rss_before_mib": {
+            "median": 100.234375,
+            "min": 90.078125,
+            "max": 103.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 190.078125,
+            "min": 188.16796875,
+            "max": 199.375
+          }
+        }
+      },
+      "r2r/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 280.688,
+            "min": 242.583,
+            "max": 445.731
+          },
+          "p95_us": {
+            "median": 1084.656,
+            "min": 645.953,
+            "max": 1204.158
+          },
+          "p99_us": {
+            "median": 1258.556,
+            "min": 883.011,
+            "max": 1288.29
+          },
+          "completions_per_s": {
+            "median": 2679.6762926028223,
+            "min": 1641.8902149451021,
+            "max": 3062.926164060494
+          },
+          "confirmed_payload_mib_s": {
+            "median": 0.6542178448737359,
+            "min": 0.40085210325808157,
+            "max": 0.7477847080225816
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 114.93231504615717,
+            "min": 98.25479739543682,
+            "max": 122.51704656241978
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.5,
+            "min": 50.25,
+            "max": 50.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 51.5,
+            "min": 51.25,
+            "max": 52.0
+          }
+        }
+      },
+      "r2r/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 310.429,
+            "min": 276.345,
+            "max": 429.579
+          },
+          "p95_us": {
+            "median": 644.389,
+            "min": 562.849,
+            "max": 978.975
+          },
+          "p99_us": {
+            "median": 895.59,
+            "min": 830.441,
+            "max": 1146.555
+          },
+          "completions_per_s": {
+            "median": 10962.854141071066,
+            "min": 10031.829657927316,
+            "max": 11750.997076998232
+          },
+          "confirmed_payload_mib_s": {
+            "median": 2.676478061784928,
+            "min": 2.449177162579911,
+            "max": 2.8688957707515215
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 401.9713185059391,
+            "min": 384.5534702205472,
+            "max": 430.8698928232685
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.75,
+            "min": 50.5,
+            "max": 50.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 53.0,
+            "min": 52.25,
+            "max": 53.0
+          }
+        }
+      },
+      "r2r/service/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 4976.937,
+            "min": 1862.122,
+            "max": 5113.774
+          },
+          "p95_us": {
+            "median": 7215.098,
+            "min": 5481.319,
+            "max": 7312.474
+          },
+          "p99_us": {
+            "median": 7850.13,
+            "min": 7400.439,
+            "max": 7968.745
+          },
+          "completions_per_s": {
+            "median": 194.11893395316804,
+            "min": 189.42993227696806,
+            "max": 366.013929787421
+          },
+          "confirmed_payload_mib_s": {
+            "median": 12.132433372073002,
+            "min": 11.839370767310504,
+            "max": 22.87587061171381
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 100.39786410679305,
+            "min": 97.60371460997894,
+            "max": 100.94184565564738
+          },
+          "aggregate_rss_before_mib": {
+            "median": 57.5,
+            "min": 57.0,
+            "max": 58.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 115.75,
+            "min": 115.5,
+            "max": 116.0
+          }
+        }
+      },
+      "r2r/service/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 307,
+        "metrics": {
+          "p50_us": {
+            "median": 2311.399,
+            "min": 2283.903,
+            "max": 2421.046
+          },
+          "p95_us": {
+            "median": 3299.692,
+            "min": 2819.364,
+            "max": 3993.841
+          },
+          "p99_us": {
+            "median": 5506.862,
+            "min": 4309.804,
+            "max": 6995.215
+          },
+          "completions_per_s": {
+            "median": 1594.9905948548076,
+            "min": 1500.5777004192228,
+            "max": 1654.9884232481625
+          },
+          "confirmed_payload_mib_s": {
+            "median": 99.68691217842547,
+            "min": 93.78610627620142,
+            "max": 103.43677645301015
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 280.3237720159754,
+            "min": 268.83313851158715,
+            "max": 280.55209160312575
+          },
+          "aggregate_rss_before_mib": {
+            "median": 57.5,
+            "min": 57.5,
+            "max": 58.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 119.8203125,
+            "min": 119.23046875,
+            "max": 120.5
+          }
+        }
+      }
+    }
+  },
+  "sustained_small_summary": {
+    "aggregation": "median/min/max of per-run statistics; percentiles are not pooled",
+    "expected_runs": 36,
+    "passed_runs": 36,
+    "complete": true,
+    "completed_events": 108000,
+    "cases": {
+      "r2r/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 37.862,
+            "min": 35.22,
+            "max": 40.989
+          },
+          "p95_us": {
+            "median": 62.662,
+            "min": 46.086,
+            "max": 111.242
+          },
+          "p99_us": {
+            "median": 76.249,
+            "min": 51.876,
+            "max": 143.221
+          },
+          "completions_per_s": {
+            "median": 22395.839247234635,
+            "min": 17704.80565080741,
+            "max": 27177.98998815393
+          },
+          "confirmed_payload_mib_s": {
+            "median": 5.467734191219393,
+            "min": 4.322462317091653,
+            "max": 6.635251461951643
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 118.03203767204941,
+            "min": 117.77128994866703,
+            "max": 119.44447598525139
+          },
+          "aggregate_rss_before_mib": {
+            "median": 53.25,
+            "min": 53.25,
+            "max": 53.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 64.5,
+            "min": 64.25,
+            "max": 64.75
+          }
+        }
+      },
+      "r2r/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 122.962,
+            "min": 122.01,
+            "max": 124.84
+          },
+          "p95_us": {
+            "median": 189.415,
+            "min": 163.485,
+            "max": 250.673
+          },
+          "p99_us": {
+            "median": 234.43,
+            "min": 187.137,
+            "max": 325.99
+          },
+          "completions_per_s": {
+            "median": 30201.13776544963,
+            "min": 28753.833580900646,
+            "max": 31623.636893437695
+          },
+          "confirmed_payload_mib_s": {
+            "median": 7.373324649767976,
+            "min": 7.019978901587072,
+            "max": 7.720614475936937
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 220.4460574535716,
+            "min": 210.8242459562513,
+            "max": 221.47501027996395
+          },
+          "aggregate_rss_before_mib": {
+            "median": 53.25,
+            "min": 53.0,
+            "max": 53.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 64.75,
+            "min": 64.5,
+            "max": 65.25
+          }
+        }
+      },
+      "r2r/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 28.356,
+            "min": 28.235,
+            "max": 30.021
+          },
+          "p95_us": {
+            "median": 38.704,
+            "min": 29.599,
+            "max": 69.565
+          },
+          "p99_us": {
+            "median": 45.893,
+            "min": 31.454,
+            "max": 90.272
+          },
+          "completions_per_s": {
+            "median": 33963.18897498733,
+            "min": 27687.657784462972,
+            "max": 35128.74309638231
+          },
+          "confirmed_payload_mib_s": {
+            "median": 8.291794183346516,
+            "min": 6.759682076284905,
+            "max": 8.576353295015213
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 138.43828892231488,
+            "min": 135.85275589994933,
+            "max": 140.5149723855293
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.25,
+            "min": 50.25,
+            "max": 50.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 51.0,
+            "min": 51.0,
+            "max": 51.25
+          }
+        }
+      },
+      "r2r/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 43.875,
+            "min": 43.55,
+            "max": 44.701
+          },
+          "p95_us": {
+            "median": 94.792,
+            "min": 86.143,
+            "max": 128.334
+          },
+          "p99_us": {
+            "median": 117.982,
+            "min": 112.945,
+            "max": 160.997
+          },
+          "completions_per_s": {
+            "median": 75853.66089236573,
+            "min": 69189.09185073349,
+            "max": 79162.64498440523
+          },
+          "confirmed_payload_mib_s": {
+            "median": 18.518960178800228,
+            "min": 16.89186812762048,
+            "max": 19.326817623145807
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 278.13008993867436,
+            "min": 276.7563674029339,
+            "max": 290.26303160948584
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.75,
+            "min": 50.5,
+            "max": 51.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 51.5,
+            "min": 51.25,
+            "max": 51.75
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 21.107,
+            "min": 20.763,
+            "max": 33.104
+          },
+          "p95_us": {
+            "median": 52.654,
+            "min": 23.901,
+            "max": 71.288
+          },
+          "p99_us": {
+            "median": 62.862,
+            "min": 28.402,
+            "max": 93.388
+          },
+          "completions_per_s": {
+            "median": 37917.86865783675,
+            "min": 27088.36166690184,
+            "max": 45963.0309842767
+          },
+          "confirmed_payload_mib_s": {
+            "median": 9.257292152792175,
+            "min": 6.613369547583457,
+            "max": 11.22144311139568
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 126.39289552612247,
+            "min": 122.56808262473788,
+            "max": 135.4418083345092
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.0,
+            "min": 37.5,
+            "max": 38.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 39.0,
+            "min": 38.25,
+            "max": 39.0
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 44.998,
+            "min": 41.358,
+            "max": 46.723
+          },
+          "p95_us": {
+            "median": 93.133,
+            "min": 60.352,
+            "max": 109.22
+          },
+          "p99_us": {
+            "median": 126.452,
+            "min": 81.73,
+            "max": 140.902
+          },
+          "completions_per_s": {
+            "median": 78319.07630272559,
+            "min": 73534.24916482251,
+            "max": 94791.88126495342
+          },
+          "confirmed_payload_mib_s": {
+            "median": 19.120868237970114,
+            "min": 17.952697550005496,
+            "max": 23.14254913695152
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 252.7783500398758,
+            "min": 234.95722890817672,
+            "max": 269.62558027101585
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.25,
+            "min": 37.75,
+            "max": 38.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 39.25,
+            "min": 39.0,
+            "max": 39.25
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 17.692,
+            "min": 17.503,
+            "max": 18.913
+          },
+          "p95_us": {
+            "median": 44.185,
+            "min": 20.643,
+            "max": 57.522
+          },
+          "p99_us": {
+            "median": 49.326,
+            "min": 28.155,
+            "max": 61.355
+          },
+          "completions_per_s": {
+            "median": 42127.16159556512,
+            "min": 41745.53151308252,
+            "max": 48654.58319280944
+          },
+          "confirmed_payload_mib_s": {
+            "median": 10.284951561417266,
+            "min": 10.191780154561162,
+            "max": 11.878560349806992
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 125.23659453924756,
+            "min": 113.52736078322204,
+            "max": 154.4662591837388
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.25,
+            "min": 38.25,
+            "max": 38.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 39.0,
+            "min": 39.0,
+            "max": 39.0
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 32.112,
+            "min": 29.156,
+            "max": 33.619
+          },
+          "p95_us": {
+            "median": 63.586,
+            "min": 44.866,
+            "max": 71.064
+          },
+          "p99_us": {
+            "median": 81.553,
+            "min": 51.541,
+            "max": 84.816
+          },
+          "completions_per_s": {
+            "median": 107124.62682689892,
+            "min": 103905.33032959186,
+            "max": 129467.21779998169
+          },
+          "confirmed_payload_mib_s": {
+            "median": 26.15347334641087,
+            "min": 25.367512287498013,
+            "max": 31.608207470698655
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 249.95746259609746,
+            "min": 242.44577076904767,
+            "max": 258.93443559996336
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.5,
+            "min": 38.25,
+            "max": 38.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.75,
+            "min": 38.75,
+            "max": 39.0
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 20.31,
+            "min": 19.956,
+            "max": 20.794
+          },
+          "p95_us": {
+            "median": 23.608,
+            "min": 21.568,
+            "max": 41.247
+          },
+          "p99_us": {
+            "median": 31.266,
+            "min": 25.618,
+            "max": 44.816
+          },
+          "completions_per_s": {
+            "median": 47196.24270082575,
+            "min": 38957.12857601605,
+            "max": 48748.62126711901
+          },
+          "confirmed_payload_mib_s": {
+            "median": 11.522520190631287,
+            "min": 9.51101771875392,
+            "max": 11.901518864042727
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 168.8142238294029,
+            "min": 162.49540422373002,
+            "max": 173.05288990302776
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.0,
+            "min": 56.0,
+            "max": 56.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.75,
+            "min": 56.75,
+            "max": 56.75
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 43.79,
+            "min": 42.955,
+            "max": 43.928
+          },
+          "p95_us": {
+            "median": 60.499,
+            "min": 59.061,
+            "max": 61.923
+          },
+          "p99_us": {
+            "median": 70.889,
+            "min": 68.907,
+            "max": 74.065
+          },
+          "completions_per_s": {
+            "median": 88714.20732894681,
+            "min": 87948.53533147715,
+            "max": 90695.60993341854
+          },
+          "confirmed_payload_mib_s": {
+            "median": 21.658742023668655,
+            "min": 21.471810383661413,
+            "max": 22.14248289390101
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 295.7140244298227,
+            "min": 293.16178443825714,
+            "max": 332.55056975586797
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.0,
+            "min": 55.75,
+            "max": 56.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.75,
+            "min": 56.5,
+            "max": 56.75
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 19.11,
+            "min": 18.826,
+            "max": 19.318
+          },
+          "p95_us": {
+            "median": 21.557,
+            "min": 21.406,
+            "max": 23.186
+          },
+          "p99_us": {
+            "median": 27.402,
+            "min": 27.097,
+            "max": 28.376
+          },
+          "completions_per_s": {
+            "median": 49882.49761998133,
+            "min": 48081.458452955994,
+            "max": 50031.29791226398
+          },
+          "confirmed_payload_mib_s": {
+            "median": 12.178344145503255,
+            "min": 11.73863731761621,
+            "max": 12.214672341861323
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 166.77099304087994,
+            "min": 160.27152817652,
+            "max": 182.9024912732649
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.25,
+            "min": 56.25,
+            "max": 56.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 57.25,
+            "min": 56.75,
+            "max": 57.25
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 3000,
+        "metrics": {
+          "p50_us": {
+            "median": 34.426,
+            "min": 33.168,
+            "max": 36.076
+          },
+          "p95_us": {
+            "median": 52.268,
+            "min": 49.491,
+            "max": 58.081
+          },
+          "p99_us": {
+            "median": 62.161,
+            "min": 55.771,
+            "max": 81.18
+          },
+          "completions_per_s": {
+            "median": 106695.38811674425,
+            "min": 105706.56541011276,
+            "max": 115096.26382948749
+          },
+          "confirmed_payload_mib_s": {
+            "median": 26.048678739439513,
+            "min": 25.80726694582831,
+            "max": 28.09967378649597
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 306.92337021196664,
+            "min": 284.52103497798464,
+            "max": 352.35521803370915
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.5,
+            "min": 56.0,
+            "max": 56.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 57.25,
+            "min": 56.75,
+            "max": 57.25
+          }
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "passed_metrics": 15,
+    "total_metrics": 48,
+    "comparisons": [
+      {
+        "case": "topic",
+        "bytes": 256,
+        "window": 1,
+        "metric": "p50_us",
+        "r2r": 109.245,
+        "best_ros": 46.47,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 256,
+        "window": 1,
+        "metric": "p95_us",
+        "r2r": 351.982,
+        "best_ros": 60.907,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 256,
+        "window": 1,
+        "metric": "p99_us",
+        "r2r": 500.157,
+        "best_ros": 149.152,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 256,
+        "window": 1,
+        "metric": "completions_per_s",
+        "r2r": 5813.06181425853,
+        "best_ros": 19491.342238147947,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 256,
+        "window": 4,
+        "metric": "p50_us",
+        "r2r": 249.239,
+        "best_ros": 46.91,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 256,
+        "window": 4,
+        "metric": "p95_us",
+        "r2r": 869.617,
+        "best_ros": 93.152,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 256,
+        "window": 4,
+        "metric": "p99_us",
+        "r2r": 970.366,
+        "best_ros": 121.467,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 256,
+        "window": 4,
+        "metric": "completions_per_s",
+        "r2r": 9968.893894233592,
+        "best_ros": 64873.1546020259,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 65536,
+        "window": 1,
+        "metric": "p50_us",
+        "r2r": 494.684,
+        "best_ros": 116.643,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 65536,
+        "window": 1,
+        "metric": "p95_us",
+        "r2r": 1049.476,
+        "best_ros": 149.596,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 65536,
+        "window": 1,
+        "metric": "p99_us",
+        "r2r": 1138.391,
+        "best_ros": 183.817,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 65536,
+        "window": 1,
+        "metric": "completions_per_s",
+        "r2r": 1746.940453618827,
+        "best_ros": 8096.335380005955,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 65536,
+        "window": 4,
+        "metric": "p50_us",
+        "r2r": 279.889,
+        "best_ros": 138.183,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 65536,
+        "window": 4,
+        "metric": "p95_us",
+        "r2r": 800.664,
+        "best_ros": 399.567,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 65536,
+        "window": 4,
+        "metric": "p99_us",
+        "r2r": 1111.416,
+        "best_ros": 557.103,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 65536,
+        "window": 4,
+        "metric": "completions_per_s",
+        "r2r": 11679.51231339838,
+        "best_ros": 18659.0105014777,
+        "passed": false
+      },
+      {
+        "case": "topic",
+        "bytes": 1048576,
+        "window": 1,
+        "metric": "p50_us",
+        "r2r": 2695.777,
+        "best_ros": 3430.902,
+        "passed": true
+      },
+      {
+        "case": "topic",
+        "bytes": 1048576,
+        "window": 1,
+        "metric": "p95_us",
+        "r2r": 3184.901,
+        "best_ros": 24059.129,
+        "passed": true
+      },
+      {
+        "case": "topic",
+        "bytes": 1048576,
+        "window": 1,
+        "metric": "p99_us",
+        "r2r": 3304.425,
+        "best_ros": 24253.942,
+        "passed": true
+      },
+      {
+        "case": "topic",
+        "bytes": 1048576,
+        "window": 1,
+        "metric": "completions_per_s",
+        "r2r": 381.4356301074207,
+        "best_ros": 81.01129333317068,
+        "passed": true
+      },
+      {
+        "case": "topic",
+        "bytes": 1048576,
+        "window": 4,
+        "metric": "p50_us",
+        "r2r": 4822.425,
+        "best_ros": 15029.764,
+        "passed": true
+      },
+      {
+        "case": "topic",
+        "bytes": 1048576,
+        "window": 4,
+        "metric": "p95_us",
+        "r2r": 12821.687,
+        "best_ros": 32943.836,
+        "passed": true
+      },
+      {
+        "case": "topic",
+        "bytes": 1048576,
+        "window": 4,
+        "metric": "p99_us",
+        "r2r": 13777.123,
+        "best_ros": 34504.902,
+        "passed": true
+      },
+      {
+        "case": "topic",
+        "bytes": 1048576,
+        "window": 4,
+        "metric": "completions_per_s",
+        "r2r": 658.1430559490702,
+        "best_ros": 246.24114977911947,
+        "passed": true
+      },
+      {
+        "case": "service",
+        "bytes": 256,
+        "window": 1,
+        "metric": "p50_us",
+        "r2r": 187.424,
+        "best_ros": 47.987,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 256,
+        "window": 1,
+        "metric": "p95_us",
+        "r2r": 265.938,
+        "best_ros": 54.311,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 256,
+        "window": 1,
+        "metric": "p99_us",
+        "r2r": 415.431,
+        "best_ros": 101.664,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 256,
+        "window": 1,
+        "metric": "completions_per_s",
+        "r2r": 5263.863898938726,
+        "best_ros": 19814.19437368025,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 256,
+        "window": 4,
+        "metric": "p50_us",
+        "r2r": 301.019,
+        "best_ros": 88.922,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 256,
+        "window": 4,
+        "metric": "p95_us",
+        "r2r": 736.503,
+        "best_ros": 113.119,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 256,
+        "window": 4,
+        "metric": "p99_us",
+        "r2r": 904.411,
+        "best_ros": 183.223,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 256,
+        "window": 4,
+        "metric": "completions_per_s",
+        "r2r": 12305.572467741864,
+        "best_ros": 42807.391495212956,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 65536,
+        "window": 1,
+        "metric": "p50_us",
+        "r2r": 637.833,
+        "best_ros": 82.54,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 65536,
+        "window": 1,
+        "metric": "p95_us",
+        "r2r": 1023.39,
+        "best_ros": 176.315,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 65536,
+        "window": 1,
+        "metric": "p99_us",
+        "r2r": 1204.038,
+        "best_ros": 247.931,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 65536,
+        "window": 1,
+        "metric": "completions_per_s",
+        "r2r": 1619.7375516568725,
+        "best_ros": 10287.477030207016,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 65536,
+        "window": 4,
+        "metric": "p50_us",
+        "r2r": 1204.588,
+        "best_ros": 276.937,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 65536,
+        "window": 4,
+        "metric": "p95_us",
+        "r2r": 2290.973,
+        "best_ros": 465.909,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 65536,
+        "window": 4,
+        "metric": "p99_us",
+        "r2r": 2488.62,
+        "best_ros": 551.766,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 65536,
+        "window": 4,
+        "metric": "completions_per_s",
+        "r2r": 3074.688869779525,
+        "best_ros": 13068.896069923276,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 1048576,
+        "window": 1,
+        "metric": "p50_us",
+        "r2r": 6682.705,
+        "best_ros": 4175.678,
+        "passed": false
+      },
+      {
+        "case": "service",
+        "bytes": 1048576,
+        "window": 1,
+        "metric": "p95_us",
+        "r2r": 7605.876,
+        "best_ros": 10708.754,
+        "passed": true
+      },
+      {
+        "case": "service",
+        "bytes": 1048576,
+        "window": 1,
+        "metric": "p99_us",
+        "r2r": 7605.876,
+        "best_ros": 10708.754,
+        "passed": true
+      },
+      {
+        "case": "service",
+        "bytes": 1048576,
+        "window": 1,
+        "metric": "completions_per_s",
+        "r2r": 173.99511024288975,
+        "best_ros": 98.6925030203542,
+        "passed": true
+      },
+      {
+        "case": "service",
+        "bytes": 1048576,
+        "window": 4,
+        "metric": "p50_us",
+        "r2r": 6964.372,
+        "best_ros": 20314.38,
+        "passed": true
+      },
+      {
+        "case": "service",
+        "bytes": 1048576,
+        "window": 4,
+        "metric": "p95_us",
+        "r2r": 13407.391,
+        "best_ros": 34192.713,
+        "passed": true
+      },
+      {
+        "case": "service",
+        "bytes": 1048576,
+        "window": 4,
+        "metric": "p99_us",
+        "r2r": 13407.391,
+        "best_ros": 34192.713,
+        "passed": true
+      },
+      {
+        "case": "service",
+        "bytes": 1048576,
+        "window": 4,
+        "metric": "completions_per_s",
+        "r2r": 501.6473836052658,
+        "best_ros": 178.69511615807983,
+        "passed": true
+      }
+    ]
+  },
+  "evidence_sha256": {
+    "baseline-v9/manifest.json": "bf68da45e55f0d39c9b1e8edc48edda8b27086376417d566a505322eec44309f",
+    "baseline-v9/summary.json": "eb9af0d4517aa98f7c3f75f0480d5afdbad68fda6143ed10933e483c4484bc50",
+    "pinned-small-v9/manifest.json": "1affc4d5811132924f20903026d10684596203facb164cea00ad6396ae89a0c8",
+    "pinned-small-v9/summary.json": "7abf6523441f844e82388c30a149f6d0b8a6d098285c02995aa1976879b2d35c",
+    "json-service-v9/manifest.json": "fe31247c8a51eb659ca2391440623a7d2478ca65c9121c1f29e64520b17a2b41",
+    "json-service-v9/summary.json": "20e30fe807332ec0f75850792fcc8b741f5654b825887378cb363c99127165b8",
+    "sustained-small/manifest.json": "3a650626087f0e2e8dbd6606afaf94d284f9ae5c3f7a1caad9a32637cbab1cdf",
+    "sustained-small/summary.json": "7e9272acdef16632fa20dba25c4f711e1ab411becf28f520d6dcedce8b947e04",
+    "abi-interop.json": "be4d3dea0c242e819bfe7b78da837f9ca734530406efad95ea3989b830806836",
+    "unit-final.log": "4cc982a261efa4fe9b839e695ad286153ecffd556fca012b183a902ff2435634",
+    "acceptance.json": "e1f0d6db72cf9c1d855e61b50430a3156ee3fef8c2be8dd5ba6456fb86f2662a"
+  },
+  "qualifications": [
+    "Separate C++ processes; public developer APIs, not raw byte echo or task scheduler timings.",
+    "Topic Zenoh TCP; native RPC negotiated local Unix stream, exactly one Zenoh discovery call per timed process.",
+    "No disk ledger or payload security in timing. Functional tests cover persistence, authentication, encryption and unknown outcome.",
+    "Default scheduler and controlled affinity results are separate; no governor or production affinity changes.",
+    "ASan/UBSan instrument RPC/Topic codec, local transport, Worker bridge and ring. Existing core dependencies and Rust library are not fully instrumented.",
+    "The goal is evaluated separately from functional test success; no universal performance claim follows from these measurements."
+  ]
+}

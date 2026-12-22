@@ -1,0 +1,35 @@
+# Integrated testing daemon configuration
+#
+# Schedule scripts to copy three files under this fixtures file into the compig/ directory of the pressure-relief package, and then use
+# ./run.sh config/ integration_config.yaml starts. Therefore, all the relative paths here are based on
+# Config/ directory for depressurized packages is the base resolution (rules for config_loader), and the package contains its own
+# r2r_config.yaml layouts are identical: uniform/tasks with directory, Primitives at top level.
+#
+# Socket_path uses an independent path to avoid collision with other daemons on the machine (default /tmp/r2r_daemon.sock).
+
+node:
+  manifest_path: "integration_manifest.yaml"   # 同 config/ 目录
+  log_level: "info"
+
+network:
+  interface_ip: "auto"
+  zenoh:
+    mode: "peer"
+    connect: []
+
+collaboration:
+  bidding_window_ms: 500
+  silent_threshold: 0.1
+
+tasks:
+  config_path: "integration_tasks.yaml"        # 同 config/ 目录
+
+time_sync:
+  enabled: false
+
+extensions:
+  python_primitive_dir: "../primitives/python"  # 包内原语目录（相对 config/）
+  cpp_primitive_dir: "../primitives/cpp"
+
+daemon:
+  socket_path: "/tmp/r2r_integration.sock"

@@ -1,0 +1,24 @@
+# Independent R2R project: Configure and primitive paths relative to this project; do not install the example clit as original.
+name: "multi_algorithm_inference_demo"
+created_at: "2026-10-20T22:17:02-04:00"
+r2r_version: "0.6.0-alpha"
+config: "config/node.yaml"
+manifest: "config/manifest.yaml"
+tasks: "config/tasks.yaml"
+primitives: "primitives/python"
+node_uuid: "inference_workspace_demo"
+morphology: "Generic"
+interface_ip: "127.0.0.1"
+zenoh_port: 17448
+zenoh_mode: "peer"
+zenoh_connect: ""
+zenoh_listen: ""
+vis_port: 31929
+socket_path: "/tmp/r2r_multi_algorithm_workspace.sock"
+sec_role: "node"
+sec_require_auth: false
+sec_encrypt: false
+sec_rotation_enabled: false
+sec_rotation_interval_s: 3600
+sec_cluster_secret: ""
+environments: []

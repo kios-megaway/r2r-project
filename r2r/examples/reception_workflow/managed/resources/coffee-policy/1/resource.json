@@ -1,0 +1,9 @@
+{
+  "schema_version": "r2r.resource.v1",
+  "id": "coffee-policy",
+  "version": "1",
+  "kind": "policy",
+  "loader": "json",
+  "uri": "bundle://files/value.json",
+  "sha256": "9d50e5dccfa8413a773d292e5c0f35bdbd3a10aa99d63bb5ea150999e66d3476"
+}

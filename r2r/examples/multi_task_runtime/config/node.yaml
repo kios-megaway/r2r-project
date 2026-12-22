@@ -1,0 +1,28 @@
+node:
+  manifest_path: manifest.yaml
+  log_level: info
+network:
+  interface_ip: 127.0.0.1
+  zenoh:
+    mode: peer
+    connect: []
+    listen_port: 7791
+  visualization:
+    port: 30981
+tasks:
+  # One directory registers every YAML/JSON task file recursively.
+  config_path: ../tasks
+extensions:
+  python_primitive_dir: ../../configurable_resource_service/primitives
+  worker_pool_size: 3
+  worker_pool_min: 3
+  worker_pool_max: 3
+collaboration:
+  bidding_window_ms: 50
+  silent_threshold: 0
+  safety:
+    min_battery_soc: 0
+time_sync:
+  enabled: false
+daemon:
+  socket_path: /tmp/r2r_multitask.sock

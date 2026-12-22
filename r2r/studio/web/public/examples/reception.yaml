@@ -1,0 +1,455 @@
+# Mok Service Flow: Figure 2 with the internal language examples managed by the service.
+tasks:
+- id: reception_diagram
+  graph_version: 2
+  name: 迎宾接待 · Mock 原语组合服务
+  arbitration:
+    primitive: R2R.Example.ReceptionArbiter
+    event_sources:
+    - visitor_speech
+    - visitor_presence
+    timeout_ms: 3000
+    data_sources:
+      frame:
+        type: camera.frame
+        delivery: snapshot
+        max_skew_ms: 1000
+        schema:
+          type: object
+          required:
+          - image
+          properties:
+            image:
+              type: object
+              required:
+              - frame_id
+    steps:
+    - step_id: capture
+      name: 相机画面快照
+      service: camera
+      request:
+        image:
+          from: sources.frame.data.image
+          default: {}
+    - step_id: filter
+      name: 文本整理
+      action: R2R.Mock.Reception.Text
+      params:
+        text:
+          from: event.data.text
+          default: ''
+    inputs:
+      text:
+        from: steps.filter.result.text
+      image:
+        from: steps.capture.result.image
+  arbitration_limits:
+    stop_timeout_ms: 3000
+    session_timeout_ms: 300000
+  finish_when:
+    intent: goodbye
+  services:
+    speaker:
+      primitive: R2R.Mock.Reception.Speech
+      params: {}
+    asr:
+      request_schema:
+        type: object
+        required:
+        - audio
+        additionalProperties: false
+        properties:
+          audio:
+            type: object
+            description: 待识别的音频片段
+            required:
+            - mock_transcript
+            properties:
+              mock_transcript:
+                type: string
+      on_event:
+        trigger: audio_segments
+        request:
+          audio:
+            from: event.data.audio
+      steps:
+      - step_id: read
+        name: 接入音频片段
+        action: R2R.Mock.Reception.AudioInput
+        params:
+          audio:
+            from: request.audio
+      - step_id: preprocess
+        name: 音频预处理
+        action: R2R.Mock.Reception.AudioPrepare
+        params:
+          audio:
+            from: steps.read.result.audio
+      - step_id: recognize
+        name: 语音识别
+        action: R2R.Mock.Reception.ASR
+        params:
+          audio:
+            from: steps.preprocess.result.audio
+      result:
+        text:
+          from: steps.recognize.result.text
+    camera:
+      steps:
+      - step_id: capture
+        name: 采集三路图像
+        action: R2R.Mock.Reception.Camera
+        params:
+          image:
+            from: request.image
+            default: {}
+          sample_id:
+            from: request.sample_id
+            default: ''
+          delay_ms:
+            from: request.delay_ms
+            default: 0
+      result:
+        front_image:
+          from: steps.capture.result.front_image
+        left_wrist_image:
+          from: steps.capture.result.left_wrist_image
+        right_wrist_image:
+          from: steps.capture.result.right_wrist_image
+        image:
+          from: steps.capture.result.image
+        sample_id:
+          from: steps.capture.result.sample_id
+    dialogue:
+      steps:
+      - step_id: respond
+        name: 生成对话回复
+        action: R2R.Mock.Reception.Dialogue
+        params:
+          goal:
+            from: request.goal
+          slots:
+            from: request.slots
+            default: {}
+          turn_id:
+            from: request.turn_id
+            default: ''
+      - step_id: speak
+        service: speaker
+        request:
+          text:
+            from: steps.respond.result.text
+        name: 播报回复
+      result:
+        ready:
+          from: steps.respond.result.ready
+        value:
+          from: steps.respond.result.value
+        text:
+          from: steps.respond.result.text
+        spoken:
+          from: steps.speak.result.spoken
+    vla:
+      request_schema:
+        type: object
+        additionalProperties: false
+        properties:
+          goal:
+            type: string
+            default: ''
+            description: 本次动作的目标，例如开门、取饮品；相机和关节数据由服务内部采集。
+          slots:
+            type: object
+            default: {}
+            description: 目标相关的动态参数，例如 beverage（饮品种类）；通常连接当前意图参数。
+      steps:
+      - step_id: capture
+        service: camera
+        request: {}
+        name: 获取三路相机画面
+      - step_id: joints
+        name: 读取同轮关节状态
+        action: R2R.Mock.Reception.JointRead
+        params: {}
+      - step_id: infer
+        name: VLA 动作推理
+        action: R2R.Mock.Reception.VLA
+        params:
+          front_image:
+            from: steps.capture.result.front_image
+          left_wrist_image:
+            from: steps.capture.result.left_wrist_image
+          right_wrist_image:
+            from: steps.capture.result.right_wrist_image
+          joints:
+            from: steps.joints.result.joints
+          goal:
+            from: request.goal
+            default: ''
+          slots:
+            from: request.slots
+            default: {}
+      result:
+        command:
+          from: steps.infer.result.command
+    robot:
+      steps:
+      - step_id: validate
+        name: 校验动作指令
+        action: R2R.Mock.Reception.Command
+        params:
+          command:
+            from: request.command
+      - step_id: execute
+        devices:
+        - robot01.arm
+        name: 执行动作并确认停止
+        action: R2R.Mock.Reception.Controller
+        params:
+          device_kind: arm
+          command:
+            from: steps.validate.result.command
+          duration_ms:
+            from: request.duration_ms
+            default: 100
+      result:
+        ready:
+          from: steps.execute.result.ready
+        value:
+          from: steps.execute.result.value
+        stop_receipt:
+          from: steps.execute.result.stop_receipt
+    navigation:
+      steps:
+      - step_id: validate
+        name: 校验动作指令
+        action: R2R.Mock.Reception.Command
+        params:
+          command:
+            from: request.command
+      - step_id: execute
+        devices:
+        - robot01.base
+        name: 执行动作并确认停止
+        action: R2R.Mock.Reception.Controller
+        params:
+          device_kind: base
+          command:
+            from: steps.validate.result.command
+          duration_ms:
+            from: request.duration_ms
+            default: 100
+      result:
+        ready:
+          from: steps.execute.result.ready
+        value:
+          from: steps.execute.result.value
+        stop_receipt:
+          from: steps.execute.result.stop_receipt
+  steps:
+  - step_id: welcome
+    name: 迎宾与开门
+    on_intent:
+    - welcome
+    slots:
+      purpose:
+        type: string
+        enum:
+        - visit
+        - tour
+        - company
+        required: false
+    steps:
+    - step_id: approach
+      name: 移动到门口
+      service: navigation
+      request:
+        command: navigate_to_entrance
+    - step_id: plan_button
+      name: VLA 开门规划
+      service: vla
+      depends_on: approach
+      request:
+        slots: {}
+        goal: press_door_button
+    - step_id: press_button
+      name: 按下开门按钮
+      service: robot
+      request:
+        command:
+          from: steps.plan_button.result.command
+    - step_id: greet
+      name: 问候访客
+      service: dialogue
+      depends_on: press_button
+      request:
+        goal: greet
+    - step_id: purpose
+      name: 确认来访目的
+      repeat:
+        until:
+          from: steps.ask.result.ready
+        wait_for: visitor_speech
+        timeout_ms: 120000
+      steps:
+      - step_id: ask
+        name: 等待访客回答
+        service: dialogue
+        request:
+          slots:
+            from: context.intent.slots
+          turn_id:
+            from: context.turn_id
+          goal: ask_purpose
+      depends_on:
+      - approach.__settled__
+      - plan_button.__settled__
+      - press_button.__settled__
+      - greet.__settled__
+    - step_id: return_frontdesk
+      name: 返回前台
+      service: navigation
+      depends_on:
+        and:
+        - purpose
+        - - purpose.__settled__
+      request:
+        command: return_frontdesk
+  - step_id: drink
+    name: 饮品服务
+    on_intent:
+    - drink
+    slots:
+      beverage:
+        type: string
+        enum:
+        - water
+        - coffee
+        - juice
+        required: false
+    steps:
+    - step_id: choose
+      name: 确认饮品选择
+      result:
+        ready:
+          from: steps.ask.result.ready
+        value:
+          from: steps.ask.result.value
+      repeat:
+        until:
+          from: steps.ask.result.ready
+        wait_for: visitor_speech
+        timeout_ms: 120000
+      steps:
+      - step_id: ask
+        name: 等待访客回答
+        service: dialogue
+        request:
+          slots:
+            from: context.intent.slots
+          turn_id:
+            from: context.turn_id
+          goal: ask_drink
+    - step_id: plan
+      name: VLA 饮品规划
+      service: vla
+      request:
+        slots:
+          from: context.intent.slots
+      depends_on:
+      - choose.__settled__
+    - step_id: deliver
+      name: 制作并递送饮品
+      service: robot
+      request:
+        command:
+          from: steps.plan.result.command
+        duration_ms: 100
+      depends_on:
+      - choose.__settled__
+  - step_id: company_intro
+    name: 公司介绍
+    result:
+      spoken:
+        from: steps.speak.result.spoken
+    on_intent:
+    - company_intro
+    resume:
+      mode: checkpoint
+    steps:
+    - step_id: speak
+      name: 介绍公司
+      service: speaker
+      request:
+        section_ms: 150
+        resume_from:
+          from: context.resume
+          default: {}
+        sections:
+        - 公司概况
+        - 技术与产品
+        - 应用案例
+        - 合作与服务
+        revision: company-2026-11
+  - step_id: tour
+    name: 展厅参观
+    on_intent:
+    - tour
+    steps:
+    - step_id: guide
+      name: 前往展厅
+      service: navigation
+      request:
+        command: tour_exhibition
+    - step_id: explain
+      name: 讲解展厅
+      service: dialogue
+      depends_on: guide
+      request:
+        goal: tour
+    - step_id: summary
+      name: 参观小结
+      depends_on: explain
+      service: dialogue
+      request:
+        goal: summary
+  - step_id: goodbye
+    name: 结束接待
+    on_intent:
+    - goodbye
+    transition:
+      mode: replace
+    steps:
+    - step_id: say_goodbye
+      name: 告别访客
+      service: dialogue
+      request:
+        goal: goodbye
+  data_sources:
+    visitor_presence:
+      type: visitor.arrived
+    audio_segments:
+      type: audio.segment.complete
+      schema:
+        type: object
+        required:
+        - audio
+        properties:
+          audio:
+            type: object
+            required:
+            - mock_transcript
+            properties:
+              mock_transcript:
+                type: string
+    visitor_speech:
+      type: speech.final
+      schema:
+        type: object
+        required:
+        - text
+        properties:
+          text:
+            type: string
+      producer:
+        service: asr

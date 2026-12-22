@@ -1,0 +1,34 @@
+[
+  {
+    "name": "ordered groups preserve settling while independent leaves stay parallel",
+    "input": {
+      "arbitration": {"primitive": "R2R.Test.Rule"},
+      "steps": [{"step_id": "run", "on_intent": ["run"], "steps": [
+        {"step_id": "a", "action": "R2R.Test.Work"},
+        {"step_id": "b", "action": "R2R.Test.Work"},
+        {"step_id": "g", "steps": [{"step_id": "x", "action": "R2R.Test.Work"}]},
+        {"step_id": "c", "action": "R2R.Test.Work", "depends_on": {"or": ["a", "b"]}}
+      ]}]
+    },
+    "expected": {
+      "graph_version": 2,
+      "arbitration": {"primitive": "R2R.Test.Rule"},
+      "steps": [{"step_id": "run", "on_intent": ["run"], "steps": [
+        {"step_id": "a", "action": "R2R.Test.Work"},
+        {"step_id": "b", "action": "R2R.Test.Work"},
+        {"step_id": "g", "depends_on": ["a.__settled__", "b.__settled__"], "steps": [{"step_id": "x", "action": "R2R.Test.Work"}]},
+        {"step_id": "c", "action": "R2R.Test.Work", "depends_on": {"and": [{"or": ["a", "b"]}, ["g.__settled__"]]}}
+      ]}]
+    }
+  },
+  {
+    "name": "ordinary graph and service implementation retain explicit relationships",
+    "input": {"services": {"s": {"steps": [{"step_id": "work", "action": "R2R.Test.Work"}], "result": {}}}, "steps": [{"step_id": "a", "action": "R2R.Test.Work"}, {"step_id": "g", "steps": [{"step_id": "b", "action": "R2R.Test.Work"}]}]},
+    "expected": {"graph_version": 2, "services": {"s": {"steps": [{"step_id": "work", "action": "R2R.Test.Work"}], "result": {}}}, "steps": [{"step_id": "a", "action": "R2R.Test.Work"}, {"step_id": "g", "steps": [{"step_id": "b", "action": "R2R.Test.Work"}]}]}
+  },
+  {
+    "name": "v2 never invents ordering",
+    "input": {"graph_version": 2, "arbitration": {"primitive": "R2R.Test.Rule"}, "steps": [{"step_id": "g", "steps": [{"step_id": "x", "action": "R2R.Test.Work"}]}, {"step_id": "b", "action": "R2R.Test.Work"}]},
+    "expected": {"graph_version": 2, "arbitration": {"primitive": "R2R.Test.Rule"}, "steps": [{"step_id": "g", "steps": [{"step_id": "x", "action": "R2R.Test.Work"}]}, {"step_id": "b", "action": "R2R.Test.Work"}]}
+  }
+]

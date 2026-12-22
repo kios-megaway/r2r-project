@@ -1,0 +1,18 @@
+# Open-box test 1: One-step job. Only one R2R.Math. Add capability is stated.
+uuid: "r2r_quickstart_node"
+morphology:
+  type: "Humanoid"
+capabilities:
+  - id: "R2R.Math.Add"
+    description: "加法：验证 daemon + worker + 单原语执行链路"
+    implementations:
+      - name: "MathAdd"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs:
+              energy: 0.0
+              compute: 0.0
+              latency: 0.1

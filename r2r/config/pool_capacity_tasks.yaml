@@ -1,0 +1,42 @@
+# Pool capacity validation tasks: six co-location steps, all background, no dependence on each other, should all be carried out together.
+# One Worker each step. The pool is enough (max>=6) and six tag files are growing;
+# There are not enough pools (max = 5) and the sixth cannot get Worker, and their tag files do not appear/not grow.
+tasks:
+  - id: "pool_capacity_6"
+    type: "graph"
+    description: "6 个并发常驻步骤,验证 Worker 池容量"
+    roles:
+      - id: "w"
+        requirements:
+          type: "Humanoid"
+    steps:
+      - step_id: "t0"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_0.txt", interval_ms: 300 }
+      - step_id: "t1"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_1.txt", interval_ms: 300 }
+      - step_id: "t2"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_2.txt", interval_ms: 300 }
+      - step_id: "t3"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_3.txt", interval_ms: 300 }
+      - step_id: "t4"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_4.txt", interval_ms: 300 }
+      - step_id: "t5"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_5.txt", interval_ms: 300 }

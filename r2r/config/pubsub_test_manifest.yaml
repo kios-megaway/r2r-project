@@ -1,0 +1,30 @@
+uuid: "r2r_pubsub_test_node"
+morphology:
+  type: "Humanoid"
+capabilities:
+  - id: "R2R.Test.PubSubPublisher"
+    description: "pub/sub 验证：周期发布到自由 topic 的常驻原语"
+    implementations:
+      - name: "PubSubPublisher"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs:
+              energy: 0.0
+              compute: 0.0
+              latency: 0.1
+  - id: "R2R.Test.PubSubSubscriber"
+    description: "pub/sub 验证：订阅自由 topic 并写标记文件的常驻原语"
+    implementations:
+      - name: "PubSubSubscriber"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs:
+              energy: 0.0
+              compute: 0.0
+              latency: 0.1

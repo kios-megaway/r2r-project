@@ -1,0 +1,73 @@
+tasks:
+  - id: dynamic_reception
+    name: 两轮接待、补问与饮品分支
+    type: graph
+    input:
+      first_prompt: 请问您要喝什么？
+    context:
+      drink: water
+    steps:
+      - step_id: vlm
+        action: R2R.Example.SharedVLM
+        params:
+          weights: mock-v1
+      - step_id: reception
+        repeat: 2
+        context:
+          location: frontdesk
+        steps:
+          - step_id: ask
+            service: vlm
+            request:
+              prompt: { $ref: input.first_prompt, type: string }
+              visitor_id: { $ref: activation.round, type: integer }
+              observation: false
+          - step_id: clarify
+            service: vlm
+            waits:
+              start: ask.no_match
+            request:
+              prompt: 没听清楚，请再说一次。
+              visitor_id: { $ref: steps.ask.result.visitor_id, type: integer }
+              previous: { $ref: steps.ask.result.verdict, type: string }
+              observation: true
+          - step_id: choose
+            service: vlm
+            depends_on: clarify
+            request:
+              prompt: 确认饮品选择
+              visitor_id: { $ref: steps.clarify.result.visitor_id }
+              choice: { $ref: context.drink, type: string }
+            branches:
+              field: choice
+              cases:
+                coffee: coffee
+                water: water
+                none: none
+          - step_id: serve_coffee
+            service: vlm
+            waits:
+              start: choose.coffee
+            request:
+              prompt: 模拟准备咖啡
+          - step_id: serve_water
+            service: vlm
+            waits:
+              start: choose.water
+            request:
+              prompt: 模拟递送饮用水
+              visitor_id: { $ref: steps.choose.result.visitor_id }
+          - step_id: no_drink
+            service: vlm
+            waits:
+              start: choose.none
+            request:
+              prompt: 模拟确认无需饮品
+          - step_id: tour
+            service: vlm
+            waits:
+              start:
+                or: [serve_coffee, serve_water, no_drink]
+            request:
+              prompt: 模拟开始参观
+              visitor_id: { $ref: steps.choose.result.visitor_id }

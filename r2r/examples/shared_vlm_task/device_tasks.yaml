@@ -1,0 +1,44 @@
+tasks:
+  - name: shared_model_device_actions
+    description: 同一常驻模型执行两个设备动作，每个请求独立申请设备授权和确认停止
+    steps:
+      - step_id: vlm
+        action: R2R.Example.SharedVLM
+        params: {weights: mock-vla}
+      - step_id: open_door
+        service: vlm
+        devices: [robot.arm]
+        request:
+          prompt: 按下开门按钮
+          delay_ms: 100
+          confirm_stop: true
+      - step_id: serve_drink
+        service: vlm
+        devices: [robot.arm]
+        depends_on: open_door
+        request:
+          prompt: 递送饮料
+          delay_ms: 100
+          confirm_stop: true
+
+  - name: late_device_stop_receipt
+    description: 阶段停止确认超时后，迟到回执释放占用，原任务保持失败
+    steps:
+      - step_id: vlm
+        action: R2R.Example.SharedVLM
+        params: {weights: mock-vla}
+      - step_id: reception
+        interrupt: {when: visitor_left.__success__, timeout_ms: 20}
+        steps:
+          - step_id: visitor_left
+            action: R2R.Example.InterruptibleAction
+            stop_confirmation: return
+            params: {duration_ms: 350}
+          - step_id: serve_drink
+            service: vlm
+            devices: [robot.arm]
+            request:
+              prompt: 递送饮料
+              delay_ms: 5000
+              confirm_stop: true
+              stop_delay_ms: 1200

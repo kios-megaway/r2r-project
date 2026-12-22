@@ -1,0 +1,10 @@
+uint64 sequence
+uint32 duration_ms
+uint32 feedback_count
+bool until_cancel
+---
+uint64 sequence
+uint32 feedback_count
+---
+uint64 sequence
+uint32 progress

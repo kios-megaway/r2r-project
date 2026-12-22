@@ -1,0 +1,9 @@
+{
+  "simulation_only": true,
+  "feature": "temperature_c",
+  "unit": "degC",
+  "baseline": 35.0,
+  "scale": 0.025,
+  "anomaly_threshold": 0.7,
+  "severity": "medium"
+}

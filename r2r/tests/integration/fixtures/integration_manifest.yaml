@@ -1,0 +1,22 @@
+# Minimal integration test
+#
+# Only one capability is stated: R2R. Test. Marker (inline zero reliance on primitive, tagging file).
+# Use `id:` (not `name: ') - This is an authoritative field, Lint and STSA bid match id action.
+# Use name: Will leave the capability id empty and silently bid to fail (just as r2r_cli lint was supposed to stop).
+uuid: "r2r_integration_node"
+morphology:
+  type: "Humanoid"
+capabilities:
+  - id: "R2R.Test.Marker"
+    description: "写执行标记文件，用于 E2E 证据判据"
+    implementations:
+      - name: "Marker"
+        driver: "python_script"      # Python 原语必须是这个 driver
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs:
+              energy: 0.0
+              compute: 0.0
+              latency: 0.1

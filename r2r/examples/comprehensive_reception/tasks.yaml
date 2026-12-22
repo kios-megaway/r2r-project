@@ -1,0 +1,225 @@
+tasks:
+- id: comprehensive_reception
+  name: 综合迎宾接待
+  graph_version: 2
+  input:
+    image_root: /tmp/r2r-comprehensive-reception-evidence
+  arbitrators:
+    reception:
+      primitive: R2R.Demo.ReceptionArbiter@0.1.0
+      params:
+        model:
+          endpoint: http://127.0.0.1:8767/v1/chat/completions
+          model: reception-mock
+          api_key_env: R2R_RECEPTION_MODEL_KEY
+          timeout_ms: 10000
+          stream: true
+          image_root: ${input.image_root}
+      timeout_ms: 15000
+      monitor:
+        # Enter the type of message that the person(s) accepts.
+        inputs:
+          front:
+            topic: camera/{session}/front/frames
+            type: sensor_msgs/msg/CompressedImage
+            max_age_ms: 2000
+        conditions:
+          # Conditional name corresponds to the name that the monitor() returnsDetection.key.
+          visitor: 接待区出现来宾时主动迎宾
+        interval_ms: 250  # 两次监测调用的最短间隔，默认 200 ms。
+        timeout_ms: 500
+        stable_ms: 500
+        release_ms: 500
+        cooldown_ms: 2000
+      observations:
+        scene:
+          service: camera_snapshot
+          request: {operation: snapshot}
+          description: 按需查看当前接待区画面，供视觉模型判断
+          max_age_ms: 5000
+  services:
+    camera:
+      primitive: R2R.Demo.ReceptionCamera@0.1.0
+      params: {fps: 5}
+      outputs: {frames: camera_frames}
+      on_event:
+        request:
+          present: ${data_sources.camera_control}
+      publish: {source: camera_state}
+    camera_snapshot:
+      primitive: R2R.Perception.CameraObservation@0.1.0
+      params:
+        image_root: ${input.image_root}
+        camera_id: front
+        max_age_ms: 2000
+        retention_ms: 120000
+        max_files: 128
+    speech:
+      primitive: R2R.Demo.ReceptionSpeech@0.1.0
+      outputs: {utterances: spoken_text}
+    order_backend:
+      primitive: R2R.Demo.ReceptionOrder@0.1.0
+      outputs: {receipts: order_updates}
+    navigation:
+      primitive: R2R.Demo.ReceptionNavigation@0.1.0
+    greet:
+      request_schema:
+        type: object
+        additionalProperties: false
+        properties:
+          name: {type: string, default: 来宾, description: 来宾称呼}
+      steps:
+      - step_id: introduce
+        steps:
+        - step_id: prepare
+          action: R2R.Demo.ReceptionText@0.1.0
+          params: {text: '${request.name}', suffix: '，您好，欢迎光临！'}
+        - step_id: speak
+          service: speech
+          request: {text: '${steps.prepare.result.text}'}
+        result:
+          spoken: ${steps.speak.result.spoken}
+      - step_id: offer_help
+        depends_on: introduce
+        service: speech
+        request: {text: 我可以为您登记饮品，或引导您前往接待区和会议室。}
+      result:
+        welcome: ${steps.introduce.result.spoken}
+        help: ${steps.offer_help.result.spoken}
+    drinks:
+      request_schema:
+        type: object
+        required: [beverage]
+        additionalProperties: false
+        properties:
+          beverage: {type: string, enum: [water, coffee], description: 饮品种类}
+          quantity: {type: integer, minimum: 1, maximum: 3, default: 1, description: 杯数}
+      steps:
+      - step_id: normalize
+        action: R2R.Demo.ReceptionText@0.1.0
+        params: {text: '${request.beverage}'}
+      - step_id: create_order
+        service: order_backend
+        request:
+          beverage: ${steps.normalize.result.text}
+          quantity: ${request.quantity}
+      - step_id: announce
+        service: speech
+        depends_on: create_order
+        request: {text: 饮品订单已登记，详细信息请查看回执。}
+      result:
+        receipt: ${steps.create_order.result.receipt}
+        spoken: ${steps.announce.result.spoken}
+      on_event:
+        request:
+          beverage: ${data_sources.drink_orders}
+      publish: {source: order_receipts}
+    guide:
+      request_schema:
+        type: object
+        required: [destination]
+        additionalProperties: false
+        properties:
+          destination: {type: string, enum: [reception, meeting_room], description: 引导目的地}
+      steps:
+      - step_id: explain
+        service: speech
+        request: {text: 请跟我前往您选择的目的地。}
+      - step_id: escort
+        depends_on: explain
+        steps:
+        - step_id: navigate
+          service: navigation
+          request: {destination: '${request.destination}'}
+        - step_id: arrived
+          service: speech
+          depends_on: navigate
+          request: {text: 已经到达目的地。}
+        result:
+          destination: ${steps.navigate.result.destination}
+          state: ${steps.navigate.result.state}
+          spoken: ${steps.arrived.result.spoken}
+      result:
+        destination: ${steps.escort.result.destination}
+        state: ${steps.escort.result.state}
+        spoken: ${steps.escort.result.spoken}
+      on_event:
+        request:
+          destination: ${data_sources.guide_requests}
+      publish: {source: guide_receipts}
+  steps:
+  - step_id: startup
+    steps:
+    - step_id: inspect_frame
+      action: R2R.Demo.ReceptionFrameProbe@0.1.0
+      inputs: {image: camera_frames}
+    - step_id: announce_ready
+      depends_on: inspect_frame
+      service: speech
+      request: {text: 接待系统准备就绪。}
+    result:
+      camera_format: ${steps.inspect_frame.result.format}
+      camera_age_ms: ${steps.inspect_frame.result.age_ms}
+      spoken: ${steps.announce_ready.result.spoken}
+  - step_id: welcome
+    description: 新来宾到访时主动问候，或按用户要求再次问候
+    arbiter: reception
+    service: greet
+  - step_id: order_drink
+    description: 登记饮品订单，每次一至三杯
+    arbiter: reception
+    service: drinks
+  - step_id: guide_visitor
+    description: 引导来宾前往接待区或会议室
+    arbiter: reception
+    service: guide
+  data_sources:
+    dialogue:
+      type: r2r_msgs/msg/Prompt
+      external: input
+      target: arbitrators.reception
+      description: ASR 文本、键盘输入或标准图像提示
+    reply:
+      type: r2r_msgs/msg/Json
+      external: output
+      target: arbitration
+      description: 仲裁输出及 text.delta、text.commit、text.revoke 文本事件；运行状态通过 status 查询
+    drink_orders:
+      type: std_msgs/msg/String
+      external: input
+      description: 按钮或业务系统直接提交饮品请求，不经过模型
+    order_receipts:
+      type: r2r_msgs/msg/Json
+      external: output
+    guide_requests:
+      type: std_msgs/msg/String
+      external: input
+    guide_receipts:
+      type: r2r_msgs/msg/Json
+      external: output
+    camera_control:
+      type: std_msgs/msg/Bool
+      external: input
+      description: 模拟切换画面中的来宾，不直接输入检测结果
+    camera_state:
+      type: r2r_msgs/msg/Json
+      external: output
+    spoken_text:
+      kind: stream
+      type: std_msgs/msg/String
+      external: output
+      capacity: 32
+      description: 所有业务分支的模拟播报文本，可交给外部 TTS
+    order_updates:
+      kind: stream
+      type: r2r_msgs/msg/Json
+      external: output
+      capacity: 32
+      description: 文本仲裁和按钮共用的订单结果流，以 order_id 关联订单
+    camera_frames:
+      kind: stream
+      type: sensor_msgs/msg/CompressedImage
+      external: output
+      delivery: latest
+      max_age_ms: 2000
+      description: 相机普通输出端口、内部普通输入端口及外部读接口共用的标准帧

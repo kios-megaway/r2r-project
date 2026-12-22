@@ -1,0 +1,60 @@
+{
+  "zenoh_c_tag": "0.11.0",
+  "zenoh_rust_commit": "c4c58423940a50d864b5a255592f7349eefa1c75",
+  "zenoh_c_archive_sha256": "a0ed1c19eca3c0db5b4c140c2a9cd84b471f1a427599ddf12ee1b4005d860e71",
+  "zenoh_rust_archive_sha256": "1edb427d5158c844132c09421d5437582091df6f4c56a3e30cbbcebc90251cb7",
+  "rustc": "1.91.1",
+  "build_os": "Ubuntu 20.04.6 x86_64 glibc2.31 (r2r-focal-build:20.04, network disabled)",
+  "profile": {
+    "release": true,
+    "lto": "thin",
+    "codegen_units": 8,
+    "panic": "abort"
+  },
+  "library_sha256": "407540c28b9165766e83c1cd50bdab7fe191f632d088827c6b771ed2ad33e6db",
+  "header_abi": "zenoh_concrete.h and zenoh_commons.h byte-identical to shipped headers",
+  "patched_files": [
+    "zenoh/src/net/runtime/mod.rs",
+    "zenoh/src/net/routing/dispatcher/resource.rs",
+    "zenoh/src/net/routing/hat/p2p_peer/queries.rs",
+    "zenoh/src/net/routing/hat/p2p_peer/mod.rs",
+    "zenoh/src/net/routing/hat/p2p_peer/pubsub.rs",
+    "zenoh/src/net/routing/hat/p2p_peer/gossip.rs",
+    "commons/zenoh-keyexpr/src/key_expr/intersect/mod.rs",
+    "io/zenoh-transport/src/common/pipeline.rs",
+    "zenoh/src/net/routing/hat/client/mod.rs",
+    "zenoh/src/net/routing/hat/client/queries.rs",
+    "zenoh/src/net/routing/hat/client/pubsub.rs",
+    "io/zenoh-transport/src/unicast/universal/transport.rs"
+  ],
+  "previous_library_sha256": "de94ba8917610cb439278aacd6f22d8a7c6441b4032bda5d30c4f00351acdc0c",
+  "patches": [
+    "routing-lifetime.patch",
+    "keyexpr-empty-chunk.patch",
+    "pipeline-ready-batch.patch",
+    "transport-disconnect.patch"
+  ],
+  "regression_tests": "6 zenoh routing/keyexpr regressions; 5 transport pipeline tests (readiness, contention wakeup, flow/fragmentation, blocking, congested control shutdown); 1 upstream throughput benchmark ignored",
+  "performance_patch_date": "2026-11-30",
+  "patch_sha256": {
+    "routing-lifetime.patch": "71bce84cc084cf72d33c6587f2f62ba361e0f13bec5dbba449039ed9e91342b3",
+    "keyexpr-empty-chunk.patch": "6757141772ddc5c5665c71ed19f73cf16d3b5af4d0e7e313c68a92c5f8e4839a",
+    "pipeline-ready-batch.patch": "ffc41fb60eca40ea1335edc9855cb00c1c7689f259a2835204145df6d44ff2b1",
+    "transport-disconnect.patch": "2d842549f27a4aea473da86a0d62c5b1657ba5370bd06f2597ec2281ab9feecd"
+  },
+  "maximum_required_glibc": "2.30",
+  "architectures": {
+    "x86_64": {
+      "library_sha256": "407540c28b9165766e83c1cd50bdab7fe191f632d088827c6b771ed2ad33e6db",
+      "maximum_required_glibc": "2.30",
+      "build_os": "Ubuntu 20.04.6 x86_64 glibc2.31 (r2r-focal-build:20.04, network disabled)"
+    },
+    "aarch64": {
+      "library_sha256": "97023453be2fcbced7bd1d23ee5a2ae0613e366eb6810fcab1b033e38e0ddfbe",
+      "build_os": "Ubuntu 20.04 x86_64 cross GCC 9.4 aarch64-linux-gnu; Rust 1.91.1; locked offline build",
+      "maximum_required_glibc": "2.30"
+    }
+  },
+  "client_lifetime_fix_date": "2026-11-30",
+  "transport_disconnect_fix_date": "2026-12-11"
+}

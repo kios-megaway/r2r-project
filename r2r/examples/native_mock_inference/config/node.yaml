@@ -1,0 +1,18 @@
+node:
+  manifest_path: manifest.yaml
+network:
+  interface_ip: 127.0.0.1
+  zenoh: {mode: peer, connect: [], listen_port: 17447}
+  visualization: {port: 31928}
+tasks:
+  config_path: tasks.yaml
+  journal_dir: ../work/sessions
+extensions:
+  python_primitive_dir: ../work/python
+  cpp_primitive_dir: ../work/cpp
+  worker_pool_size: 1
+  worker_pool_min: 1
+  worker_pool_max: 1
+time_sync: {enabled: false}
+daemon:
+  socket_path: /tmp/r2r_native_mock.sock

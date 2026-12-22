@@ -1,0 +1,31 @@
+schema_version: r2r.workflow.bindings.v1
+capabilities:
+  open_door:
+    adapter: managed_action
+    config:
+      target: R2R.VLA.ManagedMock__acme
+      version: '1'
+    devices:
+    - reception_robot/arm
+    resources:
+      policy:
+        resource: door-policy
+        version: '1'
+        fingerprint: 5ae2e610e0ba753663d6566583435e2a36170d0659ef0668f99fea4595de98f0
+      robot: &id001
+        resource: robot-config
+        version: '1'
+        fingerprint: f92373f2ea91cde6491d0feac55a75a95d87554639f333ea450fd7e282e8bc44
+  make_coffee:
+    adapter: managed_action
+    config:
+      target: R2R.VLA.ManagedMock__acme
+      version: '1'
+    devices:
+    - reception_robot/arm
+    resources:
+      policy:
+        resource: coffee-policy
+        version: '1'
+        fingerprint: 9d50e5dccfa8413a773d292e5c0f35bdbd3a10aa99d63bb5ea150999e66d3476
+      robot: *id001

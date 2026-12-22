@@ -1,0 +1,48 @@
+# Stage 1 blob source_port authentication: contains self-incorporation (without reliance on deleted unite_g1.yaml)
+#
+# Declares the ability to verify two primitives. Use `id:` (authority field, Lint matches STSA bid with id action).
+# The original Python driver must be python_script.
+uuid: "r2r_blob_port_test_node"
+morphology:
+  type: "Humanoid"
+capabilities:
+  - id: "R2R.Test.BlobPortProducer"
+    description: "产出带 source_port 的测试 blob"
+    implementations:
+      - name: "BlobPortProducer"
+        driver: "python_script"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs: { energy: 0.0, compute: 0.0, latency: 0.1 }
+  - id: "R2R.Test.BlobPortProducer2"
+    description: "产出绑定到不同端口的第二个 blob（多上游验证）"
+    implementations:
+      - name: "BlobPortProducer2"
+        driver: "python_script"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs: { energy: 0.0, compute: 0.0, latency: 0.1 }
+  - id: "R2R.Test.BlobPortConsumer"
+    description: "读回 blob 的 source_port 并落盘"
+    implementations:
+      - name: "BlobPortConsumer"
+        driver: "python_script"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs: { energy: 0.0, compute: 0.0, latency: 0.1 }
+  - id: "R2R.Test.BlobPortConsumer3"
+    description: "用自己的输入端口名取 blob（阶段3端口翻译验证）"
+    implementations:
+      - name: "BlobPortConsumer3"
+        driver: "python_script"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs: { energy: 0.0, compute: 0.0, latency: 0.1 }

@@ -1,0 +1,47 @@
+diff -ruN '--exclude=target' '--exclude=Cargo.lock' old/commons/zenoh-keyexpr/src/key_expr/intersect/mod.rs b/commons/zenoh-keyexpr/src/key_expr/intersect/mod.rs
+--- a/commons/zenoh-keyexpr/src/key_expr/intersect/mod.rs	2024-06-04 05:03:14.000000000 -0400
++++ b/commons/zenoh-keyexpr/src/key_expr/intersect/mod.rs	2026-10-09 03:00:10.160728507 -0400
+@@ -120,6 +120,9 @@
+             .any(MayHaveVerbatim::has_direct_verbatim)
+     }
+     unsafe fn has_direct_verbatim_non_empty(&self) -> bool {
+-        unsafe { *self.get_unchecked(0) == b'@' }
++        // R2R: callers (LTRIncluder::includes, it_intersect) can pass an empty
++        // chunk, e.g. includes("a/**/b", "a") or a leading-'/' resource expr.
++        // The original unchecked index 0 read out of bounds there.
++        matches!(self, [b'@', ..])
+     }
+ }
+diff -ruN '--exclude=target' '--exclude=Cargo.lock' old/zenoh/src/net/routing/dispatcher/resource.rs b/zenoh/src/net/routing/dispatcher/resource.rs
+--- a/zenoh/src/net/routing/dispatcher/resource.rs	2026-10-09 03:02:19.288612271 -0400
++++ b/zenoh/src/net/routing/dispatcher/resource.rs	2026-10-09 02:59:23.706681636 -0400
+@@ -760,3 +760,29 @@
+         assert!(parent.childs.is_empty());
+     }
+ }
++
++#[cfg(test)]
++mod r2r_keyexpr_regression {
++    use zenoh_keyexpr::key_expr::include::{Includer, DEFAULT_INCLUDER};
++    // Exactly-sized heap copies: an over-read lands outside the allocation.
++    fn inc(l: &str, r: &str) -> bool {
++        let l = l.as_bytes().to_vec();
++        let r = r.as_bytes().to_vec();
++        DEFAULT_INCLUDER.includes(l.as_slice(), r.as_slice())
++    }
++    #[test]
++    fn right_exhausted_before_double_wild() {
++        assert!(!inc("r2r/**/r2r", "r2r"));
++        assert!(!inc("a/**/b", "a"));
++    }
++    #[test]
++    fn leading_empty_left_chunk() {
++        assert!(!inc("/**", "r2r/signal/sess_0/*/*"));
++    }
++    #[test]
++    fn verbatim_semantics_unchanged() {
++        assert!(inc("a/**", "a/b/c"));
++        assert!(!inc("a/**", "a/@v/c"));
++        assert!(inc("a/*/c", "a/b/c"));
++    }
++}

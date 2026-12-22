@@ -1,0 +1,18 @@
+tasks:
+  - id: resource_switch
+    type: graph
+    steps:
+      - step_id: general
+        action: R2R.Example.ResourceInference__demo
+        preload: {max_entries: 3, budget: 5}
+        params: {model: general, episode_id: grasp-001, feature: 0.4}
+      - step_id: precision
+        depends_on: general
+        action: R2R.Example.ResourceInference__demo
+        preload: {max_entries: 3, budget: 5}
+        params: {model: precision, episode_id: grasp-001, feature: 0.4}
+      - step_id: general_again
+        depends_on: precision
+        action: R2R.Example.ResourceInference__demo
+        preload: {max_entries: 3, budget: 5}
+        params: {model: general, episode_id: grasp-002, feature: 0.4}

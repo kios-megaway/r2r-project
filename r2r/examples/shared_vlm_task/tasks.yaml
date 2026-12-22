@@ -1,0 +1,44 @@
+tasks:
+  - id: shared_vlm_reception
+    name: 共享 VLM 的阶段判断与信号汇总
+    type: graph
+    services:
+      vlm:
+        primitive: R2R.Example.SharedVLM
+        params:
+          weights: mock-v1
+    steps:
+      - step_id: check_arrival
+        service: vlm
+        request:
+          prompt: 门口是否有访客？
+          observation: true
+      - step_id: arrival_gate
+        action: R2R.Control.SignalGate
+        params:
+          mode: state
+          sources:
+            visitor:
+              signal: check_arrival.result
+              field: verdict
+          rule: visitor
+          max_age_ms: 5000
+          stable_ms: 30
+          timeout_ms: 2000
+      - step_id: check_departure
+        service: vlm
+        waits:
+          start: arrival_gate.passed
+        request:
+          prompt: 当前访客是否已离开接待区域？
+          observation: false
+      - step_id: continue_reception
+        action: R2R.Control.SignalGate
+        params:
+          sources:
+            departed:
+              signal: check_departure.result
+              field: verdict
+          rule:
+            not: departed
+          timeout_ms: 2000

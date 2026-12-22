@@ -1,0 +1,14 @@
+# ==============================================================================
+# Multinodes E2E: section B
+#
+# #Node_a.yaml is only missing from uuid and morphology. type. type set as Quadruped after #Father #Face #Face #Face #Face #Face pic.twitter.com/o — #Face #Face #Face #Face #Face #Face #Face #Face #Face — #Face #Face #Face #Face #Face #Face #Face #Face #Face — #Face #Face — #Face — #Face # — # #Faccce # #Fa
+# The only step in the task, YaML, is to win this node. type = Quadruped.
+# So** certainty** falls on node B — the incidental result of not relying on competitive points.
+# ==============================================================================
+
+parent: "unitree_g1.yaml"
+
+uuid: "r2r_node_b"
+
+morphology:
+  type: "Quadruped"

@@ -1,0 +1,7 @@
+# 运行时产物 / 本机专属，不入库
+config/logs/
+venvs/*/.r2r_link
+venvs/*/bin/
+venvs/*/lib/
+venvs/*/include/
+venvs/*/pyvenv.cfg

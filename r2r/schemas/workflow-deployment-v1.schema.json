@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R2R trusted workflow deployment v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "r2r.workflow.deployment.v1"
+    },
+    "state_dir": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targets": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^R2R(?:\\.[A-Za-z][A-Za-z0-9]*)+(?:__[A-Za-z0-9]+)?$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "factory": {
+            "type": "object",
+            "properties": {
+              "module": {
+                "type": "string",
+                "minLength": 1
+              },
+              "factory": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "module",
+              "factory"
+            ],
+            "additionalProperties": false
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string"
+          },
+          "input_schema": {
+            "type": "object",
+            "description": "R2R capability JSON Schema subset; compiler validation is authoritative."
+          },
+          "output_schema": {
+            "type": "object",
+            "description": "R2R capability JSON Schema subset; compiler validation is authoritative."
+          },
+          "devices": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:/-]{0,127}$"
+            }
+          },
+          "resources": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "options": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "factory",
+          "version",
+          "input_schema",
+          "output_schema"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "workflows": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capabilities": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bindings": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subflows": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "workflow",
+          "capabilities",
+          "bindings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "resource_setup": {
+      "type": "object",
+      "properties": {
+        "module": {
+          "type": "string",
+          "minLength": 1
+        },
+        "factory": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "module",
+        "factory"
+      ],
+      "additionalProperties": false
+    },
+    "max_resource_entries": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "stop_timeout_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 5
+    }
+  },
+  "required": [
+    "schema_version",
+    "state_dir",
+    "targets",
+    "workflows"
+  ],
+  "additionalProperties": false
+}

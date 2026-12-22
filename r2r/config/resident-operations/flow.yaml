@@ -1,0 +1,5 @@
+schema_version: r2r.flow.v1
+id: resident-manual-demo
+task:
+  file: manual-business-tasks.yaml
+  id: manual_resident_business_demo

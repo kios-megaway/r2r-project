@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:r2r:interaction:v1",
+  "title": "R2R HTTP interaction endpoint",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/message"
+    },
+    {
+      "$ref": "#/$defs/status"
+    },
+    {
+      "$ref": "#/$defs/receipt"
+    },
+    {
+      "$ref": "#/$defs/portInput"
+    },
+    {
+      "$ref": "#/$defs/outputPage"
+    }
+  ],
+  "$defs": {
+    "message": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "message_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      },
+      "required": [
+        "text",
+        "message_id"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "IDLE",
+            "QUEUED",
+            "STARTING",
+            "THINKING",
+            "OBSERVING",
+            "RUNNING",
+            "WAITING_INPUT",
+            "WAITING_RESOURCE",
+            "STOPPING",
+            "PAUSED",
+            "BLOCKED",
+            "COMPLETED",
+            "CANCELLED",
+            "FAILED",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "terminal": {
+          "type": "boolean"
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cursor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updated_at_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "state",
+        "terminal",
+        "generation",
+        "cursor",
+        "error",
+        "updated_at_ms"
+      ],
+      "additionalProperties": false
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "output_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "status": {
+          "enum": [
+            "ACCEPTED",
+            "STARTED",
+            "COMPLETED",
+            "CANCELLED",
+            "FAILED",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "output_id",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "portInput": {
+      "type": "object",
+      "properties": {
+        "port": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,48}$"
+        },
+        "message_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object"
+        },
+        "timestamp_ms": {
+          "type": "integer"
+        },
+        "correlation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "port",
+        "message_id",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "outputMessage": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timestamp_ms": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        },
+        "error": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "sequence",
+        "timestamp_ms",
+        "type"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "data"
+          ]
+        },
+        {
+          "required": [
+            "error"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "outputPage": {
+      "type": "object",
+      "properties": {
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/outputMessage"
+          }
+        },
+        "next_cursor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "closed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "messages",
+        "next_cursor",
+        "truncated",
+        "generation",
+        "closed"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

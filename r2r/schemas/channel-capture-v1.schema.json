@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R2R capture manifest v1",
+  "type": "object",
+  "required": ["schema_version", "capture_id", "session_id", "state", "channels", "alignment"],
+  "properties": {
+    "schema_version": {"const": "r2r.capture.v1"},
+    "capture_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "session_id": {"type": "string"},
+    "state": {"enum": ["RUNNING", "FINALIZING", "STOPPED", "FAILED", "INTERRUPTED"]},
+    "channels": {"type": "array", "minItems": 1, "maxItems": 16, "items": {
+      "type": "object", "required": ["step_id", "port", "topic", "mirror"],
+      "properties": {"step_id": {"type": "string"}, "port": {"type": "string"}, "topic": {"type": "string"}, "mirror": {"type": "boolean"}}
+    }},
+    "alignment": {"type": "object", "required": ["clock", "basis", "source_clock_synchronized"],
+      "properties": {"clock": {"const": "collector_steady_clock"}, "basis": {"const": "receive_time"}, "source_clock_synchronized": {"const": false}}},
+    "started_unix_ns_decimal": {"type": "string", "pattern": "^[0-9]+$"},
+    "frames": {"type": "integer", "minimum": 0},
+    "storage_bytes": {"type": "integer", "minimum": 0}
+  }
+}

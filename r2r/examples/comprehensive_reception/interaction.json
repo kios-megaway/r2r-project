@@ -1,0 +1,35 @@
+{
+  "socket_path": "/run/r2r/daemon.sock",
+  "state_path": "./reception-interaction.sqlite3",
+  "clients": [
+    "reception_app"
+  ],
+  "agents": {
+    "frontdesk": {
+      "task_id": "comprehensive_reception",
+      "autostart_client": "reception_app"
+    }
+  },
+  "permissions": {
+    "reception_app": {
+      "frontdesk": {
+        "inputs": [
+          "dialogue",
+          "drink_orders",
+          "guide_requests",
+          "camera_control"
+        ],
+        "outputs": [
+          "reply",
+          "order_receipts",
+          "guide_receipts",
+          "camera_state",
+          "camera_frames",
+          "spoken_text",
+          "order_updates"
+        ],
+        "control": true
+      }
+    }
+  }
+}

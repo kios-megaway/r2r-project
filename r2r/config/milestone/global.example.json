@@ -1,0 +1,6 @@
+{
+  "base_url": "http://127.0.0.1:8000/v1",
+  "model": "local-vlm",
+  "api_key": "",
+  "api_key_env": "R2R_VLM_API_KEY"
+}

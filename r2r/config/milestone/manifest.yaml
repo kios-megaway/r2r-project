@@ -1,0 +1,16 @@
+uuid: milestone_demo
+morphology:
+  type: TestNode
+capabilities:
+  - id: R2R.Test.CameraStream
+    implementations:
+      - name: python
+        profiles: [{name: default, quality: 1.0, costs: {latency: 0.01, energy: 0.01}}]
+  - id: R2R.VLM.Milestone
+    implementations:
+      - name: python
+        profiles: [{name: default, quality: 1.0, costs: {latency: 0.01, energy: 0.01}}]
+  - id: R2R.Test.StreamAction
+    implementations:
+      - name: python
+        profiles: [{name: default, quality: 1.0, costs: {latency: 0.01, energy: 0.01}}]

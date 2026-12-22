@@ -1,0 +1,10 @@
+uuid: "refork_e2e"
+morphology: { type: "Humanoid" }
+capabilities:
+  - id: "R2R.Test.Refork"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }

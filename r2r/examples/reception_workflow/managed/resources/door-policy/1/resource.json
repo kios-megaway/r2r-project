@@ -1,0 +1,9 @@
+{
+  "schema_version": "r2r.resource.v1",
+  "id": "door-policy",
+  "version": "1",
+  "kind": "policy",
+  "loader": "json",
+  "uri": "bundle://files/value.json",
+  "sha256": "5ae2e610e0ba753663d6566583435e2a36170d0659ef0668f99fea4595de98f0"
+}

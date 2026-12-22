@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R2R local workflow RPC request v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "r2r.workflow.rpc.v1"
+    },
+    "method": {
+      "enum": [
+        "definitions",
+        "start",
+        "get",
+        "list",
+        "cancel",
+        "reconcile",
+        "publish",
+        "events",
+        "calls",
+        "devices",
+        "verify",
+        "ping",
+        "execute",
+        "shutdown"
+      ]
+    },
+    "params": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "method",
+    "params"
+  ],
+  "additionalProperties": false
+}

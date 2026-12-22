@@ -1,0 +1,76 @@
+{
+  "schema_version": "r2r.workflow.deployment.v1",
+  "state_dir": "/tmp/r2r-reception-070",
+  "workflows": {
+    "reception": {
+      "workflow": "../managed/workflow.yaml",
+      "capabilities": "../managed/capabilities.yaml",
+      "bindings": "../managed/bindings.yaml"
+    },
+    "reception_events": {
+      "workflow": "reception-events.json",
+      "capabilities": "../managed/capabilities.yaml",
+      "bindings": "../managed/bindings.yaml"
+    }
+  },
+  "targets": {
+    "R2R.VLA.ManagedMock__acme": {
+      "factory": {
+        "module": "primitive.py",
+        "factory": "create"
+      },
+      "author": "acme",
+      "version": "1",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "done": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "policy": {
+            "type": "string"
+          },
+          "robot": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "done",
+          "policy",
+          "robot"
+        ],
+        "additionalProperties": false
+      },
+      "devices": [
+        "reception_robot/arm"
+      ],
+      "resources": [
+        "policy",
+        "robot"
+      ],
+      "options": {
+        "delay_s": 0.2
+      }
+    }
+  },
+  "resources": [
+    "../managed/resources/door-policy/1/resource.json",
+    "../managed/resources/coffee-policy/1/resource.json",
+    "../managed/resources/robot-config/1/resource.json"
+  ]
+}

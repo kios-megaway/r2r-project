@@ -1,0 +1,209 @@
+{
+  "canonicalization": "r2r.typed-json.v1",
+  "vectors": [
+    {
+      "value": null,
+      "canonical_hex": "6e3b",
+      "sha256": "0492cf50f43a86cd8a34e48fb3969f207abed99f8d7a5662fc41cce70fe1e46b"
+    },
+    {
+      "value": false,
+      "canonical_hex": "62303b",
+      "sha256": "e0955493c87b8a25928d5e55330e9ddb5ba83549b5930e535d277652885c6bb9"
+    },
+    {
+      "value": true,
+      "canonical_hex": "62313b",
+      "sha256": "24249283b4f1e433df562081f9c9a78b746a699c7e6c4311f54df32afea1b725"
+    },
+    {
+      "value": 0,
+      "canonical_hex": "69303b",
+      "sha256": "72c17e08c1ce83294157613ce0a4b0604447971acebfa33550cced8ed515fcac"
+    },
+    {
+      "value": -1,
+      "canonical_hex": "692d313b",
+      "sha256": "6b437068cf68b5615df11bcc6bf6a6decde9e031e5d356bc99e76b308a8f6ed3"
+    },
+    {
+      "value": 9007199254740991,
+      "canonical_hex": "69393030373139393235343734303939313b",
+      "sha256": "682c9af1b4a247af8021320572a32793ecf1c1bf45ff43e396313b34704f3063"
+    },
+    {
+      "value": 1.0,
+      "canonical_hex": "66336666303030303030303030303030303b",
+      "sha256": "5af3b2032eb34738f83084b62499fd64fbb661dbcf0aafbf770f4b185318d7e3"
+    },
+    {
+      "value": -0.0,
+      "canonical_hex": "66383030303030303030303030303030303b",
+      "sha256": "a255e7fe3fa595736a3323c53571230de74731436532b76e02e05cb050926e53"
+    },
+    {
+      "value": 0.1,
+      "canonical_hex": "66336662393939393939393939393939613b",
+      "sha256": "b4196e478e806c30eaa41f402270ef555a2c5afd2896c8a545f6b12d7b3b2ee6"
+    },
+    {
+      "value": 1e-09,
+      "canonical_hex": "66336531313265306265383236643639353b",
+      "sha256": "19ff4078db61f75e72653738cca3f7b4f0d33a7111df744e72a029f0f0a7cdb6"
+    },
+    {
+      "value": 1e+20,
+      "canonical_hex": "66343431356166316437386235386334303b",
+      "sha256": "17c0680dd20dd45e9af322048d7bd9d5c48e98f4bab293d30c16de5af833e1b5"
+    },
+    {
+      "value": "",
+      "canonical_hex": "73303a",
+      "sha256": "fb912574cecad54c6a0bc75b46172350b6374929d602d5fbcb4ca0ec831fd532"
+    },
+    {
+      "value": "汉字\n🙂",
+      "canonical_hex": "7331313ae6b189e5ad970af09f9982",
+      "sha256": "075deea9f1313f1b67b7d2bfdabf21e7b742ff6bdbd5706bdab2dcd2de96da72"
+    },
+    {
+      "value": {
+        "𐀀": "nonbmp",
+        "": "bmp",
+        "a": [
+          true,
+          null,
+          1,
+          1.0
+        ]
+      },
+      "canonical_hex": "6f333a73313a6161343a62313b6e3b69313b66336666303030303030303030303030303b73333aee808073333a626d7073343af090808073363a6e6f6e626d70",
+      "sha256": "913aaa88055ef8444435fe8c77c2b4e32d101fbe3c05aaf6b0da586b516a19bf"
+    },
+    {
+      "value": {
+        "b": 2,
+        "a": 1
+      },
+      "canonical_hex": "6f323a73313a6169313b73313a6269323b",
+      "sha256": "6e5b19e3a026512f561dd7ba9358c866dfc1e1c0b3dcfcd6ada389e9aa5589b2"
+    },
+    {
+      "value": [],
+      "canonical_hex": "61303a",
+      "sha256": "90f9a4657249941e0fac87627150d9b390f8a1b4c1516c0ae6d2364888887fa2"
+    }
+  ],
+  "catalog": [
+    {
+      "id": "R2R.Test.Action",
+      "spec_declared": true,
+      "args": [
+        {
+          "name": "speed",
+          "type": "int",
+          "required": false,
+          "default": 1
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "resident": false
+    }
+  ],
+  "lock": {
+    "schema_version": "r2r.flow-lock.v1",
+    "canonicalization": "r2r.typed-json.v1",
+    "compiler_contract": "r2r.flow-plan.v1",
+    "flow_id": "golden-flow",
+    "plan": {
+      "id": "demo",
+      "steps": [
+        {
+          "step_id": "act",
+          "action": "R2R.Test.Action",
+          "params": {
+            "gain": 0.1,
+            "speed": 1
+          }
+        }
+      ]
+    },
+    "capabilities": {
+      "R2R.Test.Action": {
+        "id": "R2R.Test.Action",
+        "args": [
+          {
+            "name": "speed",
+            "type": "int",
+            "required": false,
+            "default": 1
+          }
+        ],
+        "inputs": [],
+        "outputs": [],
+        "resident": false,
+        "spec_declared": true
+      }
+    },
+    "revision": "20d2082c6a38645c3502b4e053aedbc7388300617956e5be7e4a50f1388e0bbc"
+  },
+  "executable": {
+    "id": "demo",
+    "steps": [
+      {
+        "step_id": "act",
+        "action": "R2R.Test.Action",
+        "params": {
+          "gain": 0.1,
+          "speed": 1
+        }
+      }
+    ],
+    "metadata": {
+      "flow_ref": {
+        "id": "golden-flow",
+        "revision": "20d2082c6a38645c3502b4e053aedbc7388300617956e5be7e4a50f1388e0bbc",
+        "canonicalization": "r2r.typed-json.v1"
+      },
+      "flow_lock": {
+        "schema_version": "r2r.flow-lock.v1",
+        "canonicalization": "r2r.typed-json.v1",
+        "compiler_contract": "r2r.flow-plan.v1",
+        "flow_id": "golden-flow",
+        "plan": {
+          "id": "demo",
+          "steps": [
+            {
+              "step_id": "act",
+              "action": "R2R.Test.Action",
+              "params": {
+                "gain": 0.1,
+                "speed": 1
+              }
+            }
+          ]
+        },
+        "capabilities": {
+          "R2R.Test.Action": {
+            "id": "R2R.Test.Action",
+            "args": [
+              {
+                "name": "speed",
+                "type": "int",
+                "required": false,
+                "default": 1
+              }
+            ],
+            "inputs": [],
+            "outputs": [],
+            "resident": false,
+            "spec_declared": true
+          }
+        },
+        "revision": "20d2082c6a38645c3502b4e053aedbc7388300617956e5be7e4a50f1388e0bbc"
+      },
+      "context_id": "ctx_golden"
+    }
+  }
+}

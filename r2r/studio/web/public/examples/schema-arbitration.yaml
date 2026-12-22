@@ -1,0 +1,44 @@
+# The service contract automatically provides arbitration parameters and requests tied.
+tasks:
+- id: drink_reception
+  graph_version: 2
+  arbitrators:
+    reception:
+      primitive: R2R.Acme.ReceptionArbiter@0.1.0
+      params:
+        model:
+          endpoint: https://model.example/v1/chat/completions
+          model: your-arbitration-model
+          api_key_env: ROBOT_MODEL_API_KEY
+          stream: true
+  services:
+    drinks:
+      primitive: R2R.Acme.DrinkOrder@0.1.0
+      on_event:
+        trigger: drink_orders
+        request:
+          beverage: ${data_sources.drink_orders}
+      publish:
+        source: order_receipts
+  steps:
+  - step_id: order_drink
+    description: 登记访客选择的饮品订单
+    arbiter: reception
+    service: drinks
+  data_sources:
+    dialogue:
+      type: r2r_msgs/msg/Prompt
+      external: input
+      target: arbitrators.reception
+    reply:
+      type: r2r_msgs/msg/Json
+      external: output
+      target: arbitration
+    drink_orders:
+      type: std_msgs/msg/String
+      external: input
+      description: 点单按钮提交饮品种类；数量使用服务契约的默认值 1
+    order_receipts:
+      type: r2r_msgs/msg/Json
+      external: output
+      description: 事件触发的模拟订单回执

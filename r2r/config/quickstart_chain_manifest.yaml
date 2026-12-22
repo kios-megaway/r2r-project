@@ -1,0 +1,19 @@
+# Open-box test 2: Two steps dependent on task. Just R2R.Math.Add has one ability.
+#(Both steps, depending on the steps).
+uuid: "r2r_quickstart_chain_node"
+morphology:
+  type: "Humanoid"
+capabilities:
+  - id: "R2R.Math.Add"
+    description: "加法：两步依赖链的执行单元"
+    implementations:
+      - name: "MathAdd"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs:
+              energy: 0.0
+              compute: 0.0
+              latency: 0.1

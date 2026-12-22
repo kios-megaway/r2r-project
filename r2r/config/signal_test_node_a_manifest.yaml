@@ -1,0 +1,46 @@
+# ==============================================================================
+# Signal test: Node A 's Manifest
+# Inherit unitree_g1.yaml and add a signal test in primitive
+# ==============================================================================
+
+parent: "unitree_g1.yaml"
+
+uuid: "r2r_signal_test_node_a"
+
+morphology:
+  type: "Humanoid"
+
+capabilities:
+  # ========================================================================
+  # [Test] Signal producer (Test. SignalProducer)
+  # ========================================================================
+  - id: "R2R.Test.SignalProducer"
+    description: "Signal producer for testing signal routing"
+    implementations:
+      - name: "SignalProducer_Default"
+        driver: "python"
+        profiles:
+          - name: "default"
+            quality: 1.0
+            params:
+              signal_name: "test_signal"
+              count: 1
+              delay_ms: 100
+            costs: { energy: 0.1, compute: 0.1, latency: 0.1 }
+
+  # ========================================================================
+  # [Test] Signal consumer (Test. SignalConsumer)
+  # ========================================================================
+  - id: "R2R.Test.SignalConsumer"
+    description: "Signal consumer for testing signal routing"
+    implementations:
+      - name: "SignalConsumer_Default"
+        driver: "python"
+        profiles:
+          - name: "default"
+            quality: 1.0
+            params:
+              signal_name: "test_signal"
+              expected_count: 1
+              timeout_ms: 5000
+            costs: { energy: 0.1, compute: 0.1, latency: 0.1 }

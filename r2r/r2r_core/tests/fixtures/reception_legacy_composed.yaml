@@ -1,0 +1,325 @@
+# Same-honoring operations, with increased combinations of ASR, internal data sources and multi-modular dependence.
+tasks:
+- id: reception_composed
+  name: 组合数据源与多模态仲裁迎宾任务
+  event_sources:
+    visitor_presence:
+      kind: event
+      binding: lobby_presence.changed
+      type: visitor.arrived
+  arbitration:
+    primitive: R2R.Example.ReceptionArbiter
+    params:
+      report_path:
+        from: input.arbiter_report
+        default: ''
+    event_sources:
+    - visitor_speech
+    - visitor_presence
+    timeout_ms: 3000
+    on_error: hold
+    data_sources:
+      frame:
+        type: camera.frame
+        delivery: snapshot
+        capacity: 32
+        max_skew_ms: 1000
+        schema:
+          type: object
+          required:
+          - image
+          properties:
+            image:
+              type: object
+              required:
+              - frame_id
+    steps:
+    - step_id: capture
+      service: camera
+      request:
+        operation: snapshot
+        image:
+          from: sources.frame.data.image
+          default: {}
+    - step_id: filter
+      action: R2R.Example.ReceptionData
+      params:
+        operation: filter
+        text:
+          from: event.data.text
+          default: ''
+    inputs:
+      text:
+        from: steps.filter.result.text
+      image:
+        from: steps.capture.result.image
+  arbitration_limits:
+    pending_events: 64
+    paused_depth: 8
+    queued_activities: 16
+    stop_timeout_ms: 3000
+    session_timeout_ms: 300000
+  finish_when:
+    intent: goodbye
+  services:
+    dialogue:
+      primitive: R2R.Example.ReceptionActivity
+      params:
+        report_path:
+          from: input.activity_report
+          default: ''
+    vla:
+      primitive: R2R.Example.ReceptionActivity
+      params:
+        report_path:
+          from: input.activity_report
+          default: ''
+    robot:
+      primitive: R2R.Example.ReceptionActivity
+      params:
+        report_path:
+          from: input.activity_report
+          default: ''
+    audio:
+      primitive: R2R.Example.ReceptionData
+      params:
+        report_path:
+          from: input.data_report
+          default: ''
+    asr_model:
+      primitive: R2R.Example.ReceptionData
+      params:
+        report_path:
+          from: input.data_report
+          default: ''
+    camera:
+      primitive: R2R.Example.ReceptionData
+      params:
+        report_path:
+          from: input.data_report
+          default: ''
+    asr:
+      on_event:
+        trigger: audio_segments
+        request:
+          audio:
+            from: event.data.audio
+      steps:
+      - step_id: read
+        service: audio
+        request:
+          operation: read_audio
+          audio:
+            from: request.audio
+      - step_id: preprocess
+        service: audio
+        request:
+          operation: preprocess
+          audio:
+            from: steps.read.result.audio
+      - step_id: recognize
+        service: asr_model
+        request:
+          operation: recognize
+          audio:
+            from: steps.preprocess.result.audio
+      result:
+        text:
+          from: steps.recognize.result.text
+  steps:
+  - step_id: welcome
+    on_intent:
+    - welcome
+    slots:
+      purpose:
+        type: string
+        enum:
+        - visit
+        - tour
+        - company
+        required: false
+    resume:
+      mode: after_step
+    steps:
+    - step_id: approach
+      service: robot
+      devices:
+      - robot01.base
+      request:
+        operation: device
+        command: navigate_to_entrance
+    - step_id: plan_button
+      service: vla
+      depends_on: approach
+      request:
+        operation: vla_plan
+        action: press_door_button
+        slots: {}
+    - step_id: press_button
+      service: robot
+      devices:
+      - robot01.arm
+      request:
+        operation: device
+        command:
+          from: steps.plan_button.result.value
+    - step_id: greet
+      service: dialogue
+      depends_on: press_button
+      request:
+        operation: greet
+    - step_id: purpose
+      repeat:
+        until:
+          from: steps.ask.result.ready
+        wait_for: visitor_speech
+        max_iterations: 100
+        timeout_ms: 120000
+      steps:
+      - step_id: ask
+        service: dialogue
+        request:
+          operation: ask_purpose
+          slots:
+            from: context.intent.slots
+          turn_id:
+            from: context.turn_id
+    - step_id: return_frontdesk
+      service: robot
+      devices:
+      - robot01.base
+      depends_on: purpose
+      request:
+        operation: device
+        command: return_frontdesk
+  - step_id: drink
+    on_intent:
+    - drink
+    transition:
+      mode: insert
+      after_success: resume
+      after_failure: hold
+    resume:
+      mode: after_step
+    slots:
+      beverage:
+        type: string
+        enum:
+        - water
+        - coffee
+        - juice
+        required: false
+    steps:
+    - step_id: choose
+      repeat:
+        until:
+          from: steps.ask.result.ready
+        wait_for: visitor_speech
+        max_iterations: 100
+        timeout_ms: 120000
+      steps:
+      - step_id: ask
+        service: dialogue
+        request:
+          operation: ask_drink
+          slots:
+            from: context.intent.slots
+          turn_id:
+            from: context.turn_id
+    - step_id: plan
+      service: vla
+      request:
+        operation: vla_plan
+        slots:
+          from: context.intent.slots
+    - step_id: deliver
+      service: robot
+      devices:
+      - robot01.arm
+      request:
+        operation: device
+        command:
+          from: steps.plan.result.value
+        duration_ms: 100
+  - step_id: company_intro
+    on_intent:
+    - company_intro
+    transition:
+      mode: insert
+      after_success: resume
+      after_failure: hold
+    resume:
+      mode: checkpoint
+    steps:
+    - step_id: speak
+      service: dialogue
+      request:
+        operation: introduce
+        section_ms: 150
+        resume_from:
+          from: context.resume
+          default: null
+  - step_id: tour
+    on_intent:
+    - tour
+    resume:
+      mode: after_step
+    steps:
+    - step_id: guide
+      service: robot
+      devices:
+      - robot01.base
+      request:
+        operation: device
+        command: tour_exhibition
+    - step_id: explain
+      service: dialogue
+      depends_on: guide
+      request:
+        operation: tour
+    - step_id: summary
+      action: R2R.Example.ReceptionActivity
+      depends_on: explain
+      params:
+        operation: summary
+  - step_id: goodbye
+    on_intent:
+    - goodbye
+    transition:
+      mode: replace
+    resume:
+      mode: after_step
+    steps:
+    - step_id: say_goodbye
+      service: dialogue
+      request:
+        operation: goodbye
+  data_sources:
+    audio_segments:
+      type: audio.segment.complete
+      delivery: event
+      capacity: 32
+      schema:
+        type: object
+        required:
+        - audio
+        properties:
+          audio:
+            type: object
+            required:
+            - mock_transcript
+            properties:
+              mock_transcript:
+                type: string
+    visitor_speech:
+      type: speech.final
+      delivery: event
+      schema:
+        type: object
+        required:
+        - text
+        properties:
+          text:
+            type: string
+      producer:
+        service: asr

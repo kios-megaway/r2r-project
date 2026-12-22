@@ -1,0 +1,18 @@
+# Opener test 1: The simplest step. Run one plus.
+# Run: ./run.sh config/quickstart_single.yaml
+#   Then: r2r_cli run quickstart_add-wait
+tasks:
+  - id: "quickstart_add"
+    name: "开箱测试：单步加法"
+    type: "graph"
+    roles:
+      - id: "node"
+        requirements:
+          type: "Humanoid"
+    steps:
+      - step_id: "add"
+        role: "node"
+        action: "R2R.Math.Add"
+        params:
+          a: 2
+          b: 3

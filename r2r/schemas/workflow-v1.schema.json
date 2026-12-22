@@ -1,0 +1,560 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Structural schema. Authoritative compiler also checks contract compatibility, references, scope, finite JSON and subflow cycles.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "r2r.workflow.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "input_schema": {
+      "$ref": "#/$defs/valueSchema"
+    },
+    "output_schema": {
+      "$ref": "#/$defs/valueSchema"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "outputs": {},
+    "events": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/valueSchema"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "input_schema",
+    "output_schema",
+    "steps",
+    "outputs"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "valueSchema": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "object",
+            "array",
+            "string",
+            "integer",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "properties": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/valueSchema"
+          }
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "additionalProperties": {
+          "type": "boolean"
+        },
+        "items": {
+          "$ref": "#/$defs/valueSchema"
+        },
+        "enum": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "array"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "items"
+            ]
+          }
+        }
+      ]
+    },
+    "node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "type": {
+              "const": "call"
+            },
+            "description": {
+              "type": "string"
+            },
+            "capability": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "inputs": {},
+            "timeout_s": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3600
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "capability",
+            "inputs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "type": {
+              "const": "subflow"
+            },
+            "description": {
+              "type": "string"
+            },
+            "workflow": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "inputs": {}
+          },
+          "required": [
+            "id",
+            "type",
+            "workflow",
+            "inputs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "type": {
+              "const": "switch"
+            },
+            "description": {
+              "type": "string"
+            },
+            "value": {},
+            "cases": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "equals": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    }
+                  }
+                },
+                "required": [
+                  "equals",
+                  "steps"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "default": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "value",
+            "cases",
+            "default"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "type": {
+              "const": "wait_event"
+            },
+            "event": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "correlation": {},
+            "timeout_s": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3600
+            },
+            "description": {
+              "type": "string"
+            },
+            "since": {
+              "enum": [
+                "wait_start",
+                "run_start"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "event",
+            "correlation",
+            "timeout_s"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "type": {
+              "const": "scope"
+            },
+            "timeout_s": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3600
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            },
+            "output_schema": {
+              "$ref": "#/$defs/valueSchema"
+            },
+            "outputs": {},
+            "description": {
+              "type": "string"
+            },
+            "on_timeout": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/node"
+                  }
+                },
+                "outputs": {}
+              },
+              "required": [
+                "steps",
+                "outputs"
+              ],
+              "additionalProperties": false
+            },
+            "on_error": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/node"
+                  }
+                },
+                "outputs": {}
+              },
+              "required": [
+                "steps",
+                "outputs"
+              ],
+              "additionalProperties": false
+            },
+            "interrupt": {
+              "type": "object",
+              "properties": {
+                "event": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "correlation": {}
+              },
+              "required": [
+                "event",
+                "correlation"
+              ],
+              "additionalProperties": false
+            },
+            "on_interrupt": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/node"
+                  }
+                },
+                "outputs": {}
+              },
+              "required": [
+                "steps",
+                "outputs"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "timeout_s",
+            "steps",
+            "output_schema",
+            "outputs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "type": {
+              "const": "parallel"
+            },
+            "mode": {
+              "enum": [
+                "all",
+                "first"
+              ]
+            },
+            "branches": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    }
+                  },
+                  "output_schema": {
+                    "$ref": "#/$defs/valueSchema"
+                  },
+                  "outputs": {}
+                },
+                "required": [
+                  "id",
+                  "steps",
+                  "output_schema",
+                  "outputs"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "mode",
+            "branches"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "type": {
+              "const": "foreach"
+            },
+            "items": {
+              "type": "object",
+              "properties": {
+                "$ref": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "$ref"
+              ],
+              "additionalProperties": false
+            },
+            "max_items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            },
+            "output_schema": {
+              "$ref": "#/$defs/valueSchema"
+            },
+            "outputs": {},
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "items",
+            "max_items",
+            "steps",
+            "output_schema",
+            "outputs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "type": {
+              "const": "repeat"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            },
+            "output_schema": {
+              "$ref": "#/$defs/valueSchema"
+            },
+            "outputs": {},
+            "description": {
+              "type": "string"
+            },
+            "until": {
+              "type": "object",
+              "properties": {
+                "value": {},
+                "equals": {},
+                "negate": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "value",
+                "equals"
+              ],
+              "additionalProperties": false
+            },
+            "collect": {
+              "enum": [
+                "all",
+                "last"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "count",
+            "steps",
+            "output_schema",
+            "outputs"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

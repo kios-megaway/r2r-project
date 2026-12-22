@@ -1,0 +1,114 @@
+tasks:
+  - id: "img_ok"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Test.TypedProducer", background: false, params: { payload_mode: "valid", count: 5, output_file: "/tmp/r2r_te_p_ok.json" }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Test.TypedConsumer", params: { duration: 4, output_file: "/tmp/r2r_te_c_ok.json" }, inputs: { "0": "v" } }
+  - id: "img_bad"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Test.TypedProducer", params: { payload_mode: "invalid", count: 5, output_file: "/tmp/r2r_te_p_bad.json" }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Test.TypedConsumer", params: { duration: 3, output_file: "/tmp/r2r_te_c_bad.json" }, inputs: { "0": "v" } }
+  - id: "legacy_str"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Test.Publisher", params: { rate: 10, duration: 2 }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Test.Subscriber", params: { duration: 4, output_file: "/tmp/r2r_te_legacy.json" }, inputs: { "0": "v" } }
+  - id: "custom_ok"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.PulseSource", params: { count: 5 }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Demo.PulseSink", params: { output_file: "/tmp/r2r_te_pulse_ok.json" }, inputs: { "0": "v" } }
+  - id: "custom_range"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.PulseSource", params: { count: 5, bad_at: 2 }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Demo.PulseSink", params: { output_file: "/tmp/r2r_te_pulse_bad.json" }, inputs: { "0": "v" } }
+  - id: "mismatch"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Test.TypedProducer", params: { count: 1 }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Test.Subscriber", params: { duration: 1 }, inputs: { "0": "v" } }
+  - id: "pubsub_ok"
+    type: "graph"
+    steps:
+      - { step_id: "s", action: "R2R.Demo.TwistSub", background: false, params: { topic: "demo/a", output_file: "/tmp/r2r_te_twist_ok.json" } }
+      - { step_id: "p", action: "R2R.Demo.TwistPub", params: { topic: "demo/a" } }
+  - id: "pubsub_wrong"
+    type: "graph"
+    steps:
+      - { step_id: "s", action: "R2R.Demo.TwistSub", params: { topic: "demo/b", output_file: "/tmp/r2r_te_twist_bad.json" } }
+      - { step_id: "p", action: "R2R.Demo.TwistPub", params: { topic: "demo/b", wrong: true } }
+  - id: "blob_ok"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.PoseBlobOut", outputs: { pose: "link" } }
+      - { step_id: "c", action: "R2R.Demo.PoseBlobIn", waits: { start: "p" }, params: { output_file: "/tmp/r2r_te_pose_ok.json" }, inputs: { pose: "link" } }
+  - id: "blob_bad"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.PoseBlobOut", params: { mode: "bad" }, outputs: { pose: "link" } }
+      - { step_id: "c", action: "R2R.Demo.PoseBlobIn", waits: { start: "p" }, params: { output_file: "/tmp/r2r_te_pose_bad.json" }, inputs: { pose: "link" } }
+  - id: "shape_ok"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.ChunkOut", params: { joints: ["j1", "j2"], output_file: "/tmp/r2r_te_chunk_ok.json" }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Demo.ChunkIn", inputs: { "0": "v" } }
+  - id: "shape_bad"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.ChunkOut", params: { joints: ["j1", "j2", "j3"], output_file: "/tmp/r2r_te_chunk_bad.json" }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Demo.ChunkIn", inputs: { "0": "v" } }
+  - id: "s_shm"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.ImgOut", params: { output_file: "/tmp/r2r_te_s_shm_p.json" }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Demo.ImgIn", params: { output_file: "/tmp/r2r_te_s_shm_c.json" }, inputs: { "0": "v" } }
+  - id: "s_zenoh_fanout"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.ImgOut", params: { output_file: "/tmp/r2r_te_s_fan_p.json" }, outputs: { "0": "v" } }
+      - { step_id: "a", action: "R2R.Demo.ImgIn", params: { output_file: "/tmp/r2r_te_s_fan_a.json" }, inputs: { "0": "v" } }
+      - { step_id: "b", action: "R2R.Demo.ImgIn", params: { output_file: "/tmp/r2r_te_s_fan_b.json" }, inputs: { "0": "v" } }
+  - id: "s_shm_huge"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.ImgOut", params: { count: 3, width: 1920, height: 1080, output_file: "/tmp/r2r_te_s_shmh_p.json" }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Demo.ImgIn", params: { output_file: "/tmp/r2r_te_s_shmh_c.json" }, inputs: { "0": "v" } }
+  - id: "s_zenoh_huge"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.ImgOut", params: { count: 3, width: 1920, height: 1080, output_file: "/tmp/r2r_te_s_zh_p.json" }, outputs: { "0": "v" } }
+      - { step_id: "a", action: "R2R.Demo.ImgIn", params: { output_file: "/tmp/r2r_te_s_zh_a.json" }, inputs: { "0": "v" } }
+      - { step_id: "b", action: "R2R.Demo.ImgIn", params: { output_file: "/tmp/r2r_te_s_zh_b.json" }, inputs: { "0": "v" } }
+  - id: "s_json"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.PoseJsonOut", outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Demo.PoseIn", params: { output_file: "/tmp/r2r_te_s_json.json" }, inputs: { "0": "v" } }
+  - id: "s_read_msg"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Test.Publisher", params: { rate: 10, duration: 2 }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Demo.StrIn", params: { output_file: "/tmp/r2r_te_s_str.json" }, inputs: { "0": "v" } }
+  - id: "s_shm_too_big"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.ImgOut", params: { count: 1, width: 3840, height: 2160, output_file: "/tmp/r2r_te_s_big_p.json" }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Demo.ImgIn", params: { duration: 4, output_file: "/tmp/r2r_te_s_big_c.json" }, inputs: { "0": "v" } }
+  - id: "b_shm"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.TensorOut", params: { size: 20971520, output_file: "/tmp/r2r_te_b_shm_p.json" }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Demo.TensorIn", params: { output_file: "/tmp/r2r_te_b_shm_c.json" }, inputs: { "0": "v" } }
+  - id: "b_zenoh"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.TensorOut", params: { output_file: "/tmp/r2r_te_b_zn_p.json" }, outputs: { "0": "v" } }
+      - { step_id: "a", action: "R2R.Demo.TensorIn", params: { output_file: "/tmp/r2r_te_b_zn_a.json" }, inputs: { "0": "v" } }
+      - { step_id: "b", action: "R2R.Demo.TensorIn", params: { output_file: "/tmp/r2r_te_b_zn_b.json" }, inputs: { "0": "v" } }
+  - id: "b_small"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.TensorOut", params: { size: 65536, output_file: "/tmp/r2r_te_b_sm_p.json" }, outputs: { "0": "v" } }
+      - { step_id: "c", action: "R2R.Demo.TensorIn", params: { output_file: "/tmp/r2r_te_b_sm_c.json" }, inputs: { "0": "v" } }

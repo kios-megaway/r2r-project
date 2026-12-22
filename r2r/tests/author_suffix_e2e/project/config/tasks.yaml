@@ -1,0 +1,4 @@
+tasks:
+  - { id: "t_official", type: "graph", steps: [ { step_id: "run", action: "R2R.Test.Echo" } ] }
+  - { id: "t_acme",     type: "graph", steps: [ { step_id: "run", action: "R2R.Test.Echo__acme" } ] }
+  - { id: "t_pkg",      type: "graph", steps: [ { step_id: "run", action: "R2R.Test.Echo__pkg" } ] }

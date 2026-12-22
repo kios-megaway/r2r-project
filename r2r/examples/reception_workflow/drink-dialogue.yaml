@@ -1,0 +1,53 @@
+schema_version: r2r.workflow.v1
+id: drink_dialogue
+input_schema:
+  type: object
+  properties:
+    visitor:
+      type: string
+  required:
+  - visitor
+  additionalProperties: false
+output_schema: &id001
+  type: object
+  properties:
+    choice:
+      type: string
+      enum:
+      - coffee
+      - beverage
+      - none
+      - unclear
+  required:
+  - choice
+  additionalProperties: false
+events:
+  drink_answer: *id001
+steps:
+- id: clarification
+  type: repeat
+  count: 3
+  collect: last
+  steps:
+  - id: prompt
+    type: call
+    capability: prompt_drink
+    inputs:
+      visitor:
+        $ref: input.visitor
+  - id: answer
+    type: wait_event
+    event: drink_answer
+    correlation:
+      $ref: input.visitor
+    timeout_s: 5
+  output_schema: *id001
+  outputs:
+    $ref: steps.answer
+  until:
+    value:
+      $ref: steps.answer.choice
+    equals: unclear
+    negate: true
+outputs:
+  $ref: steps.clarification

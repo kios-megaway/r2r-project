@@ -1,0 +1,56 @@
+# A test driver sample at the permanent operating level; action, load and model judgement are test doubles.
+tasks:
+  - id: resident_operations_demo
+    type: graph
+    steps:
+      - step_id: camera
+        action: R2R.Test.CameraStream
+        background: true
+        params:
+          evidence_dir: /tmp/r2r-resident-camera
+        outputs:
+          frames: camera_frames
+      - step_id: pick
+        action: R2R.Test.ResidentAction
+        background: true
+        params:
+          channel: demo
+          evidence_dir: /tmp/r2r-resident
+          load_ms: 1200
+      - step_id: verify
+        action: R2R.VLM.ResidentMilestone
+        background: true
+        inputs:
+          image: camera_frames
+        params:
+          channel: demo
+          milestone:
+            criteria:
+              - id: held
+                description: The requested object is visibly held; uncertainty must not pass
+            observation:
+              settle_ms: 100
+              timeout_ms: 2500
+              max_age_ms: 1000
+            evaluator:
+              timeout_ms: 3000
+      - step_id: pack
+        action: R2R.Test.ResidentAction
+        background: true
+        params:
+          channel: demo
+          evidence_dir: /tmp/r2r-resident
+          load_ms: 2000
+      - step_id: driver
+        action: R2R.Test.OperationDriver
+        waits:
+          start:
+            and:
+              - camera
+              - pick
+              - verify
+              - pack
+        params:
+          channel: demo
+          evidence_dir: /tmp/r2r-resident
+          case: action_fail

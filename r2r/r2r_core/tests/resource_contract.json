@@ -1,0 +1,275 @@
+[
+  {
+    "name": "minimal",
+    "valid": true,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock"
+    }
+  },
+  {
+    "name": "options",
+    "valid": true,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock",
+      "options": {
+        "device": "cpu",
+        "dtype": "fp32"
+      },
+      "cost": 2
+    }
+  },
+  {
+    "name": "file",
+    "valid": true,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "calibration",
+      "version": "1",
+      "uri": "file:///opt/resources/config.json",
+      "loader": "json"
+    }
+  },
+  {
+    "name": "device",
+    "valid": true,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "camera",
+      "version": "1",
+      "uri": "device://camera/123",
+      "loader": "mock"
+    }
+  },
+  {
+    "name": "manifest",
+    "valid": true,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock",
+      "files": {
+        "weights.bin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "name": "schema",
+    "valid": false,
+    "document": {
+      "schema_version": "v2",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock"
+    }
+  },
+  {
+    "name": "extra",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock",
+      "unknown": true
+    }
+  },
+  {
+    "name": "empty-id",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock"
+    }
+  },
+  {
+    "name": "control",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "bad\n",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock"
+    }
+  },
+  {
+    "name": "kind",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "bad:name",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock"
+    }
+  },
+  {
+    "name": "loader",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "../module"
+    }
+  },
+  {
+    "name": "uri",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "relative",
+      "loader": "mock"
+    }
+  },
+  {
+    "name": "uppercase-scheme",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "FILE:///x",
+      "loader": "mock"
+    }
+  },
+  {
+    "name": "options-list",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock",
+      "options": []
+    }
+  },
+  {
+    "name": "cost-bool",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock",
+      "cost": true
+    }
+  },
+  {
+    "name": "cost-negative",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock",
+      "cost": -1
+    }
+  },
+  {
+    "name": "sha256",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock",
+      "sha256": "bad"
+    }
+  },
+  {
+    "name": "manifest",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock",
+      "files": {
+        "../escape": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "name": "manifest-value",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock",
+      "files": {
+        "weights.bin": 3
+      }
+    }
+  },
+  {
+    "name": "cost-large",
+    "valid": false,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock",
+      "cost": 9223372036854775808
+    }
+  },
+  {
+    "name": "cost-max",
+    "valid": true,
+    "document": {
+      "schema_version": "r2r.resource.v1",
+      "id": "grasp",
+      "kind": "policy",
+      "version": "1",
+      "uri": "package://assets/policy",
+      "loader": "mock",
+      "cost": 9223372036854775807
+    }
+  }
+]

@@ -1,0 +1,77 @@
+# Node Capability Statement: must be consistent with the primitive registration name and contact.action.
+uuid: fulfillment_simulation
+morphology:
+  type: TestNode
+capabilities:
+  - id: R2R.FC.Camera.Capture
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.FC.Goal.WebSocket
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.FC.Joint.Control
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.FC.Joint.Read
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.FC.Navigation.MoveTo
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.FC.VLA.Grasp
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.FC.VLA.Pack
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.VLM.Milestone
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01

@@ -1,0 +1,32 @@
+# ros2_r2r_bridge exemplifier configuration. R2R side topic is the name used in the primitive self.publish/subscribbe.
+r2r:
+  root: ""                       # R2R 开发树或发布包根目录；空则用环境变量 R2R_ROOT
+  connect: [tcp/127.0.0.1:7447]  # R2R daemon 的 Zenoh 端点（network.zenoh.listen_port）
+  key_file: ""                   # 集群开了 security.encrypt 时填 daemon 的密钥文件
+  type_check: strict
+  msg_path: []                   # R2R 工程自定义 .msg 根目录（<root>/<pkg>/msg/*.msg）
+  blob_threshold_kb: 1024
+  blob_fetch_timeout_ms: 2000
+  scouting_multicast: false
+mappings:
+  - { ros: /cmd_vel, r2r: robot/cmd_vel, type: geometry_msgs/msg/Twist, direction: ros_to_r2r }
+  - { ros: /joint_states, r2r: robot/joint_states, type: sensor_msgs/msg/JointState, direction: r2r_to_ros }
+  - { ros: /camera/image_raw, r2r: robot/camera, type: sensor_msgs/msg/Image, direction: r2r_to_ros, qos: sensor_data }
+
+# Que: {max_messages: 256, max_bytes: 67108864, overflow_policy: drop_oldest}
+# The same endpoint is declared only once, with a two-way direction: both.
+
+# Request mapping, managed history and clocks enabled on demand, for full examples see ros2/services-actions.md.
+# rpc:
+#   endpoint: robot
+#   ledger: /var/lib/r2r/ros-requests.sqlite
+# services:
+#   - {ros: /add_two_ints, r2r: add, type: example_interfaces/srv/AddTwoInts, direction: r2r_to_ros}
+# actions:
+#   - {ros: /fibonacci, r2r: fibonacci, type: example_interfaces/action/Fibonacci, direction: r2r_to_ros}
+# time: {clock_id: robot-clock, use_sim_time: false, uncertainty_ns: 1000000}
+# tf: {cache_s: 10}
+# The managed map is used for transfers: managed, one-way direction, QoS example:
+# qos: {history: keep_last, depth: 10, reliability: reliable, durability: transient_local,
+#       deadline_ns: 100000000, lifespan_ns: 500000000, liveliness: automatic,
+#       liveliness_lease_duration_ns: 1000000000}

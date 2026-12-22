@@ -1,0 +1,17 @@
+uuid: "r2r_pool_capacity_node"
+morphology:
+  type: "Humanoid"
+capabilities:
+  - id: "R2R.Test.ResidentTicker"
+    description: "常驻计数原语(验证池容量用)"
+    implementations:
+      - name: "ResidentTicker"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs:
+              energy: 0.0
+              compute: 0.0
+              latency: 0.1

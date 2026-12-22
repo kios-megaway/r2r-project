@@ -1,0 +1,9 @@
+{
+  "schema_version": "r2r.resource.v1",
+  "id": "robot-config",
+  "version": "1",
+  "kind": "config",
+  "loader": "json",
+  "uri": "bundle://files/value.json",
+  "sha256": "f92373f2ea91cde6491d0feac55a75a95d87554639f333ea450fd7e282e8bc44"
+}

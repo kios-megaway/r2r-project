@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n-seg.pt",
+  "sourceSha256": "a7cd8f929e1903d78a12a48efecab430209f18dc46cb96c3599a5980c63c423c",
+  "onnxSha256": "1e4eda04c3e32baaa43ec09844204611ab402e369b73dc27b2487ee4b29c1a19",
+  "inputSize": 320,
+  "opset": 17,
+  "ultralytics": "8.3.228",
+  "runtimeRequiresTorch": false,
+  "license": "AGPL-3.0; see bundled license",
+  "previewMaskResolution": [
+    32,
+    32
+  ]
+}

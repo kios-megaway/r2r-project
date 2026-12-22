@@ -1,0 +1,7 @@
+node: { manifest_path: "manifest.yaml", log_level: "info" }
+network: { interface_ip: "127.0.0.1", zenoh: { mode: "peer", connect: [], listen_port: 7496 }, visualization: { port: 30996 } }
+collaboration: { bidding_window_ms: 300, silent_threshold: 0.1 }
+tasks: { config_path: "tasks.yaml" }
+time_sync: { enabled: false }
+extensions: { python_primitive_dir: "../primitives/python", cpp_primitive_dir: "../primitives/cpp", type_check: strict, worker_pool_size: 2 }
+daemon: { socket_path: "/tmp/r2r_pkg_e2e.sock" }

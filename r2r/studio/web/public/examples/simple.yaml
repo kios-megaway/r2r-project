@@ -1,0 +1,45 @@
+# TEST ONLY: There is no need to enter the primitive, coordonator, channel or request/result.
+# Pick/pack is a simulation action; the production environment replaces the operational language and certification standard.
+tasks:
+  - id: simple_pick_pack
+    type: graph
+    operations:
+      steps:
+        - step_id: pick
+          milestone: verify
+        - pack
+      ready_timeout_ms: 10000
+      operation_timeout_ms: 8000
+    steps:
+      - step_id: camera
+        action: R2R.Test.CameraStream
+        background: true
+        params:
+          evidence_dir: /tmp/r2r-simple-camera
+        outputs:
+          frames: camera_frames
+      - step_id: pick
+        action: R2R.Test.ManualResidentAction
+        params:
+          evidence_dir: /tmp/r2r-simple-pick-pack
+          load_ms: 1200
+      - step_id: verify
+        action: R2R.VLM.ResidentMilestone
+        inputs:
+          image: camera_frames
+        params:
+          milestone:
+            criteria:
+              - id: held
+                description: The requested object is visibly held; uncertainty must not pass
+            observation:
+              settle_ms: 100
+              timeout_ms: 2500
+              max_age_ms: 1000
+            evaluator:
+              timeout_ms: 3000
+      - step_id: pack
+        action: R2R.Test.ManualResidentAction
+        params:
+          evidence_dir: /tmp/r2r-simple-pick-pack
+          load_ms: 1500

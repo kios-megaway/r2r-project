@@ -1,0 +1,8 @@
+tasks:
+  - id: policy_once
+    name: 普通原语调用
+    steps:
+      - step_id: predict
+        action: R2R.Example.ConfigurableModel
+        params:
+          value: 3

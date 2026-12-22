@@ -1,0 +1,27 @@
+{
+  "socket_path": "/run/r2r/daemon.sock",
+  "state_path": "./interaction.sqlite3",
+  "clients": [
+    "drink_app"
+  ],
+  "agents": {
+    "frontdesk": {
+      "task_id": "drink_reception"
+    }
+  },
+  "permissions": {
+    "drink_app": {
+      "frontdesk": {
+        "inputs": [
+          "dialogue",
+          "drink_orders"
+        ],
+        "outputs": [
+          "reply",
+          "order_receipts"
+        ],
+        "control": true
+      }
+    }
+  }
+}

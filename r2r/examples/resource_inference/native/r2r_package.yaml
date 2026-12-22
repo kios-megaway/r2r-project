@@ -1,0 +1,14 @@
+id: R2R.Example.NativeResourceInference__demo
+lang: cpp
+version: 0.1.0
+author: demo
+summary: Generic resource lifecycle and model switching (deterministic native mock)
+cost: 0.1
+args:
+  - {name: model, type: string, required: true}
+  - {name: episode_id, type: string, required: true}
+  - {name: feature, type: float, default: 0.25}
+inputs: []
+outputs: []
+waits: []
+emits: []

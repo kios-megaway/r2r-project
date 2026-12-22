@@ -1,0 +1,13 @@
+tasks:
+  - id: "svc_task"
+    type: "graph"
+    steps:
+      - { step_id: "run", action: "R2R.Test.JobResident", params: { name: "svc" } }
+  - id: "dep_task"
+    type: "graph"
+    steps:
+      - { step_id: "run", action: "R2R.Test.JobResident", params: { name: "dep" } }
+  - id: "tick_task"
+    type: "graph"
+    steps:
+      - { step_id: "run", action: "R2R.Test.JobTick", params: {} }

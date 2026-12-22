@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R2R session debug state",
+  "type": "object",
+  "required": [
+    "enabled",
+    "state"
+  ],
+  "properties": {
+    "enabled": {
+      "type": "boolean"
+    },
+    "state": {
+      "enum": [
+        "RUNNING",
+        "PAUSING",
+        "PAUSED",
+        "STEPPING",
+        "CLOSED",
+        "UNAVAILABLE"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "breakpoints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "active_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ready": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "step_id",
+          "structural",
+          "definition_id"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string"
+          },
+          "structural": {
+            "type": "boolean"
+          },
+          "definition_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "simulation_only": true,
+  "feature": "vibration_rms",
+  "unit": "mm/s",
+  "baseline": 0.8,
+  "scale": 0.25,
+  "anomaly_threshold": 0.65,
+  "severity": "high"
+}

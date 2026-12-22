@@ -1,0 +1,34 @@
+# Dynamic amplification: Min=2/max=8/ no size → start fork 2 baselines extended to 8 as required.
+# Eight co-location steps are sent, and the worker is expected to expand from 2 dynamics to 8, all running up.
+node:
+  manifest_path: "pool_capacity_manifest.yaml"
+  log_level: "info"
+
+network:
+  interface_ip: "127.0.0.1"
+  zenoh:
+    mode: "peer"
+    connect: []
+    listen_port: 7447
+  visualization:
+    port: 30928
+
+collaboration:
+  bidding_window_ms: 500
+  silent_threshold: 0.1
+
+tasks:
+  config_path: "pool_capacity_tasks.yaml"
+
+time_sync:
+  enabled: false
+
+extensions:
+  python_primitive_dir: "../primitives/python"
+  cpp_primitive_dir: "../primitives/cpp"
+  worker_pool_min: 2
+  worker_pool_max: 8
+  # Do not set working_pool_size dynamic mode
+
+daemon:
+  socket_path: "/tmp/r2r_dyn.sock"

@@ -1,0 +1,31 @@
+uuid: "bridge_e2e"
+morphology: { type: "Humanoid" }
+capabilities:
+  - id: "R2R.Demo.TwistPub"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.TwistSub"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.TensorPub"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.TensorSub"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }

@@ -1,0 +1,57 @@
+# R2R Runtime Configuration (v6.2 Zenoh Pure)
+
+# --- Node Foundation ---
+node:
+  manifest_path: "../r2r/config/unitree_g1_simple.yaml"
+  log_level: "info"
+
+# --- Network configuration ---
+network:
+  # Automatically detects the name of an IP card (e. g. wlo1, eth0). If you are not sure you can fill in "auto"
+  interface_name: "wlo1"
+  interface_ip: "auto"
+
+  # [Zenoh] Core transfer layer configuration
+  zenoh:
+    # Mode: "peer" (reciprocal/recommended) or "cent" (margin)
+    mode: "peer"
+
+    # Connection peer:
+    # - Multicast support (Multicast) in the LAN is left empty and automatically detected.
+    # - Cross-net or Clear mode to be specified, e.g.: ["tcp/192.0.2.10:7447"]
+    connect: []
+
+  # Web Visual Port (reserved for WebSocket Service)
+  visualization:
+    port: 8081
+
+# --- Task configuration ---
+tasks:
+  config_path: "../r2r/config/tasks.yaml"
+
+# — Collaborative strategy -- -
+collaboration:
+  stsa_weights:
+    latency: 0.3
+    energy: 0.2
+    semantic: 0.2
+    mobility: 0.2
+    reliability: 0.1
+  safety:
+    min_battery_soc: 0.15
+
+  bidding_window_ms: 50
+  silent_threshold: 0.05
+
+# --- Security configuration ---
+security:
+  cluster_secret: "r2r_super_secret_key_2025"
+  token_ttl_seconds: 3600
+  ca_cert: "../r2r/certs/ca.crt"
+  node_cert: "../r2r/certs/node.crt"
+  node_key: "../r2r/certs/node.key"
+
+# --- Extension Plugin ---
+extensions:
+  python_primitive_dir: "../r2r/primitives/python"
+  cpp_primitive_dir: "../r2r/primitives/cpp"

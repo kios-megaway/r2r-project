@@ -1,0 +1,164 @@
+tasks:
+  - id: reception_arbitration
+    name: 动态迎宾接待仲裁任务
+    event_sources:
+      visitor_speech:
+        kind: event
+        binding: lobby_asr.final
+        type: speech.final
+      visitor_presence:
+        kind: event
+        binding: lobby_presence.changed
+        type: visitor.arrived
+    arbitration:
+      primitive: R2R.Example.ReceptionArbiter
+      params: {report_path: {from: input.arbiter_report, default: ''}}
+      event_sources: [visitor_speech, visitor_presence]
+      timeout_ms: 3000
+      on_error: hold
+    arbitration_limits:
+      pending_events: 64
+      paused_depth: 8
+      queued_activities: 16
+      stop_timeout_ms: 3000
+      session_timeout_ms: 300000
+    finish_when: {intent: goodbye}
+    services:
+      dialogue:
+        primitive: R2R.Example.ReceptionActivity
+        params: {report_path: {from: input.activity_report, default: ''}}
+      vla:
+        primitive: R2R.Example.ReceptionActivity
+        params: {report_path: {from: input.activity_report, default: ''}}
+      robot:
+        primitive: R2R.Example.ReceptionActivity
+        params: {report_path: {from: input.activity_report, default: ''}}
+    steps:
+      - step_id: welcome
+        name: 迎宾与开门
+        on_intent: [welcome]
+        slots:
+          purpose: {type: string, enum: [visit, tour, company], required: false}
+        resume: {mode: after_step}
+        steps:
+          - step_id: approach
+            name: 移动到门口
+            service: robot
+            devices: [robot01.base]
+            request: {operation: device, command: navigate_to_entrance}
+          - step_id: plan_button
+            name: VLA 开门规划
+            service: vla
+            depends_on: approach
+            request: {operation: vla_plan, action: press_door_button, slots: {}}
+          - step_id: press_button
+            name: 按下开门按钮
+            service: robot
+            devices: [robot01.arm]
+            request: {operation: device, command: {from: steps.plan_button.result.value}}
+          - step_id: greet
+            name: 问候访客
+            service: dialogue
+            depends_on: press_button
+            request: {operation: greet}
+          - step_id: purpose
+            name: 确认来访目的
+            repeat:
+              until: {from: steps.ask.result.ready}
+              wait_for: visitor_speech
+              max_iterations: 100
+              timeout_ms: 120000
+            steps:
+              - step_id: ask
+                name: 等待访客回答
+                service: dialogue
+                request:
+                  operation: ask_purpose
+                  slots: {from: context.intent.slots}
+                  turn_id: {from: context.turn_id}
+          - step_id: return_frontdesk
+            name: 返回前台
+            service: robot
+            devices: [robot01.base]
+            depends_on: purpose
+            request: {operation: device, command: return_frontdesk}
+      - step_id: drink
+        name: 饮品服务
+        on_intent: [drink]
+        transition: {mode: insert, after_success: resume, after_failure: hold}
+        resume: {mode: after_step}
+        slots:
+          beverage: {type: string, enum: [water, coffee, juice], required: false}
+        steps:
+          - step_id: choose
+            name: 确认饮品选择
+            repeat:
+              until: {from: steps.ask.result.ready}
+              wait_for: visitor_speech
+              max_iterations: 100
+              timeout_ms: 120000
+            steps:
+              - step_id: ask
+                name: 等待访客回答
+                service: dialogue
+                request:
+                  operation: ask_drink
+                  slots: {from: context.intent.slots}
+                  turn_id: {from: context.turn_id}
+          - step_id: plan
+            name: VLA 饮品规划
+            service: vla
+            request:
+              operation: vla_plan
+              slots: {from: context.intent.slots}
+          - step_id: deliver
+            name: 制作并递送饮品
+            service: robot
+            devices: [robot01.arm]
+            request:
+              operation: device
+              command: {from: steps.plan.result.value}
+              duration_ms: 100
+      - step_id: company_intro
+        name: 公司介绍
+        on_intent: [company_intro]
+        transition: {mode: insert, after_success: resume, after_failure: hold}
+        resume: {mode: checkpoint}
+        steps:
+          - step_id: speak
+            name: 介绍公司
+            service: dialogue
+            request:
+              operation: introduce
+              section_ms: 150
+              resume_from: {from: context.resume, default: null}
+      - step_id: tour
+        name: 展厅参观
+        on_intent: [tour]
+        resume: {mode: after_step}
+        steps:
+          - step_id: guide
+            name: 前往展厅
+            service: robot
+            devices: [robot01.base]
+            request: {operation: device, command: tour_exhibition}
+          - step_id: explain
+            name: 讲解展厅
+            service: dialogue
+            depends_on: guide
+            request: {operation: tour}
+          - step_id: summary
+            name: 参观小结
+            action: R2R.Example.ReceptionActivity
+            depends_on: explain
+            params: {operation: summary}
+      - step_id: goodbye
+        name: 结束接待
+        on_intent: [goodbye]
+        transition: {mode: replace}
+        resume: {mode: after_step}
+        steps:
+          - step_id: say_goodbye
+            name: 告别访客
+            service: dialogue
+            request: {operation: goodbye}

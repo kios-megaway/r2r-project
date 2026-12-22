@@ -1,0 +1,12 @@
+uuid: multi_task_runtime_demo
+morphology:
+  type: Generic
+capabilities:
+  - id: R2R.Example.ConfigurableModel
+    implementations:
+      - name: python
+        driver: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs: {latency: 0.01, energy: 0.0, compute: 0.0}

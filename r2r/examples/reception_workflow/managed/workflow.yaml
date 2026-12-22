@@ -1,0 +1,46 @@
+schema_version: r2r.workflow.v1
+id: managed_reception
+input_schema:
+  type: object
+  properties: {}
+  required: []
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    door: &id002
+      type: object
+      properties:
+        done:
+          type: boolean
+          enum:
+          - true
+        policy: &id001
+          type: string
+        robot: *id001
+      required:
+      - done
+      - policy
+      - robot
+      additionalProperties: false
+    coffee: *id002
+  required:
+  - door
+  - coffee
+  additionalProperties: false
+steps:
+- id: door
+  type: call
+  capability: open_door
+  inputs:
+    command: press_door
+- id: coffee
+  type: call
+  capability: make_coffee
+  inputs:
+    command: make_coffee
+outputs:
+  door:
+    $ref: steps.door
+  coffee:
+    $ref: steps.coffee

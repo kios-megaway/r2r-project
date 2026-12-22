@@ -1,0 +1,5 @@
+tasks:
+  - id: "refork_probe"
+    type: "graph"
+    steps:
+      - { step_id: "a", action: "R2R.Test.Refork", params: {} }

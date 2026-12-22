@@ -1,0 +1,22 @@
+# WebSocket needs access configuration; tokens are read from the environment variable specified by token_env.
+robot_01_user_goal:
+  host: 127.0.0.1
+  port: 31086
+  token_env: FC_GOAL_TOKEN
+  origins: []
+  targets:
+    一瓶瓶装水:
+      navigation_target: shelf_water
+      arm: right
+      pack_target: onboard_box
+      placement: bottom_left
+    一个盒装商品:
+      navigation_target: shelf_box
+      arm: left
+      pack_target: onboard_box
+      placement: bottom_right
+    一袋袋装商品:
+      navigation_target: shelf_bag
+      arm: left
+      pack_target: onboard_box
+      placement: top_free_area

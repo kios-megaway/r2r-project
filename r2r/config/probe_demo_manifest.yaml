@@ -1,0 +1,17 @@
+uuid: "r2r_probe_demo_node"
+morphology:
+  type: "Humanoid"
+capabilities:
+  - id: "R2R.Test.ProbeDemo"
+    description: "probe 验证用常驻原语（每秒 logger 心跳，直到取消）"
+    implementations:
+      - name: "ProbeDemo"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs:
+              energy: 0.0
+              compute: 0.0
+              latency: 0.1

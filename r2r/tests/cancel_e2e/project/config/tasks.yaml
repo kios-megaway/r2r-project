@@ -1,0 +1,4 @@
+tasks:
+  - { id: "a_task", type: "graph", steps: [ { step_id: "run", action: "R2R.Test.JobResident", params: { name: "ca" } } ] }
+  - { id: "b_task", type: "graph", steps: [ { step_id: "run", action: "R2R.Test.JobResident", params: { name: "cb" } } ] }
+  - { id: "j_task", type: "graph", steps: [ { step_id: "run", action: "R2R.Test.JobResident", params: { name: "cj" } } ] }

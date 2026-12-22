@@ -1,0 +1,5 @@
+openai>=1.0
+websockets>=12.0
+
+# Optional Flow asset authoring CLI
+PyYAML>=6.0

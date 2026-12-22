@@ -1,0 +1,24 @@
+# Integrated testing for minimum tasks
+#
+# One-step task: To tune R2R. Test. Marker writes a tag file. The existence and content of the tag file is this integration
+# Tested "Golden Standard" - it proves that Python is really in the package under the vev + package interpreter
+# It's been executed, not daemon up but quietly downgraded.
+#
+# Marker_file uses a fixed absolute path. Note: tax categories** do not do** ${VAR} environment variable expands
+# (only configuration fields are interpreted by config_loader resolution_path, params as it is JSON to the primitive,
+# Marker directly open() it. So this has to be a literally absolute path, and the scripts have the same path to verify.
+# The script removes the old document before the start of the test and ensures that the "document exists" proves that it was written in this execution.
+tasks:
+  - id: "integration_marker_task"
+    type: "graph"
+    description: "写标记文件，验证内置 Python 原语在客户包内可执行"
+    roles:
+      - id: "worker"
+        requirements: { "type": "Humanoid" }
+    steps:
+      - step_id: "write_marker"
+        role: "worker"
+        action: "R2R.Test.Marker"
+        params:
+          marker_file: "/tmp/r2r_integration_marker.json"
+          marker_content: "integration_ok"

@@ -1,0 +1,22 @@
+node:
+  manifest_path: manifest.yaml
+network:
+  interface_ip: 127.0.0.1
+  zenoh:
+    mode: peer
+    listen_port: 7486
+    connect: []
+  visualization:
+    port: 30986
+daemon:
+  socket_path: /tmp/r2r-fulfillment.sock
+tasks:
+  config_path: tasks.yaml
+  journal_dir: journal
+extensions:
+  python_primitive_dir: ../../primitives/python
+security:
+  local_auth: true
+  cluster_secret: fulfillment-local-demo-only
+time_sync:
+  enabled: false

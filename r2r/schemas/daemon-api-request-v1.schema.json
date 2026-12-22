@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R2R Daemon API request v1",
+  "type": "object",
+  "required": [
+    "command"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "r2r.api.request.v1"
+    },
+    "command": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Transport correlation ID. The daemon also enforces at most 128 UTF-8 bytes; maxLength alone counts characters. ASCII UUIDs satisfy both limits."
+    },
+    "params": {
+      "type": "object",
+      "default": {}
+    }
+  },
+  "$comment": "schema_version and request_id may be omitted by legacy clients. params.request_id, when required by a mutation, is its separate idempotency identity. __token is inside params. Command parameters and UTF-8 byte constraints are documented in docs/developer/api.md and the developer handbook api/resources.md; this envelope schema does not validate command-specific params."
+}

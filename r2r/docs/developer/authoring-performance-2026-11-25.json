@@ -1,0 +1,49 @@
+{
+  "baseline": "308b07e",
+  "samples": 9,
+  "count": 20000,
+  "cpu": 9,
+  "measurements": {
+    "before": [
+      {
+        "legacy_function_us": 4.860871599521488,
+        "legacy_request_function_us": 9.541002049809322,
+        "class_serve_us": 55.295168700104114
+      },
+      {
+        "legacy_function_us": 4.963712299650069,
+        "legacy_request_function_us": 10.009717849607114,
+        "class_serve_us": 55.60600574972341
+      }
+    ],
+    "after": [
+      {
+        "legacy_function_us": 4.689865199907217,
+        "legacy_request_function_us": 8.441242600383703,
+        "class_serve_us": 51.06255660066381
+      },
+      {
+        "legacy_function_us": 4.645864499616437,
+        "legacy_request_function_us": 8.470996950927656,
+        "class_serve_us": 50.21163775090827
+      }
+    ]
+  },
+  "summary": {
+    "legacy_function_us": {
+      "before_us": 4.912291949585779,
+      "after_us": 4.667864849761827,
+      "change_percent": -4.975825995939898
+    },
+    "legacy_request_function_us": {
+      "before_us": 9.775359949708218,
+      "after_us": 8.45611977565568,
+      "change_percent": -13.49556620768646
+    },
+    "class_serve_us": {
+      "before_us": 55.45058722491376,
+      "after_us": 50.63709717578604,
+      "change_percent": -8.680683632084307
+    }
+  }
+}

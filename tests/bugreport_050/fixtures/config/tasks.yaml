@@ -1,0 +1,104 @@
+# R2R 0.5.0 The minimum recurrence of the problem is a group of three nodes.
+# With _ok suffix is a control group (expected normal) to prove that the problem is triggered by a specific condition.
+tasks:
+  # - B1 cross-node waiting for permanent step __start/, signal lost -
+  - id: "b1_startsig"
+    type: "graph"
+    steps:
+      - { step_id: "res", action: "R2R.Bug.Resident", requirements: { group: "n1" }, background: true,
+          params: { tag: "b1_res" } }
+      - { step_id: "after", action: "R2R.Bug.Sleep", requirements: { group: "n2" },
+          waits: { start: "res" }, params: { sec: 0.2, tag: "b1_after" } }
+  - id: "b1_startsig_ok"     # 对照：常驻步骤晚 5 秒启动，等待方先注册
+    type: "graph"
+    steps:
+      - { step_id: "pre", action: "R2R.Bug.Sleep", requirements: { group: "n1" }, params: { sec: 5, tag: "b1ok_pre" } }
+      - { step_id: "res", action: "R2R.Bug.Resident", requirements: { group: "n1" }, background: true,
+          waits: { start: "pre" }, params: { tag: "b1ok_res" } }
+      - { step_id: "after", action: "R2R.Bug.Sleep", requirements: { group: "n2" },
+          waits: { start: "res" }, params: { sec: 0.2, tag: "b1ok_after" } }
+
+  # - B2 Cross-Node Blob →1MB, consumer gets 0 bytes -
+  - id: "b2_bigblob"
+    type: "graph"
+    steps:
+      - { step_id: "pa", action: "R2R.Bug.BlobProducer", requirements: { group: "n2" },
+          params: { size: 1048576, tag: "a" }, outputs: { out: "link_a" } }
+      - { step_id: "pb", action: "R2R.Bug.BlobProducer", requirements: { group: "n3" },
+          params: { size: 1048576, tag: "b" }, outputs: { out: "link_b" } }
+      - { step_id: "c", action: "R2R.Bug.BlobConsumer", requirements: { group: "n1" },
+          waits: { start: { and: ["pa", "pb"] } }, params: { mode: "all" },
+          inputs: { in_a: "link_a", in_b: "link_b" } }
+  - id: "b2_bigblob_ok"      # 对照：64KB
+    type: "graph"
+    steps:
+      - { step_id: "pa", action: "R2R.Bug.BlobProducer", requirements: { group: "n2" },
+          params: { size: 65536, tag: "a" }, outputs: { out: "link_a" } }
+      - { step_id: "pb", action: "R2R.Bug.BlobProducer", requirements: { group: "n3" },
+          params: { size: 65536, tag: "b" }, outputs: { out: "link_b" } }
+      - { step_id: "c", action: "R2R.Bug.BlobConsumer", requirements: { group: "n1" },
+          waits: { start: { and: ["pa", "pb"] } }, params: { mode: "all" },
+          inputs: { in_a: "link_a", in_b: "link_b" } }
+
+  # _ B3 Two upstream output ports with the same name, Get_blob(port=) error
+  - id: "b3_port"
+    type: "graph"
+    steps:
+      - { step_id: "pa", action: "R2R.Bug.BlobProducer", requirements: { group: "n2" },
+          params: { size: 65536, tag: "a" }, outputs: { out: "link_a" } }
+      - { step_id: "pb", action: "R2R.Bug.BlobProducer", requirements: { group: "n3" },
+          params: { size: 65536, tag: "b" }, outputs: { out: "link_b" } }
+      - { step_id: "c", action: "R2R.Bug.BlobConsumer", requirements: { group: "n1" },
+          waits: { start: { and: ["pa", "pb"] } }, params: { mode: "port" },
+          inputs: { in_a: "link_a", in_b: "link_b" } }
+
+  # _ B4 Steps for Remote Node Implementation, emits map lost --
+  # Sending step from n1 execute report no port happening
+  # Contrast: The same task is down from n2
+  - id: "b4_emit_remote"
+    type: "graph"
+    steps:
+      - { step_id: "s", action: "R2R.Bug.Sleep", requirements: { group: "n2" },
+          params: { sec: 0.3, emit: true, tag: "b4" }, emits: { done: "b4_done" } }
+
+  # - B5 Same node: the next step after emit_signal is not implemented, daemon dies -
+  - id: "b5_emit_hang"
+    type: "graph"
+    steps:
+      - { step_id: "pre", action: "R2R.Bug.Sleep", requirements: { group: "n1" },
+          params: { sec: 0.5, emit: true, tag: "b5_pre" }, emits: { done: "b5_done" } }
+      - { step_id: "next", action: "R2R.Bug.Sleep", requirements: { group: "n1" },
+          waits: { start: "pre" }, params: { sec: 0.2, tag: "b5_next" } }
+  - id: "b5_emit_hang_ok"    # 对照：pre 不发信号
+    type: "graph"
+    steps:
+      - { step_id: "pre", action: "R2R.Bug.Sleep", requirements: { group: "n1" },
+          params: { sec: 0.5, emit: false, tag: "b5ok_pre" } }
+      - { step_id: "next", action: "R2R.Bug.Sleep", requirements: { group: "n1" },
+          waits: { start: "pre" }, params: { sec: 0.2, tag: "b5ok_next" } }
+
+  # - B6 Race doesn't cancel losers -
+  - id: "b6_race_local"
+    type: "graph"
+    steps:
+      - { step_id: "fast", action: "R2R.Bug.Sleep", requirements: { group: "n1" }, race: true, params: { sec: 1, tag: "b6_fast" } }
+      - { step_id: "slow", action: "R2R.Bug.Sleep", requirements: { group: "n1" }, race: true, params: { sec: 4, tag: "b6_slow" } }
+  - id: "b6_race_xnode"
+    type: "graph"
+    steps:
+      - { step_id: "fast", action: "R2R.Bug.Sleep", requirements: { group: "n2" }, race: true, params: { sec: 1, tag: "b6x_fast" } }
+      - { step_id: "slow", action: "R2R.Bug.Sleep", requirements: { group: "n3" }, race: true, params: { sec: 4, tag: "b6x_slow" } }
+
+  # - - After B7 sessions, the remote node is not over and the permanent steps are not running -
+  - id: "b7_remote_session"
+    type: "graph"
+    steps:
+      - { step_id: "res", action: "R2R.Bug.Resident", requirements: { group: "n2" }, background: true,
+          params: { tag: "b7_res" } }
+      - { step_id: "work", action: "R2R.Bug.Sleep", requirements: { group: "n2" }, params: { sec: 1, tag: "b7_work" } }
+
+  # - After the B8 node cancel, the follow-up task started, Task Cancelled -
+  - id: "b8_simple"
+    type: "graph"
+    steps:
+      - { step_id: "s", action: "R2R.Bug.Sleep", requirements: { group: "n2" }, params: { sec: 0.5, tag: "b8" } }

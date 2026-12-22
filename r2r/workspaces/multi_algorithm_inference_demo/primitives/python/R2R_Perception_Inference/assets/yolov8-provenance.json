@@ -1,0 +1,42 @@
+{
+  "weightsOrigin": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt",
+  "fixtureOrigin": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/ultralytics/assets/bus.jpg",
+  "modelFamily": "YOLOv8n COCO detect",
+  "license": "AGPL-3.0; commercial distribution requires license review",
+  "export": {
+    "ultralytics": "8.3.228",
+    "onnx": "1.17.0",
+    "format": "ONNX",
+    "imgsz": 320,
+    "opset": 17,
+    "dynamic": false,
+    "simplify": false,
+    "device": "cpu"
+  },
+  "files": {
+    "yolov8n.pt": {
+      "size": 6549796,
+      "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+    },
+    "yolov8n.onnx": {
+      "size": 12697751,
+      "sha256": "bd80d0824e34352205327a99a7571162c01d699f349e2d1e1f523d11656b0551"
+    },
+    "bus-320.jpg": {
+      "size": 19378,
+      "sha256": "44886b1b19520a98c68a774c020d351b359e197e8c3aaaf2d2ee19a1c388c3b8"
+    },
+    "bus.jpg": {
+      "size": 137419,
+      "sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63"
+    },
+    "direct-result.json": {
+      "size": 2498,
+      "sha256": "e2b7c4a1b5598617703e0accf2d336a138250c075c3c7d485329ff62f26965e6"
+    },
+    "labels.json": {
+      "size": 861,
+      "sha256": "870d9b62483583605673c37812a780964045f6009eee31e4fa5879ae3a71d0d0"
+    }
+  }
+}

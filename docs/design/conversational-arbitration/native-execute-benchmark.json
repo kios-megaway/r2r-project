@@ -1,0 +1,66 @@
+{
+  "baseline": "HEAD",
+  "count": 3000,
+  "samples": 7,
+  "cpu": 0,
+  "measurements_us": {
+    "before": [
+      [
+        19.811387333333332,
+        19.592267333333332,
+        19.576899333333333,
+        19.448322,
+        19.46969766666667,
+        19.448059,
+        19.386002333333334
+      ],
+      [
+        19.617115333333334,
+        19.529591333333332,
+        19.441567,
+        19.428694666666665,
+        19.507465,
+        19.456298,
+        19.547812333333336
+      ]
+    ],
+    "after": [
+      [
+        19.386947,
+        19.310144,
+        19.292948333333335,
+        19.334320666666667,
+        19.366668333333333,
+        19.34418666666667,
+        19.337535
+      ],
+      [
+        19.616982333333333,
+        19.582236666666667,
+        19.522669,
+        19.638561333333335,
+        19.413247,
+        19.434826666666666,
+        19.548891666666666
+      ]
+    ]
+  },
+  "summary_us": {
+    "before": 19.488581333333336,
+    "after": 19.443213333333333
+  },
+  "change_percent": -0.2327927273105601,
+  "date": "2026-11-27",
+  "baseline_commit": "3f77761f204af2dec3873c5189c9b3e025e6f4ba",
+  "platform": "Linux x86_64",
+  "cpu_model": "Intel Core i9-14900HX",
+  "build_type": "Release",
+  "order": [
+    "before",
+    "after",
+    "after",
+    "before"
+  ],
+  "metric": "Microseconds per ordinary Native execute() request; per-batch mean, median per group, mean of two group medians.",
+  "scope": "Real local pipe, Worker and SDK plugin. Baseline Worker and SDK built from the recorded commit; both use the current core shared library. Full graph, transport, robot hardware and model latency are outside this measurement."
+}

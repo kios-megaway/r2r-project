@@ -1,0 +1,39 @@
+{
+  "schema_version": "r2r.arbitration.response.v2",
+  "base": {
+    "runtime_instance_id": "runtime_01",
+    "session_id": "session_01",
+    "scope_instance_id": "scope_task_01",
+    "decision_id": "decision_01",
+    "conversation_id": "conversation_01",
+    "state_version": 4,
+    "conversation_revision": 1,
+    "input_revision": 1,
+    "contract_sha256": "27d2917cf602ddb15f3e9a51ed86f8d57dd2a67ca7709c39513492f7f483a7bb",
+    "availability_revision": "availability_01",
+    "event_ids": [
+      "speech_01"
+    ]
+  },
+  "decision": {
+    "kind": "wait",
+    "reason": "clarification"
+  },
+  "draft": {
+    "intent": "drink",
+    "partial_slots": {},
+    "evidence_ids": [
+      "speech_01"
+    ]
+  },
+  "interaction": {
+    "kind": "question",
+    "text": "想喝水还是咖啡？",
+    "slot_targets": [
+      "beverage"
+    ],
+    "evidence_ids": [
+      "speech_01"
+    ]
+  }
+}

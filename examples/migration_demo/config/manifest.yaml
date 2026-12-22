@@ -1,0 +1,28 @@
+# Migration_demo node. Capability authoritative field is id (not name).
+uuid: "migration_demo_node"
+morphology:
+  type: "Humanoid"
+capabilities:
+  # 1 Default Environmental Capability: Pure Standard Library, running on the default Python for distribution packages.
+  - id: "R2R.Demo.Hello"
+    description: "默认环境自检（主机/Python/时间指纹）"
+    implementations:
+      - name: "Default"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs: { energy: 0.0, compute: 0.1, latency: 0.1 }
+  # 2 Naming Environmental Capability: Relying on numpy, running in named environment py3.11.
+  #    The primitive document is in venvs/compute/primitives/, spec declaration = "compute".
+  - id: "R2R.Demo.Stats"
+    description: "用 numpy 算均值/标准差（验证第三方包随工程迁移）"
+    implementations:
+      - name: "Default"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs: { energy: 0.0, compute: 0.2, latency: 0.1 }

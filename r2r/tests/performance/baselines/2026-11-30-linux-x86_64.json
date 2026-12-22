@@ -1,0 +1,919 @@
+{
+  "date": "2026-11-30",
+  "status": "passed",
+  "scope": "Python SDK communication; no Daemon/task scheduler; local TCP R2R; ROS RMW local defaults",
+  "cpu_model": "Intel(R) Core(TM) i9-14900HX",
+  "logical_cpus": 32,
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "ros": {
+    "distro": "humble",
+    "rmw": "rmw_cyclonedds_cpp",
+    "domain": 173,
+    "localhost_only": true
+  },
+  "source_head": "3f77761f204af2dec3873c5189c9b3e025e6f4ba",
+  "source_state": "modified worktree",
+  "source_sha256": {
+    "r2r_core/python_runtime/r2r/__init__.py": "e3da215345c375be4abd272b66f3dd6e26e931fc28f3adb943b51ed0a6b21a8c",
+    "r2r_core/python_runtime/r2r/arbiter.py": "be17079efc1dd0cb44263307928ee01fd541a29d0bd800c4665caa77c43f34f4",
+    "r2r_core/python_runtime/r2r/arbitration.py": "5eab1c383b292b267b06cf36d91384ed703d9795afafd6da3d2a1886b848c5e5",
+    "r2r_core/python_runtime/r2r/base.py": "514da026d2ecb8c9d9a40ac4f27cd07ccc3fbaf32ce075554bdde28ca6a3cbf7",
+    "r2r_core/python_runtime/r2r/camera.py": "7562c445f7de1d24568959fa6da38aa74f24009e6c7130a2b81730019f8808f8",
+    "r2r_core/python_runtime/r2r/cancellation.py": "8af44d95c445ed74b7e8e638edc3fa9e4483e9dcb9fdb77a1809a44cd3998b58",
+    "r2r_core/python_runtime/r2r/capture.py": "af8c6343756c6fff70d2a89494091b9b1492693de65581d9a08dc8a5f34e79fe",
+    "r2r_core/python_runtime/r2r/contracts.py": "49a24118b7d1c9dd80534d5bd925d46dac6ce954d80d50afcdff1a6a08d8941d",
+    "r2r_core/python_runtime/r2r/core.py": "bf01bf2dbd0cb470105d7cce3d74df782fe32be77448f909fd5991c8fe55f06b",
+    "r2r_core/python_runtime/r2r/data_helper.py": "51de5ca97dae17332f20c6255eb00c3ff24ca91defa3648f7ddf41b1c83d8314",
+    "r2r_core/python_runtime/r2r/data_types.py": "a427d58a76e65c94d5cfe480eced08516037690b607fec6e20e75861f77a5326",
+    "r2r_core/python_runtime/r2r/device_lease.py": "97656fa3352a1d5a6dccf99c327b1df0aef727df461e5955a65b29c3413b35f1",
+    "r2r_core/python_runtime/r2r/function_adapter.py": "9d96190aa99853f1ad7fac44dd0d89bcc59edab3e0339d04d806fbcfc33ff448",
+    "r2r_core/python_runtime/r2r/harness.py": "97c8fbbc9001b22b3a86b0f0b4cb23312cab9fe6ab07cdc63b13b8c7df300a95",
+    "r2r_core/python_runtime/r2r/interaction.py": "ef18d71b05b1c6bf720201b4343133b71e64cf8543c4a0a1c748b4186b746932",
+    "r2r_core/python_runtime/r2r/interaction_gateway.py": "a050b2f1378b204d698e03dcd3189f81b8317e90946c882d04cda8f46da9ef16",
+    "r2r_core/python_runtime/r2r/interaction_tokens.py": "90d6dc6395ea89c9d746bad96a4d9f8bfaf58c4bb38645e89bfebdcbe8552b54",
+    "r2r_core/python_runtime/r2r/invocation.py": "c1e5dbcc259529f88ef492dd1a16c01782614002d8a241aafa34bbc593f11aae",
+    "r2r_core/python_runtime/r2r/lifecycle.py": "8dc31a00a5533a010e7a295087153f516ef5514d34a802584292a949aa54bfb6",
+    "r2r_core/python_runtime/r2r/management.py": "654bd6dbf054f0ef8e49116c3157a798db2dd9e8d45c52c52bc62d20dca205ab",
+    "r2r_core/python_runtime/r2r/memory.py": "1ced99d88a23c8de37d64f6f0e0373421810e414d1961e099a1f572f0e25bace",
+    "r2r_core/python_runtime/r2r/model_arbitration.py": "efb18af8475bf7f5780303655d2283bd83d3e644c314b5a1bf39f59382c7ef49",
+    "r2r_core/python_runtime/r2r/model_detection.py": "34b245ee53251fde56b96b576ccaa0393215ba41cf3da44a2ffcfec109ae0564",
+    "r2r_core/python_runtime/r2r/model_media.py": "ed7bcd54a8df5b8f51fedecf33b65f6457aad02da690dbef2c4ae4f1a93a2efd",
+    "r2r_core/python_runtime/r2r/model_stream.py": "47b3cf29c508a41be79d2674ef46f01a9d2a8c8b8724e9e453b409eba4f45df0",
+    "r2r_core/python_runtime/r2r/monitoring.py": "6f71365f700d2b50ceab7a1825290d9fa5f9ad9eadc3d6624a621423fb6cfbd7",
+    "r2r_core/python_runtime/r2r/msg/__init__.py": "d13248c2503b41971ec314709b1b2170d1abf0d96a7aeaec623faa84bc69073a",
+    "r2r_core/python_runtime/r2r/msg/codec.py": "88b033cebffa0f0f14770ff0a74f669a0154e8f1302adf6a9cb210a1df5120b1",
+    "r2r_core/python_runtime/r2r/msg/frame.py": "ca3828373aea3caa914522f6b785e8925f96e5514c8e144b4994f581f4fa04cf",
+    "r2r_core/python_runtime/r2r/msg/idl.py": "b174fca481d15a0ce92dc6ea66860023c2946bcce97fb484d973e10dc988434c",
+    "r2r_core/python_runtime/r2r/msg/port.py": "4321c38e4cba4afaadd859134a5869984c47020395b12d5961cea7acf2e3ff2e",
+    "r2r_core/python_runtime/r2r/msg/registry.py": "49dda5371f9be6af13d47717c6db33329b74e65464a60afdd6b5caf8535fcd5a",
+    "r2r_core/python_runtime/r2r/observations.py": "3c4a84d18d38054523b92f63fed9647bc86c48b8ae14b92b38586e4359f9bd50",
+    "r2r_core/python_runtime/r2r/operations.py": "fb417ea96773abec0bb98f5511effac1550ee089bfb01c62a39b0032aa8475d4",
+    "r2r_core/python_runtime/r2r/presence.py": "649314daae05ad4d38f7f9d3f9204521d850034f5239fabeb791aefa991b54ac",
+    "r2r_core/python_runtime/r2r/primitive_reference.py": "4f196cfad0222518b7de89f111e17ae9f00b60e857dfde4a8fde1fbe6fa1ae24",
+    "r2r_core/python_runtime/r2r/primitive_result.py": "35fb7a10a00c3c1573eb03ce5350954e4fcbd10928033f23a01411b89226e6ec",
+    "r2r_core/python_runtime/r2r/request_contract.py": "c78064ca60fab89ff8c89b211f4304538c5ca6d5e88b7e15f876faa9a4ba92cf",
+    "r2r_core/python_runtime/r2r/resources.py": "ee700c0c4a533653d2b80923c1cf086f9def83644b8e4076768635c4ca928c48",
+    "r2r_core/python_runtime/r2r/ros.py": "c68b006130eaa73fab3406668afc8eaaacbfa4aa3d69d5bf1188dbc1857c0f12",
+    "r2r_core/python_runtime/r2r/ros_contracts.py": "1a1068047e412c4cd81a269d94d3cc2f6d471d14fc034ad296f274726b22e09a",
+    "r2r_core/python_runtime/r2r/ros_protocol.py": "af7a934ad8d778f510d3898676b2113e80e91cfbe36806d8eff5410cf76fc750",
+    "r2r_core/python_runtime/r2r/services.py": "c2f5e5a039164c20ed883bf349a571328e1b9906568c624e2ff4f3b0084bb3d6",
+    "r2r_core/python_runtime/r2r/spec_validation.py": "9a7e1f210b1021929da6eb7c8855d539bdfe8c85f028f93a8ff4dd249dee260e",
+    "r2r_core/python_runtime/r2r/task_graph.py": "661e3a0aec8e9f7b1ee58699d8bfe0b9f18272290892e12c47425730afb862b8",
+    "r2r_core/python_runtime/r2r/task_service.py": "0fe9e8103e1f1ccd3eceabb59a57bcbc3716ee555964987267968786305e57a1",
+    "r2r_core/python_runtime/r2r/testing.py": "979f1331059ba8f1ed736b012696ff6b34c1bbc4b7f67caa2d0e19d7704164a3",
+    "r2r_core/python_runtime/r2r/trace.py": "b5e7d24c016debfb829f7e308caa33ef66d7f7715366f735e437a36493aeb91b",
+    "r2r_core/python_runtime/r2r/worker_stream.py": "a34a06750b6830bac119c332f85ba53f0a67728f193cfc5a3d449ae4d7cd0a97",
+    "r2r_core/src/core/worker_zenoh_bridge.cpp": "932c61560149de787435042f76d027e61cae674ac3f92f3b41186042fa30d468",
+    "r2r_core/src/core/worker_zenoh_module.cpp": "7fd968b764b898e7300ee7a56612f0308cc83c25b48af26b2bc1a62cc452d77d",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/__init__.py": "af45ec541958bd3c6b9ecbfb26a334fefab8eeeb0463ba0efc927a7045f7f956",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/bootstrap.py": "d2dd7230264239054173666a9a9dda52cac3850481bf09b25b3d792ab1603fa4",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/config.py": "6902ced54b4fddf4931db872d88f40b1118f22f0449e2c56f35bfff069daa126",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/convert.py": "de30dc67976f5caf0dd75df201262e6138f2bd0feda39b61664691f3f82c98c0",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/gateway.py": "4bca891fd132bc4cbbececb673c70b75027c4262acc0eb86499c88fbfaad5794",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/ledger.py": "2aeb6c5b4e055dd879bd4810980c117bb9ceb436011deac60c72b15e8d491508",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/node.py": "a531de09e99b7a2c00f99ff0b42cb79cc434d08947d76b46f07101de46dccf93",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/qos.py": "598d62f371074e616576152684cccd1770545ab6d603a4baf22dd17cd8f0947b",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/queues.py": "837f3d56a0bf43d3f0573ee8b7fe1a8d76db2ae02870d755899aecd08305cac2",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/spacetime.py": "f7e48e4738ac5865588e65186b34641d1519e5285955631bcfe51a7b167df78a",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/topics.py": "b5ceb7a65b5cddad19c56571177b3a8f8204b8ef58421f3f26282866492b6597",
+    "ros2/ros2_r2r_bridge/ros2_r2r_bridge/typecheck.py": "7edaf56d801bab788dfe80a83b39e2ad5b96723b491b60f7ce9c025c8adbf651",
+    "tests/performance/benchmark_channel_capture.py": "93274650e4ae2d4475c19414614921979ea9cbc0773ea69b90368c343fd2c222",
+    "tests/performance/benchmark_ros_compatibility.py": "4df47de4a33dbbd535c0847f6a61f907a0aaa1cc3bf37f9d131f29043ff8f632",
+    "tests/performance/benchmark_ros_throughput.py": "e050345990c28d63ce339e30c0362ec767086357a115c388ef4c49964e90182e",
+    "tests/performance/benchmark_ros_topic_bridge.py": "1561ee9cf275ca2fd40ad9bd7e07eff5dc8844d75e23ddea3aa8af73332106d8",
+    "tests/performance/benchmark_runtime_resources.py": "e2b4accaf0e494d83bc437e62de837fe2a603f7b50668be74ee6b9c8d274928f",
+    "tests/performance/benchmark_task_startup.py": "48252682ddd4ae6cbfe5f8d53e49a3c0caf367c786be93051855974c4312e5ba",
+    "tests/performance/run_ros_baseline.py": "15cedd0f605ad1a9938d85da5e7bd62b6deb5ff8c77ede11af41f6ea389e9340",
+    "tests/performance/run_transport_probe.py": "8cdaac602e0b25c3aa69baec6db767c5ce3e14e0ac3435fa3a9bd0177e3d41ec"
+  },
+  "extension_sha256": "e1e78337a0100bbe332d59490533ff53c4e1d400f74ac23c2dee497f8a56f815",
+  "compiler_flags": {
+    "CMakeCache.txt": "CMAKE_BUILD_TYPE:STRING=Release\nCMAKE_CXX_FLAGS:STRING=\nCMAKE_CXX_FLAGS_DEBUG:STRING=-g\nCMAKE_CXX_FLAGS_MINSIZEREL:STRING=-Os -DNDEBUG\nCMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG\nCMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG\nCMAKE_CXX_FLAGS-ADVANCED:INTERNAL=1\nCMAKE_CXX_FLAGS_DEBUG-ADVANCED:INTERNAL=1\nCMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1\nCMAKE_CXX_FLAGS_RELEASE-ADVANCED:INTERNAL=1\nCMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1",
+    "r2r_core/CMakeFiles/r2r_bridge_zenoh_py310.dir/flags.make": "CXX_DEFINES = -DFMT_LOCALE -DFMT_SHARED -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 -DR2R_WORKER_ZENOH_EXTENSION=1 -DSPDLOG_FMT_EXTERNAL -DZENOHCXX_ZENOHC -DZENOHC_UNSTABLE_API -DZENOH_UNSTABLE_API -Dr2r_bridge_zenoh_py310_EXPORTS\nCXX_FLAGS = -O3 -DNDEBUG -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -std=gnu++17"
+  },
+  "repeats": 3,
+  "latency_samples": 300,
+  "throughput_samples": 600,
+  "throughput_large_samples": 200,
+  "warmup": 30,
+  "window": 4,
+  "measured_completions": 39600,
+  "case_runs": 99,
+  "failed_case_runs": 0,
+  "aggregation": "median and range of per-run statistics; percentiles are not pooled",
+  "limitations": [
+    "Not CPU isolated; other host processes active; no statistical regression gate",
+    "Sequential pre-encodes sends; throughput includes per-send serialization/framing",
+    "Ordinary topic echo is not full DDS QoS equivalence",
+    "No Daemon, task scheduler, SHM, security, disk durability, feedback, cancellation or cross-host network"
+  ],
+  "suites": {
+    "latency": {
+      "ros_service": {
+        "p50_us": {
+          "median": 236.537,
+          "min": 207.543,
+          "max": 249.1635
+        },
+        "p95_us": {
+          "median": 413.516,
+          "min": 358.67,
+          "max": 438.311
+        },
+        "p99_us": {
+          "median": 459.314,
+          "min": 441.706,
+          "max": 502.742
+        },
+        "roundtrips_per_s": {
+          "median": 3926.7356990027292,
+          "min": 3538.1875121221087,
+          "max": 4168.17178134272
+        }
+      },
+      "ros_action": {
+        "p50_us": {
+          "median": 5651.445,
+          "min": 5450.3865000000005,
+          "max": 5868.9415
+        },
+        "p95_us": {
+          "median": 10550.114,
+          "min": 9893.333,
+          "max": 11147.674
+        },
+        "p99_us": {
+          "median": 14307.459,
+          "min": 13565.226,
+          "max": 14742.924
+        },
+        "roundtrips_per_s": {
+          "median": 171.6331945893283,
+          "min": 169.56339874413456,
+          "max": 172.22189366374252
+        }
+      },
+      "ros_topic_256": {
+        "p50_us": {
+          "median": 207.84500000000003,
+          "min": 201.075,
+          "max": 237.1015
+        },
+        "p95_us": {
+          "median": 321.687,
+          "min": 310.925,
+          "max": 470.055
+        },
+        "p99_us": {
+          "median": 421.919,
+          "min": 383.95,
+          "max": 739.449
+        },
+        "roundtrips_per_s": {
+          "median": 4251.777927146057,
+          "min": 4088.857080995,
+          "max": 4508.844437079223
+        }
+      },
+      "ros_topic_65536": {
+        "p50_us": {
+          "median": 280.9095,
+          "min": 260.26300000000003,
+          "max": 345.4665
+        },
+        "p95_us": {
+          "median": 452.53,
+          "min": 396.154,
+          "max": 510.973
+        },
+        "p99_us": {
+          "median": 527.434,
+          "min": 515.828,
+          "max": 547.954
+        },
+        "roundtrips_per_s": {
+          "median": 3376.9697862414137,
+          "min": 2781.2624676880973,
+          "max": 3748.169439231402
+        }
+      },
+      "ros_topic_1048576": {
+        "p50_us": {
+          "median": 2929.3345,
+          "min": 2698.9205,
+          "max": 3146.6684999999998
+        },
+        "p95_us": {
+          "median": 104335.585,
+          "min": 10394.706,
+          "max": 105733.228
+        },
+        "p99_us": {
+          "median": 170747.114,
+          "min": 156364.719,
+          "max": 188349.915
+        },
+        "roundtrips_per_s": {
+          "median": 89.56391229785172,
+          "min": 75.21320029770416,
+          "max": 101.79766716194636
+        }
+      },
+      "r2r_service": {
+        "p50_us": {
+          "median": 4901.684499999999,
+          "min": 4874.644,
+          "max": 4923.022499999999
+        },
+        "p95_us": {
+          "median": 6109.886,
+          "min": 5976.641,
+          "max": 6432.6
+        },
+        "p99_us": {
+          "median": 7012.184,
+          "min": 6642.378,
+          "max": 7075.905
+        },
+        "roundtrips_per_s": {
+          "median": 196.15127837757794,
+          "min": 196.0317827223443,
+          "max": 201.284116050861
+        }
+      },
+      "r2r_action": {
+        "p50_us": {
+          "median": 4924.561,
+          "min": 4865.2665,
+          "max": 5015.8369999999995
+        },
+        "p95_us": {
+          "median": 6152.82,
+          "min": 6116.679,
+          "max": 6785.164
+        },
+        "p99_us": {
+          "median": 6846.246,
+          "min": 6729.912,
+          "max": 7480.86
+        },
+        "roundtrips_per_s": {
+          "median": 195.42960559518684,
+          "min": 188.7385066802966,
+          "max": 198.4063348441646
+        }
+      },
+      "r2r_topic_256": {
+        "p50_us": {
+          "median": 76.77199999999999,
+          "min": 53.170500000000004,
+          "max": 84.69900000000001
+        },
+        "p95_us": {
+          "median": 119.814,
+          "min": 68.393,
+          "max": 181.242
+        },
+        "p99_us": {
+          "median": 173.372,
+          "min": 76.798,
+          "max": 210.541
+        },
+        "roundtrips_per_s": {
+          "median": 11763.830756454268,
+          "min": 9983.810288028728,
+          "max": 19151.735155215032
+        }
+      },
+      "r2r_topic_65536": {
+        "p50_us": {
+          "median": 125.47800000000001,
+          "min": 112.405,
+          "max": 142.2065
+        },
+        "p95_us": {
+          "median": 187.147,
+          "min": 161.242,
+          "max": 283.249
+        },
+        "p99_us": {
+          "median": 276.865,
+          "min": 247.863,
+          "max": 411.918
+        },
+        "roundtrips_per_s": {
+          "median": 6931.626873768578,
+          "min": 6708.828082625712,
+          "max": 8435.839557202062
+        }
+      },
+      "r2r_topic_1048576": {
+        "p50_us": {
+          "median": 4851.861000000001,
+          "min": 4168.398499999999,
+          "max": 5324.1545
+        },
+        "p95_us": {
+          "median": 8626.58,
+          "min": 7048.282,
+          "max": 9523.12
+        },
+        "p99_us": {
+          "median": 10743.773,
+          "min": 9922.921,
+          "max": 11771.638
+        },
+        "roundtrips_per_s": {
+          "median": 189.05901860838733,
+          "min": 172.58927861319793,
+          "max": 223.03825559063432
+        }
+      },
+      "bridge_service": {
+        "p50_us": {
+          "median": 5166.103499999999,
+          "min": 5129.9535,
+          "max": 5291.0689999999995
+        },
+        "p95_us": {
+          "median": 7197.756,
+          "min": 7155.793,
+          "max": 7230.276
+        },
+        "p99_us": {
+          "median": 7760.237,
+          "min": 7728.603,
+          "max": 8138.156
+        },
+        "roundtrips_per_s": {
+          "median": 181.9220054760872,
+          "min": 179.41100039155012,
+          "max": 187.0039999410848
+        }
+      },
+      "bridge_action": {
+        "p50_us": {
+          "median": 19951.256,
+          "min": 19307.296000000002,
+          "max": 20681.250500000002
+        },
+        "p95_us": {
+          "median": 28810.158,
+          "min": 27470.483,
+          "max": 30838.846
+        },
+        "p99_us": {
+          "median": 34867.275,
+          "min": 32883.693,
+          "max": 35227.639
+        },
+        "roundtrips_per_s": {
+          "median": 48.70483898910191,
+          "min": 46.80039921321278,
+          "max": 50.14917090627183
+        }
+      },
+      "bridge_topic_256": {
+        "p50_us": {
+          "median": 637.9575,
+          "min": 600.5065,
+          "max": 671.389
+        },
+        "p95_us": {
+          "median": 1110.64,
+          "min": 1012.893,
+          "max": 1489.293
+        },
+        "p99_us": {
+          "median": 1575.474,
+          "min": 1540.426,
+          "max": 1769.734
+        },
+        "roundtrips_per_s": {
+          "median": 1415.2774785072868,
+          "min": 1306.9002303108934,
+          "max": 1513.0492547420029
+        }
+      },
+      "bridge_topic_65536": {
+        "p50_us": {
+          "median": 830.6795,
+          "min": 758.6925,
+          "max": 869.8965000000001
+        },
+        "p95_us": {
+          "median": 1605.194,
+          "min": 1148.285,
+          "max": 1790.251
+        },
+        "p99_us": {
+          "median": 1942.519,
+          "min": 1425.316,
+          "max": 2010.165
+        },
+        "roundtrips_per_s": {
+          "median": 1088.4966459363557,
+          "min": 1044.2312226734193,
+          "max": 1248.4495037046242
+        }
+      },
+      "bridge_topic_1048576": {
+        "p50_us": {
+          "median": 8544.128499999999,
+          "min": 8323.7515,
+          "max": 8892.732
+        },
+        "p95_us": {
+          "median": 110540.72,
+          "min": 108878.792,
+          "max": 114928.094
+        },
+        "p99_us": {
+          "median": 134204.335,
+          "min": 128731.538,
+          "max": 188874.94
+        },
+        "roundtrips_per_s": {
+          "median": 54.64744349710183,
+          "min": 44.35101796052647,
+          "max": 64.58164746059197
+        }
+      },
+      "managed_topic_256": {
+        "p50_us": {
+          "median": 4934.532,
+          "min": 4894.597,
+          "max": 4977.7315
+        },
+        "p95_us": {
+          "median": 6779.97,
+          "min": 6756.308,
+          "max": 7137.728
+        },
+        "p99_us": {
+          "median": 7398.495,
+          "min": 7120.058,
+          "max": 8373.097
+        },
+        "roundtrips_per_s": {
+          "median": 190.86614710085354,
+          "min": 190.5209314333304,
+          "max": 197.8801792997526
+        }
+      },
+      "managed_topic_65536": {
+        "p50_us": {
+          "median": 4551.2315,
+          "min": 4460.5085,
+          "max": 4567.9235
+        },
+        "p95_us": {
+          "median": 6472.815,
+          "min": 5082.73,
+          "max": 6591.38
+        },
+        "p99_us": {
+          "median": 7111.205,
+          "min": 5505.708,
+          "max": 7334.427
+        },
+        "roundtrips_per_s": {
+          "median": 209.50174902025577,
+          "min": 207.45839800538886,
+          "max": 229.25923842658952
+        }
+      },
+      "managed_topic_1048576": {
+        "p50_us": {
+          "median": 19111.7735,
+          "min": 18627.2925,
+          "max": 19307.809
+        },
+        "p95_us": {
+          "median": 132614.832,
+          "min": 127487.523,
+          "max": 133491.31
+        },
+        "p99_us": {
+          "median": 197956.857,
+          "min": 175117.249,
+          "max": 199525.294
+        },
+        "roundtrips_per_s": {
+          "median": 30.28790606164264,
+          "min": 28.73004333762193,
+          "max": 30.693650478623336
+        }
+      }
+    },
+    "throughput": {
+      "ros_service": {
+        "p50_us": {
+          "median": 606.078,
+          "min": 546.8720000000001,
+          "max": 648.0085
+        },
+        "p95_us": {
+          "median": 1010.307,
+          "min": 869.562,
+          "max": 1069.024
+        },
+        "p99_us": {
+          "median": 1166.43,
+          "min": 1074.489,
+          "max": 1268.04
+        },
+        "completions_per_s": {
+          "median": 4526.417289064395,
+          "min": 4420.912320326148,
+          "max": 4888.61060386015
+        },
+        "confirmed_payload_mib_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "ros_action": {
+        "p50_us": {
+          "median": 12379.67,
+          "min": 12374.418000000001,
+          "max": 13224.1345
+        },
+        "p95_us": {
+          "median": 30303.62,
+          "min": 29447.771,
+          "max": 35116.025
+        },
+        "p99_us": {
+          "median": 39944.415,
+          "min": 39755.081,
+          "max": 40083.711
+        },
+        "completions_per_s": {
+          "median": 263.30256483287843,
+          "min": 254.0606347195785,
+          "max": 273.4705982647388
+        },
+        "confirmed_payload_mib_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "ros_topic_256": {
+        "p50_us": {
+          "median": 732.3985,
+          "min": 640.592,
+          "max": 953.8965000000001
+        },
+        "p95_us": {
+          "median": 1405.732,
+          "min": 820.712,
+          "max": 1446.602
+        },
+        "p99_us": {
+          "median": 1835.849,
+          "min": 947.036,
+          "max": 1971.671
+        },
+        "completions_per_s": {
+          "median": 4644.56700084797,
+          "min": 4106.665489232988,
+          "max": 6046.384045989527
+        },
+        "confirmed_payload_mib_s": {
+          "median": 1.133927490441399,
+          "min": 1.0026038792072725,
+          "max": 1.476167979977912
+        }
+      },
+      "ros_topic_65536": {
+        "p50_us": {
+          "median": 806.9475,
+          "min": 730.6665,
+          "max": 851.818
+        },
+        "p95_us": {
+          "median": 1170.284,
+          "min": 1005.796,
+          "max": 1192.667
+        },
+        "p99_us": {
+          "median": 1364.429,
+          "min": 1279.083,
+          "max": 1448.943
+        },
+        "completions_per_s": {
+          "median": 4613.2512336398995,
+          "min": 4546.564767476679,
+          "max": 5316.103868895323
+        },
+        "confirmed_payload_mib_s": {
+          "median": 288.3282021024937,
+          "min": 284.1602979672924,
+          "max": 332.2564918059577
+        }
+      },
+      "ros_topic_1048576": {
+        "p50_us": {
+          "median": 9380.2685,
+          "min": 9052.736,
+          "max": 10446.693500000001
+        },
+        "p95_us": {
+          "median": 117169.278,
+          "min": 28042.576,
+          "max": 211283.417
+        },
+        "p99_us": {
+          "median": 189430.726,
+          "min": 112138.016,
+          "max": 225736.33
+        },
+        "completions_per_s": {
+          "median": 166.5083671681372,
+          "min": 126.14972719098712,
+          "max": 273.71260914437323
+        },
+        "confirmed_payload_mib_s": {
+          "median": 166.5083671681372,
+          "min": 126.14972719098712,
+          "max": 273.71260914437323
+        }
+      },
+      "r2r_service": {
+        "p50_us": {
+          "median": 9185.4715,
+          "min": 9185.188,
+          "max": 9237.789
+        },
+        "p95_us": {
+          "median": 11033.422,
+          "min": 11019.165,
+          "max": 11382.163
+        },
+        "p99_us": {
+          "median": 11796.617,
+          "min": 11428.837,
+          "max": 11822.559
+        },
+        "completions_per_s": {
+          "median": 414.3514783577475,
+          "min": 409.90136476387124,
+          "max": 416.6531011352199
+        },
+        "confirmed_payload_mib_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "r2r_action": {
+        "p50_us": {
+          "median": 9236.817500000001,
+          "min": 9194.9695,
+          "max": 9275.389500000001
+        },
+        "p95_us": {
+          "median": 11368.627,
+          "min": 11318.493,
+          "max": 11408.498
+        },
+        "p99_us": {
+          "median": 12154.887,
+          "min": 11969.582,
+          "max": 12295.671
+        },
+        "completions_per_s": {
+          "median": 406.4720074362161,
+          "min": 406.07547026982303,
+          "max": 408.39615001666016
+        },
+        "confirmed_payload_mib_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "r2r_topic_256": {
+        "p50_us": {
+          "median": 2479.1425,
+          "min": 2273.631,
+          "max": 2572.506
+        },
+        "p95_us": {
+          "median": 4746.254,
+          "min": 4471.591,
+          "max": 4754.834
+        },
+        "p99_us": {
+          "median": 4964.349,
+          "min": 4882.809,
+          "max": 5006.326
+        },
+        "completions_per_s": {
+          "median": 1255.160592607248,
+          "min": 1240.8553459477575,
+          "max": 1902.5238721342034
+        },
+        "confirmed_payload_mib_s": {
+          "median": 0.3064356915545039,
+          "min": 0.30294319969427674,
+          "max": 0.4644833672202645
+        }
+      },
+      "r2r_topic_65536": {
+        "p50_us": {
+          "median": 336.7445,
+          "min": 229.34449999999998,
+          "max": 343.17650000000003
+        },
+        "p95_us": {
+          "median": 404.583,
+          "min": 376.632,
+          "max": 621.624
+        },
+        "p99_us": {
+          "median": 495.199,
+          "min": 389.477,
+          "max": 689.152
+        },
+        "completions_per_s": {
+          "median": 13594.69250933465,
+          "min": 11632.200968841073,
+          "max": 14306.154376827775
+        },
+        "confirmed_payload_mib_s": {
+          "median": 849.6682818334157,
+          "min": 727.012560552567,
+          "max": 894.134648551736
+        }
+      },
+      "r2r_topic_1048576": {
+        "p50_us": {
+          "median": 12129.0825,
+          "min": 11447.489,
+          "max": 12821.5075
+        },
+        "p95_us": {
+          "median": 15939.887,
+          "min": 13179.528,
+          "max": 16375.166
+        },
+        "p99_us": {
+          "median": 16681.142,
+          "min": 16359.613,
+          "max": 17762.068
+        },
+        "completions_per_s": {
+          "median": 316.1374637959214,
+          "min": 303.9587722440161,
+          "max": 341.59321848692724
+        },
+        "confirmed_payload_mib_s": {
+          "median": 316.1374637959214,
+          "min": 303.9587722440161,
+          "max": 341.59321848692724
+        }
+      },
+      "bridge_service": {
+        "p50_us": {
+          "median": 9468.468499999999,
+          "min": 9367.568500000001,
+          "max": 9500.247
+        },
+        "p95_us": {
+          "median": 12475.432,
+          "min": 12426.098,
+          "max": 12547.714
+        },
+        "p99_us": {
+          "median": 13366.039,
+          "min": 13109.525,
+          "max": 13858.266
+        },
+        "completions_per_s": {
+          "median": 392.3494722195447,
+          "min": 391.5396544784469,
+          "max": 398.7772900619934
+        },
+        "confirmed_payload_mib_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "bridge_action": {
+        "p50_us": {
+          "median": 50610.0135,
+          "min": 48676.789000000004,
+          "max": 51850.866500000004
+        },
+        "p95_us": {
+          "median": 99558.913,
+          "min": 93518.398,
+          "max": 100240.82
+        },
+        "p99_us": {
+          "median": 114296.403,
+          "min": 110718.373,
+          "max": 119229.527
+        },
+        "completions_per_s": {
+          "median": 62.40374513556623,
+          "min": 61.46039966354407,
+          "max": 66.07873856515309
+        },
+        "confirmed_payload_mib_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "bridge_topic_256": {
+        "p50_us": {
+          "median": 935.069,
+          "min": 933.039,
+          "max": 1343.5215
+        },
+        "p95_us": {
+          "median": 1978.851,
+          "min": 1761.348,
+          "max": 3079.268
+        },
+        "p99_us": {
+          "median": 2901.938,
+          "min": 2308.0,
+          "max": 3833.479
+        },
+        "completions_per_s": {
+          "median": 3072.426901967763,
+          "min": 2998.916250794433,
+          "max": 3846.0232775772047
+        },
+        "confirmed_payload_mib_s": {
+          "median": 0.7501042241132234,
+          "min": 0.7321572877916096,
+          "max": 0.9389705267522472
+        }
+      },
+      "bridge_topic_65536": {
+        "p50_us": {
+          "median": 1293.6019999999999,
+          "min": 1245.258,
+          "max": 1393.99
+        },
+        "p95_us": {
+          "median": 1883.282,
+          "min": 1864.236,
+          "max": 2039.0
+        },
+        "p99_us": {
+          "median": 2067.151,
+          "min": 2043.338,
+          "max": 2141.677
+        },
+        "completions_per_s": {
+          "median": 2953.612917633796,
+          "min": 2792.895488687618,
+          "max": 2987.631652311421
+        },
+        "confirmed_payload_mib_s": {
+          "median": 184.60080735211224,
+          "min": 174.55596804297613,
+          "max": 186.7269782694638
+        }
+      },
+      "bridge_topic_1048576": {
+        "p50_us": {
+          "median": 12921.0595,
+          "min": 12743.033,
+          "max": 14413.0065
+        },
+        "p95_us": {
+          "median": 16668.757,
+          "min": 16666.496,
+          "max": 20210.162
+        },
+        "p99_us": {
+          "median": 217290.66,
+          "min": 22451.652,
+          "max": 481665.725
+        },
+        "completions_per_s": {
+          "median": 229.3824254712406,
+          "min": 175.69290458431874,
+          "max": 265.65440331771885
+        },
+        "confirmed_payload_mib_s": {
+          "median": 229.3824254712406,
+          "min": 175.69290458431874,
+          "max": 265.65440331771885
+        }
+      }
+    }
+  },
+  "libzenohc_sha256": "e849861faf962bbcb15cec6ef72879939568b50cfdad83068d1ac829806a7935"
+}

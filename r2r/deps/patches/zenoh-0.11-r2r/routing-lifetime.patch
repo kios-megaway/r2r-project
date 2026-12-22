@@ -1,0 +1,289 @@
+--- a/zenoh/src/net/runtime/mod.rs
++++ b/zenoh/src/net/runtime/mod.rs
+@@ -70,6 +70,10 @@
+ }
+ 
+ impl WeakRuntime {
++    #[cfg(test)]
++    pub(crate) fn empty_for_routing_test() -> Self {
++        Self { state: Weak::new() }
++    }
+     pub fn upgrade(&self) -> Option<Runtime> {
+         self.state.upgrade().map(|state| Runtime { state })
+     }
+--- a/zenoh/src/net/routing/dispatcher/resource.rs
++++ b/zenoh/src/net/routing/dispatcher/resource.rs
+@@ -297,12 +297,12 @@
+                 tracing::debug!("Unregister resource {}", res.expr());
+                 if let Some(context) = mutres.context.as_mut() {
+                     for match_ in &mut context.matches {
+-                        let mut match_ = match_.upgrade().unwrap();
++                        let Some(mut match_) = match_.upgrade() else { continue };
+                         if !Arc::ptr_eq(&match_, res) {
+                             let mutmatch = get_mut_unchecked(&mut match_);
+                             if let Some(ctx) = mutmatch.context.as_mut() {
+                                 ctx.matches
+-                                    .retain(|x| !Arc::ptr_eq(&x.upgrade().unwrap(), res));
++                                    .retain(|x| x.upgrade().map_or(false, |r| !Arc::ptr_eq(&r, res)));
+                             }
+                         }
+                     }
+@@ -630,10 +630,11 @@
+         matches
+     }
+ 
+-    pub fn match_resource(_tables: &Tables, res: &mut Arc<Resource>, matches: Vec<Weak<Resource>>) {
++    pub fn match_resource(_tables: &Tables, res: &mut Arc<Resource>, mut matches: Vec<Weak<Resource>>) {
+         if res.context.is_some() {
++            matches.retain(|m| m.strong_count() > 0);
+             for match_ in &matches {
+-                let mut match_ = match_.upgrade().unwrap();
++                let Some(mut match_) = match_.upgrade() else { continue };
+                 get_mut_unchecked(&mut match_)
+                     .context_mut()
+                     .matches
+@@ -743,3 +744,19 @@
+     }
+     drop(wtables);
+ }
++
++#[cfg(test)]
++mod r2r_lifetime_regression {
++    use super::*;
++    #[test]
++    fn cleaning_resource_ignores_expired_weak_matches() {
++        let mut parent = Resource::root();
++        let expired = { let r = Resource::root(); Arc::downgrade(&r) };
++        let mut context = ResourceContext::new(Box::new(()));
++        context.matches.push(expired);
++        let mut child = Arc::new(Resource::new(&parent, "r2r/**", Some(context)));
++        get_mut_unchecked(&mut parent).childs.insert("r2r/**".into(), child.clone());
++        Resource::clean(&mut child);
++        assert!(parent.childs.is_empty());
++    }
++}
+--- a/zenoh/src/net/routing/hat/p2p_peer/queries.rs
++++ b/zenoh/src/net/routing/hat/p2p_peer/queries.rs
+@@ -323,7 +323,7 @@
+             .unwrap_or_else(|| Cow::from(Resource::get_matches(tables, &key_expr)));
+ 
+         for mres in matches.iter() {
+-            let mres = mres.upgrade().unwrap();
++            let Some(mres) = mres.upgrade() else { continue };
+             let complete = DEFAULT_INCLUDER.includes(mres.expr().as_bytes(), key_expr.as_bytes());
+             for (sid, context) in &mres.session_ctxs {
+                 if match tables.whatami {
+@@ -381,7 +381,7 @@
+                     .map(|ctx| Cow::from(&ctx.matches))
+                     .unwrap_or_else(|| Cow::from(Resource::get_matches(tables, &key_expr)));
+                 for mres in matches.iter() {
+-                    let mres = mres.upgrade().unwrap();
++                    let Some(mres) = mres.upgrade() else { continue };
+                     if mres.session_ctxs.values().any(|ctx| ctx.subs.is_some()) {
+                         result.push((Resource::get_best_key(&mres, "", face.id), ZBuf::default()));
+                     }
+--- a/zenoh/src/net/routing/hat/p2p_peer/mod.rs
++++ b/zenoh/src/net/routing/hat/p2p_peer/mod.rs
+@@ -189,7 +189,7 @@
+ 
+             if res.context.is_some() {
+                 for match_ in &res.context().matches {
+-                    let mut match_ = match_.upgrade().unwrap();
++                    let Some(mut match_) = match_.upgrade() else { continue };
+                     if !Arc::ptr_eq(&match_, &res) {
+                         get_mut_unchecked(&mut match_)
+                             .context_mut()
+@@ -217,7 +217,7 @@
+ 
+             if res.context.is_some() {
+                 for match_ in &res.context().matches {
+-                    let mut match_ = match_.upgrade().unwrap();
++                    let Some(mut match_) = match_.upgrade() else { continue };
+                     if !Arc::ptr_eq(&match_, &res) {
+                         get_mut_unchecked(&mut match_)
+                             .context_mut()
+--- a/zenoh/src/net/routing/hat/p2p_peer/pubsub.rs
++++ b/zenoh/src/net/routing/hat/p2p_peer/pubsub.rs
+@@ -326,7 +326,7 @@
+             .unwrap_or_else(|| Cow::from(Resource::get_matches(tables, &key_expr)));
+ 
+         for mres in matches.iter() {
+-            let mres = mres.upgrade().unwrap();
++            let Some(mres) = mres.upgrade() else { continue };
+ 
+             for (sid, context) in &mres.session_ctxs {
+                 if let Some(subinfo) = &context.subs {
+--- a/zenoh/src/net/routing/hat/p2p_peer/gossip.rs
++++ b/zenoh/src/net/routing/hat/p2p_peer/gossip.rs
+@@ -161,9 +161,10 @@
+         idx
+     }
+ 
+-    fn make_link_state(&self, idx: NodeIndex, details: Details) -> LinkState {
++    fn make_link_state(&self, idx: NodeIndex, details: Details) -> Option<LinkState> {
++        let node = self.graph.node_weight(idx)?;
+         let links = if details.links {
+-            self.graph[idx]
++            node
+                 .links
+                 .iter()
+                 .filter_map(|zid| {
+@@ -182,32 +183,34 @@
+         } else {
+             vec![]
+         };
+-        LinkState {
++        Some(LinkState {
+             psid: idx.index().try_into().unwrap(),
+-            sn: self.graph[idx].sn,
++            sn: node.sn,
+             zid: if details.zid {
+-                Some(self.graph[idx].zid)
++                Some(node.zid)
+             } else {
+                 None
+             },
+-            whatami: self.graph[idx].whatami,
++            whatami: node.whatami,
+             locators: if details.locators {
+                 if idx == self.idx {
+-                    Some(self.runtime.upgrade().unwrap().get_locators())
++                    self.runtime.upgrade().map(|runtime| runtime.get_locators())
+                 } else {
+-                    self.graph[idx].locators.clone()
++                    node.locators.clone()
+                 }
+             } else {
+                 None
+             },
+             links,
+-        }
++        })
+     }
+ 
+     fn make_msg(&self, idxs: Vec<(NodeIndex, Details)>) -> Result<NetworkMessage, DidntWrite> {
+         let mut link_states = vec![];
+         for (idx, details) in idxs {
+-            link_states.push(self.make_link_state(idx, details));
++            if let Some(state) = self.make_link_state(idx, details) {
++                link_states.push(state);
++            }
+         }
+         let codec = Zenoh080Routing::new();
+         let mut buf = ZBuf::empty();
+@@ -268,7 +271,7 @@
+ 
+     pub(super) fn link_states(&mut self, link_states: Vec<LinkState>, src: ZenohId) {
+         tracing::trace!("{} Received from {} raw: {:?}", self.name, src, link_states);
+-        let strong_runtime = self.runtime.upgrade().unwrap();
++        let Some(strong_runtime) = self.runtime.upgrade() else { return };
+ 
+         let graph = &self.graph;
+         let links = &mut self.links;
+@@ -540,10 +543,15 @@
+     pub(super) fn remove_link(&mut self, zid: &ZenohId) -> Vec<(NodeIndex, Node)> {
+         tracing::trace!("{} remove_link {}", self.name, zid);
+         self.links.retain(|_, link| link.zid != *zid);
+-        self.graph[self.idx].links.retain(|link| *link != *zid);
+-
+-        if let Some(idx) = self.get_idx(zid) {
+-            self.graph.remove_node(idx);
++        let Some(local) = self.graph.node_weight_mut(self.idx) else { return vec![] };
++        // A loopback/self link must never delete the local topology node.
++        let is_self = local.zid == *zid;
++        local.links.retain(|link| *link != *zid);
++
++        if !is_self {
++            if let Some(idx) = self.get_idx(zid) {
++                self.graph.remove_node(idx);
++            }
+         }
+         if self.router_peers_failover_brokering {
+             self.send_on_links(
+@@ -564,3 +572,35 @@
+         vec![]
+     }
+ }
++
++#[cfg(test)]
++mod r2r_lifetime_regression {
++    use super::*;
++    fn network() -> Network {
++        let mut graph = petgraph::stable_graph::StableGraph::default();
++        let idx = graph.add_node(Node { zid: ZenohId::rand(), whatami: Some(WhatAmI::Peer), locators: None, sn: 1, links: vec![] });
++        Network { name: "r2r-regression".into(), router_peers_failover_brokering: false,
++            gossip: true, gossip_multihop: true, autoconnect: WhatAmIMatcher::empty(),
++            idx, links: VecMap::new(), graph, runtime: WeakRuntime::empty_for_routing_test() }
++    }
++    #[test]
++    fn self_link_removal_preserves_local_topology_node() {
++        let mut n = network();
++        let zid = n.graph[n.idx].zid;
++        n.graph[n.idx].links.push(zid);
++        n.remove_link(&zid);
++        assert!(n.graph.node_weight(n.idx).is_some());
++        assert!(n.graph[n.idx].links.is_empty());
++        let _ = n.make_link_state(n.idx, Details {zid: true, locators: true, links: true});
++        n.remove_link(&zid);
++        assert!(n.graph.node_weight(n.idx).is_some());
++    }
++    #[test]
++    fn removed_graph_index_is_not_serialized_or_unwrapped() {
++        let mut n = network();
++        let idx = n.graph.add_node(Node { zid: ZenohId::rand(), whatami: None, locators: None, sn: 1, links: vec![] });
++        n.graph.remove_node(idx);
++        assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| n.make_link_state(idx, Details {zid: true, locators: true, links: true}))).is_ok());
++        assert!(n.make_msg(vec![(idx, Details {zid:true, locators:true, links:true})]).is_ok());
++    }
++}
+--- a/zenoh/src/net/routing/hat/client/mod.rs
++++ b/zenoh/src/net/routing/hat/client/mod.rs
+@@ -143,7 +143,7 @@
+ 
+             if res.context.is_some() {
+                 for match_ in &res.context().matches {
+-                    let mut match_ = match_.upgrade().unwrap();
++                    let Some(mut match_) = match_.upgrade() else { continue };
+                     if !Arc::ptr_eq(&match_, &res) {
+                         get_mut_unchecked(&mut match_)
+                             .context_mut()
+@@ -171,7 +171,7 @@
+ 
+             if res.context.is_some() {
+                 for match_ in &res.context().matches {
+-                    let mut match_ = match_.upgrade().unwrap();
++                    let Some(mut match_) = match_.upgrade() else { continue };
+                     if !Arc::ptr_eq(&match_, &res) {
+                         get_mut_unchecked(&mut match_)
+                             .context_mut()
+--- a/zenoh/src/net/routing/hat/client/queries.rs
++++ b/zenoh/src/net/routing/hat/client/queries.rs
+@@ -323,7 +323,7 @@
+             .unwrap_or_else(|| Cow::from(Resource::get_matches(tables, &key_expr)));
+ 
+         for mres in matches.iter() {
+-            let mres = mres.upgrade().unwrap();
++            let Some(mres) = mres.upgrade() else { continue };
+             let complete = DEFAULT_INCLUDER.includes(mres.expr().as_bytes(), key_expr.as_bytes());
+             for (sid, context) in &mres.session_ctxs {
+                 let key_expr = Resource::get_best_key(expr.prefix, expr.suffix, *sid);
+@@ -372,7 +372,7 @@
+                     .map(|ctx| Cow::from(&ctx.matches))
+                     .unwrap_or_else(|| Cow::from(Resource::get_matches(tables, &key_expr)));
+                 for mres in matches.iter() {
+-                    let mres = mres.upgrade().unwrap();
++                    let Some(mres) = mres.upgrade() else { continue };
+                     if mres.session_ctxs.values().any(|ctx| ctx.subs.is_some()) {
+                         result.push((Resource::get_best_key(&mres, "", face.id), ZBuf::default()));
+                     }
+--- a/zenoh/src/net/routing/hat/client/pubsub.rs
++++ b/zenoh/src/net/routing/hat/client/pubsub.rs
+@@ -325,7 +325,7 @@
+             .unwrap_or_else(|| Cow::from(Resource::get_matches(tables, &key_expr)));
+ 
+         for mres in matches.iter() {
+-            let mres = mres.upgrade().unwrap();
++            let Some(mres) = mres.upgrade() else { continue };
+ 
+             for (sid, context) in &mres.session_ctxs {
+                 if let Some(subinfo) = &context.subs {

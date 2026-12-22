@@ -1,0 +1,4470 @@
+{
+  "origin": "本地 Python AST 字面量提取（未 import）",
+  "specs": [
+    {
+      "id": "R2R.Demo.ReceptionArbiter",
+      "version": "0.1.0",
+      "summary": "通过对话选择迎宾、饮品与引导流程，并内置模拟图像监测",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": true,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "model",
+          "type": "object",
+          "required": true
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/comprehensive_reception/primitives/R2R_Demo_ReceptionArbiter.py",
+      "sourceHash": "3b3b18ec03e45c6a4fab890c4bf1219df9641654d3d1ef059aac5d8371b8192b",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Demo.ReceptionCamera",
+      "version": "0.1.0",
+      "summary": "模拟相机：持续输出标准 PNG 图像，支持切换有无来宾",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "present",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "present": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "present",
+          "type": "bool"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "fps",
+          "type": "int",
+          "default": 5
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "frames",
+          "method": "stream",
+          "type": "sensor_msgs/msg/CompressedImage"
+        }
+      ],
+      "source": "examples/comprehensive_reception/primitives/R2R_Demo_ReceptionCamera.py",
+      "sourceHash": "6383e375f8da984f9fa6be794c1a2d8a72d9c7cd48cc1999af2d59773757594e",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Demo.ReceptionFrameProbe",
+      "version": "0.1.0",
+      "summary": "普通流程读取相机输入端口，检查首帧时效",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [
+        {
+          "name": "format",
+          "type": "string"
+        },
+        {
+          "name": "age_ms",
+          "type": "int"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [],
+      "inputs": [
+        {
+          "name": "image",
+          "method": "stream",
+          "type": "sensor_msgs/msg/CompressedImage"
+        }
+      ],
+      "outputs": [],
+      "source": "examples/comprehensive_reception/primitives/R2R_Demo_ReceptionFrameProbe.py",
+      "sourceHash": "c99d4d8992761a16674ab2eb50958a22d83d1bb9a7839416edce1146655f7413",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Demo.ReceptionNavigation",
+      "version": "0.1.0",
+      "summary": "模拟引导至接待区或会议室，不连接运动设备",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "destination",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "required": [
+          "destination"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "type": "string",
+            "enum": [
+              "reception",
+              "meeting_room"
+            ]
+          }
+        }
+      },
+      "resultChannels": [
+        {
+          "name": "destination",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "load_id",
+          "type": "string"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/comprehensive_reception/primitives/R2R_Demo_ReceptionNavigation.py",
+      "sourceHash": "5ae04912d15ed1e7c42de3b0c29150272d54c65ea783b0e8a6bb8ec71b5d9021",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Demo.ReceptionOrder",
+      "version": "0.1.0",
+      "summary": "登记饮品订单，返回模拟订单回执，不控制真实设备",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "beverage",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "quantity",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "beverage": {
+            "type": "string",
+            "enum": [
+              "water",
+              "coffee"
+            ],
+            "description": "饮品种类：water 为水，coffee 为咖啡"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 1,
+            "description": "饮品数量，单位：杯；未指定时为一杯"
+          }
+        },
+        "required": [
+          "beverage"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "receipt",
+          "type": "object"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "receipts",
+          "method": "stream",
+          "type": "r2r_msgs/msg/Json"
+        }
+      ],
+      "source": "examples/comprehensive_reception/primitives/R2R_Demo_ReceptionOrder.py",
+      "sourceHash": "e70b8a1d8c26e7efe5988098a4a77187ab005c71d1f1b6cdb453aa52f1f2b876",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Demo.ReceptionSpeech",
+      "version": "0.1.0",
+      "summary": "模拟播报，返回文本和共享实例标识",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "text",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "resultChannels": [
+        {
+          "name": "spoken",
+          "type": "string"
+        },
+        {
+          "name": "load_id",
+          "type": "string"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "utterances",
+          "method": "stream",
+          "type": "std_msgs/msg/String"
+        }
+      ],
+      "source": "examples/comprehensive_reception/primitives/R2R_Demo_ReceptionSpeech.py",
+      "sourceHash": "c91e31765822b69f5a1456834e6ab1e9cc320e103762cdf4be9cc852c2e2197b",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Demo.ReceptionText",
+      "version": "0.1.0",
+      "summary": "整理文本，演示普通 execute 原语和结果引用",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/comprehensive_reception/primitives/R2R_Demo_ReceptionText.py",
+      "sourceHash": "19ff585b2efabef6bd551a0330423dc706a3881351c2ea88d1019cf96223fc61",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Perception.Inference",
+      "version": "0.1.0",
+      "summary": "常驻多算法模拟推理：加载一次资源，按请求选择算法并返回关联结果",
+      "operationProtocol": "r2r.operation.v1",
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "package",
+      "declared": true,
+      "args": [
+        {
+          "name": "algorithms",
+          "type": "array",
+          "required": true,
+          "summary": "算法对象列表：id/description/version/input_format/output_format/weights_asset"
+        },
+        {
+          "name": "simulation_delay_ms",
+          "type": "int",
+          "default": 30,
+          "summary": "单算法模拟耗时，0..5000 毫秒"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/multi_algorithm_inference/primitives/python/R2R_Perception_Inference/primitive.py",
+      "sourceHash": "e86a3343ef6235661b4f81e3534dffd88136c6c39953e7bced828ee46a2b344a",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Example.ReceptionActivity",
+      "version": "0.1.0",
+      "summary": "接待语音、VLA、设备 Mock，支持有版本的介绍进度检查点",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "operation",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "slots",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": {},
+          "type": "object"
+        },
+        {
+          "name": "confirm_stop",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": true,
+          "type": "boolean"
+        },
+        {
+          "name": "resume_from",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "turn_id",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "text",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "event_id",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "prompt_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        },
+        {
+          "name": "duration_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 100,
+          "type": "number"
+        },
+        {
+          "name": "command",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "simulate_failure",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "name": "section_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 100,
+          "type": "number"
+        },
+        {
+          "name": "action",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "resultChannels": [
+        {
+          "name": "ready",
+          "type": "bool"
+        },
+        {
+          "name": "value",
+          "type": "object"
+        },
+        {
+          "name": "stop_receipt",
+          "type": "object",
+          "required": false
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Example_ReceptionActivity.py",
+      "sourceHash": "1f7a8d524e3f242e825ef4707c9ea275a02be29d92c3d50de3f81cdf2e2d99c9",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Example.ReceptionArbiter",
+      "version": "0.1.0",
+      "summary": "迎宾接待规则仲裁 Mock，可替换为具有相同返回契约的 LLM/VLM",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": true,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "delay_ms",
+          "type": "int",
+          "default": 0
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Example_ReceptionArbiter.py",
+      "sourceHash": "7e03b290b9422a86f1659f4ae4439a3865286e7e5b7922361576a6b214a80467",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Example.ReceptionData",
+      "version": "0.1.0",
+      "summary": "接待音频、转录、相机与文本处理 Mock",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "operation",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        },
+        {
+          "name": "audio",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "image",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "text",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "resultChannels": [
+        {
+          "name": "audio",
+          "type": "object",
+          "required": false
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "image",
+          "type": "object",
+          "required": false
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "operation",
+          "type": "string",
+          "default": "filter"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Example_ReceptionData.py",
+      "sourceHash": "e31515ccd41c674f027e4f75f6a7e7a3093f41ca7fdc036650cc5fb51385d6bf",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.ASR",
+      "version": "0.1.0",
+      "summary": "语音识别 Mock：消费预处理音频，输出文本",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "audio",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "required": [
+          "audio"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "audio": {
+            "type": "object",
+            "required": [
+              "mock_transcript",
+              "prepared",
+              "sample_rate"
+            ],
+            "properties": {
+              "mock_transcript": {
+                "type": "string"
+              },
+              "prepared": {
+                "type": "boolean"
+              },
+              "sample_rate": {
+                "type": "integer"
+              }
+            }
+          },
+          "delay_ms": {
+            "type": "integer",
+            "default": 0,
+            "description": "Mock 处理延迟（毫秒）"
+          },
+          "fail": {
+            "type": "boolean",
+            "default": false,
+            "description": "模拟识别失败"
+          }
+        }
+      },
+      "resultChannels": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_ASR.py",
+      "sourceHash": "8247f171ac6f27ba06931110026377573ce62b9bb0002d33a7dc83b9df1d7d30",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.AudioInput",
+      "version": "0.1.0",
+      "summary": "音频接入 Mock：校验完整音频片段并生成片段编号",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "audio",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "audio": {
+            "type": "object"
+          },
+          "delay_ms": {
+            "type": "integer",
+            "default": 0
+          },
+          "fail": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "audio"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "audio",
+          "type": "object"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_AudioInput.py",
+      "sourceHash": "4080973e24922be93ee2715f5d7ae8c603b0cc4999d6255001bfa41016e4025d",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.AudioPrepare",
+      "version": "0.1.0",
+      "summary": "音频预处理 Mock：转换为单声道 16kHz 识别输入",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "audio",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "audio": {
+            "type": "object"
+          },
+          "delay_ms": {
+            "type": "integer",
+            "default": 0
+          },
+          "fail": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "audio"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "audio",
+          "type": "object"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_AudioPrepare.py",
+      "sourceHash": "de0e8f95e75fb651f96d0bdd9869f9c3a6bf9097eed84d51939b0bf8f6d21150",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.Camera",
+      "version": "0.1.0",
+      "summary": "三路相机 Mock：输出同轮前方与双腕图像及采样编号",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "sample_id",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "image",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "object",
+            "default": {}
+          },
+          "sample_id": {
+            "type": "string",
+            "default": ""
+          },
+          "delay_ms": {
+            "type": "integer",
+            "default": 0
+          },
+          "fail": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "front_image",
+          "type": "object"
+        },
+        {
+          "name": "left_wrist_image",
+          "type": "object"
+        },
+        {
+          "name": "right_wrist_image",
+          "type": "object"
+        },
+        {
+          "name": "image",
+          "type": "object"
+        },
+        {
+          "name": "sample_id",
+          "type": "string"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_Camera.py",
+      "sourceHash": "81422abdf33c26d1717edd20312051a71d53da69797636efbeab7f5fdb5c293b",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.Command",
+      "version": "0.1.0",
+      "summary": "机器人指令校验 Mock：限制可执行指令并保留本次动作参数",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "command",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "any"
+          },
+          "delay_ms": {
+            "type": "integer",
+            "default": 0
+          },
+          "fail": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "command",
+          "type": "object"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_Command.py",
+      "sourceHash": "81b6513e626090bd74b5c74b7eaef21958b8df4038369700cecbeba3c9981622",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.Controller",
+      "version": "0.1.0",
+      "summary": "机器人执行 Mock：校验设备授权，协作取消并返回停止凭证",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "command",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        },
+        {
+          "name": "duration_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 100,
+          "type": "number"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "object"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "default": 100
+          },
+          "delay_ms": {
+            "type": "integer",
+            "default": 0
+          },
+          "fail": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "ready",
+          "type": "bool"
+        },
+        {
+          "name": "value",
+          "type": "object"
+        },
+        {
+          "name": "stop_receipt",
+          "type": "object"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "device_kind",
+          "type": "string",
+          "default": "arm"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_Controller.py",
+      "sourceHash": "4cd108837d0ab68880eb82ae6968e13d7ef071f7b88b8af07709ede2f5fa6b7e",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.Dialogue",
+      "version": "0.1.0",
+      "summary": "对话生成 Mock：依据目标与意图参数生成回复和信息完整状态",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "goal",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "slots",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": {},
+          "type": "object"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        },
+        {
+          "name": "turn_id",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "type": "string"
+          },
+          "slots": {
+            "type": "object",
+            "default": {}
+          },
+          "turn_id": {
+            "type": "string",
+            "default": ""
+          },
+          "delay_ms": {
+            "type": "integer",
+            "default": 0
+          },
+          "fail": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "goal"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "ready",
+          "type": "bool"
+        },
+        {
+          "name": "value",
+          "type": "object"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_Dialogue.py",
+      "sourceHash": "7840faee155e2bb9b3a7c8e2caeb25c6cf814757f4586c6d421054a5ce0b39ef",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.JointRead",
+      "version": "0.1.0",
+      "summary": "关节读取 Mock：按本轮采样编号返回关节快照",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "sample_id",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "default": ""
+          },
+          "delay_ms": {
+            "type": "integer",
+            "default": 0
+          },
+          "fail": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "joints",
+          "type": "object"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_JointRead.py",
+      "sourceHash": "6d5748bb00dabb2b5d5df34e61d4cb3c2425d6bc206eb59bfed033f5880384c0",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.Sample",
+      "version": "0.1.0",
+      "summary": "采集轮次 Mock：在并行采集前生成共同的采样编号",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [
+        {
+          "name": "sample_id",
+          "type": "string"
+        },
+        {
+          "name": "started_ns",
+          "type": "int"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_Sample.py",
+      "sourceHash": "ce252b8dfe70deb8238eabc2f235cdcf12bcb2b6b4d9bd49a0a990d2b9c7eee5",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.Speech",
+      "version": "0.1.0",
+      "summary": "语音播报 Mock：播放文本或分段讲解，支持取消与版本化检查点",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "revision",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": "text.v1",
+          "type": "string"
+        },
+        {
+          "name": "sections",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "resume_from",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        },
+        {
+          "name": "text",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "section_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 10,
+          "type": "number"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "default": ""
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "resume_from": {
+            "type": "any",
+            "default": {}
+          },
+          "revision": {
+            "type": "string",
+            "default": "text.v1"
+          },
+          "section_ms": {
+            "type": "integer",
+            "default": 10
+          },
+          "delay_ms": {
+            "type": "integer",
+            "default": 0
+          },
+          "fail": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "spoken",
+          "type": "bool"
+        },
+        {
+          "name": "sections",
+          "type": "int"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_Speech.py",
+      "sourceHash": "47608461a1d8d9550a9b99c16ed3245b76b7bf1aa217bf56ebfd9d72c390fcaf",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.Text",
+      "version": "0.1.0",
+      "summary": "文本规整 Mock：移除首尾空白并输出判断文本",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        },
+        {
+          "name": "text",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_Text.py",
+      "sourceHash": "21ea88e76d1673ec23e02d6cefa951895fdd1d11a1be90b0b7cf4b13b5331a44",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Mock.Reception.VLA",
+      "version": "0.1.0",
+      "summary": "VLA 推理 Mock：校验三路图像与关节时序，输出动作指令",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "fail",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "sample_id",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "goal",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "delay_ms",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": 0,
+          "type": "number"
+        },
+        {
+          "name": "joints",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "slots",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": {},
+          "type": "object"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "front_image": {
+            "type": "object"
+          },
+          "left_wrist_image": {
+            "type": "object"
+          },
+          "right_wrist_image": {
+            "type": "object"
+          },
+          "joints": {
+            "type": "object"
+          },
+          "sample_id": {
+            "type": "string",
+            "default": ""
+          },
+          "goal": {
+            "type": "string",
+            "default": ""
+          },
+          "slots": {
+            "type": "object",
+            "default": {}
+          },
+          "delay_ms": {
+            "type": "integer",
+            "default": 0
+          },
+          "fail": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "front_image",
+          "left_wrist_image",
+          "right_wrist_image",
+          "joints"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "command",
+          "type": "object"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "report_path",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/reception_arbitration/primitives/R2R_Mock_Reception_VLA.py",
+      "sourceHash": "3583809c9837acd47fd7533f592cdc6d2a0897151102260bf007a58b40f59ff4",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Acme.DrinkOrder",
+      "version": "0.1.0",
+      "summary": "登记饮品订单，返回模拟订单回执，不控制真实设备",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "beverage",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "quantity",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "beverage": {
+            "type": "string",
+            "enum": [
+              "water",
+              "coffee"
+            ],
+            "description": "饮品种类：water 为水，coffee 为咖啡"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 1,
+            "description": "饮品数量，单位：杯；未指定时为一杯"
+          }
+        },
+        "required": [
+          "beverage"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [
+        {
+          "name": "receipt",
+          "type": "object"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/schema_driven_arbitration/primitives/R2R_Acme_DrinkOrder.py",
+      "sourceHash": "b98a0968c1275cae004501923fde8b4e5199f01f43e9fd22b706a279d3225835",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Acme.ReceptionArbiter",
+      "version": "0.1.0",
+      "summary": "根据任务能力和对话上下文选择接待业务步骤",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": true,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "model",
+          "type": "object",
+          "required": true,
+          "summary": "模型连接、预算和流式输出配置"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/schema_driven_arbitration/primitives/R2R_Acme_ReceptionArbiter.py",
+      "sourceHash": "2ed940e7fabd39ff55c4435e5d8996671ac35f3aa06d72085bd6dae3f5d5e10e",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Example.Text__demo",
+      "version": "1.0.0",
+      "summary": "Format text using configurable prefix and letter case",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "text",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "resultChannels": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "call_index",
+          "type": "integer"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/single_file_primitive/R2R_Example_Text__demo.py",
+      "sourceHash": "c4031d15de70242d6995e9e63250f3c2aa36ac112cf6467d43960944f967b7b1",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Example.JointWrite",
+      "version": "0.1.0",
+      "summary": "写入模拟关节，完成后返回本次设备授权的停止确认",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "targets",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "sample_id",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "observed_ns",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sample_id",
+          "observed_ns",
+          "targets"
+        ],
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_ns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 6,
+            "maxItems": 6
+          }
+        }
+      },
+      "resultChannels": [
+        {
+          "name": "sample_id",
+          "type": "string"
+        },
+        {
+          "name": "positions",
+          "type": "array"
+        },
+        {
+          "name": "stop_receipt",
+          "type": "object"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "data_dir",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max_age_ms",
+          "type": "int",
+          "default": 5000
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/vla_task/primitives/R2R_Example_JointWrite.py",
+      "sourceHash": "102d180695bbccc3d28044e85497cb98b9902d460f595221c27cbf15571d8170",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Example.Observation",
+      "version": "0.1.0",
+      "summary": "三路模拟相机与关节读取，输出同一轮 observation 快照",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "instruction",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现",
+          "default": "抓取红色杯子",
+          "type": "string"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "instruction": {
+            "type": "string",
+            "minLength": 1,
+            "default": "抓取红色杯子"
+          }
+        }
+      },
+      "resultChannels": [
+        {
+          "name": "instruction",
+          "type": "string"
+        },
+        {
+          "name": "sample_id",
+          "type": "string"
+        },
+        {
+          "name": "clock_domain",
+          "type": "string"
+        },
+        {
+          "name": "front_image",
+          "type": "object"
+        },
+        {
+          "name": "left_wrist_image",
+          "type": "object"
+        },
+        {
+          "name": "right_wrist_image",
+          "type": "object"
+        },
+        {
+          "name": "joints",
+          "type": "object"
+        },
+        {
+          "name": "sampler",
+          "type": "object"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "data_dir",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/vla_task/primitives/R2R_Example_Observation.py",
+      "sourceHash": "58c60f0017899484741690a885399d7e75a29468259419f2d813337fed77556e",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Example.VLA",
+      "version": "0.1.0",
+      "summary": "接收三路图像与关节通道的 VLA mock；两个模式使用同一份实现",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [
+        {
+          "name": "sample_id",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "joints",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "front_image",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "left_wrist_image",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "right_wrist_image",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "clock_domain",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        },
+        {
+          "name": "instruction",
+          "summary": "serve() 读取的请求字段；具体约束见原语实现"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "front_image",
+          "left_wrist_image",
+          "right_wrist_image",
+          "joints",
+          "sample_id",
+          "clock_domain",
+          "instruction"
+        ],
+        "properties": {
+          "front_image": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sample_id",
+              "captured_ns",
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "sample_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "captured_ns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            }
+          },
+          "left_wrist_image": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sample_id",
+              "captured_ns",
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "sample_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "captured_ns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            }
+          },
+          "right_wrist_image": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sample_id",
+              "captured_ns",
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "sample_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "captured_ns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            }
+          },
+          "joints": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sample_id",
+              "captured_ns",
+              "positions"
+            ],
+            "properties": {
+              "sample_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "captured_ns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "positions": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 6,
+                "maxItems": 6
+              }
+            }
+          },
+          "sample_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clock_domain": {
+            "type": "string",
+            "enum": [
+              "local.monotonic"
+            ]
+          },
+          "instruction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sampler": {
+            "type": "object"
+          }
+        }
+      },
+      "resultChannels": [
+        {
+          "name": "command",
+          "type": "object"
+        },
+        {
+          "name": "runtime",
+          "type": "object"
+        },
+        {
+          "name": "request_id",
+          "type": "string"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "data_dir",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "weights",
+          "type": "string",
+          "default": "mock-grasp-v1"
+        },
+        {
+          "name": "max_age_ms",
+          "type": "int",
+          "default": 5000
+        },
+        {
+          "name": "max_skew_ms",
+          "type": "int",
+          "default": 100
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "examples/vla_task/primitives/R2R_Example_VLA.py",
+      "sourceHash": "f598e8cae0be3a8328506d6ca60143d4e6b7ea18cfe2bb3d31ff0c0f9f77a4ae",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Blob.CrossNodeConsumer",
+      "version": "0.1.0",
+      "summary": "跨节点Blob消费者：接收并验证来自其他节点的blob数据",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "input_port",
+          "type": "string",
+          "default": "weights",
+          "summary": "本消费者的输入端口名（经路由表翻译成上游输出端口）"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "weights",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "rpc",
+          "required": false,
+          "summary": "来自上游 producer 的跨节点 blob"
+        }
+      ],
+      "outputs": [],
+      "source": "primitives/python/R2R_Blob_CrossNodeConsumer.py",
+      "sourceHash": "9afa81e2cd704b8aa39082de19c4abd738d8d422cf7fbddba1b7cb0e659b4114",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Blob.CrossNodeProducer",
+      "version": "0.1.0",
+      "summary": "跨节点Blob生产者：生成大块数据并标记来源节点",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "count",
+          "type": "integer",
+          "default": 10,
+          "summary": "生成数据项数量"
+        },
+        {
+          "name": "size_kb",
+          "type": "integer",
+          "default": 64,
+          "summary": "Blob大小（KB）"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "blob_data",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "rpc",
+          "required": false,
+          "summary": "产出的跨节点 blob，绑定到 blob_data 端口"
+        }
+      ],
+      "source": "primitives/python/R2R_Blob_CrossNodeProducer.py",
+      "sourceHash": "854087fdace1a9de2dbe106f0b0582bfe5db4f7f479cd840a53c9f51d030cf1f",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Core.ConversationalArbiter",
+      "version": "0.1.0",
+      "summary": "根据任务契约仲裁，支持在原语内部监测相机条件",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": true,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "model",
+          "type": "object",
+          "summary": "任务内模型连接、预算和多模态配置"
+        },
+        {
+          "name": "profile",
+          "type": "string",
+          "summary": "兼容已有的部署端模型配置名称"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Core_ConversationalArbiter.py",
+      "sourceHash": "48372dd6624bea7a58e433363eb48b52da7b17c6b137988fa745e5584a3cf0c5",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Core.OperationPipeline",
+      "version": "0.1.0",
+      "summary": "Resident operation coordinator: READY, action result, optional verifier, downstream; no target-specific schema",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "record_business",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "steps",
+          "type": "array",
+          "required": true
+        },
+        {
+          "name": "ready_timeout_ms",
+          "type": "int",
+          "default": 30000
+        },
+        {
+          "name": "operation_timeout_ms",
+          "type": "int",
+          "default": 30000
+        }
+      ],
+      "inputs": [
+        {
+          "name": "requests",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "results",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": true
+        }
+      ],
+      "source": "primitives/python/R2R_Core_OperationPipeline.py",
+      "sourceHash": "f15047e78f53a1e08ba863c47de927ddce6c2cbb0143834bb410dd969848e7d6",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Data.Consumer",
+      "version": "0.1.0",
+      "summary": "数据消费者",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "output_file",
+          "type": "string",
+          "default": "/tmp/r2r_consumer_output.json",
+          "summary": "输出文件路径"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "summary": "接收的数据流",
+          "type": "std_msgs/msg/String",
+          "required": true
+        }
+      ],
+      "outputs": [],
+      "source": "primitives/python/R2R_Data_Consumer.py",
+      "sourceHash": "43f95ba1d0c6fe154a484aff3cf18ac3efbd42e0973e7381a95c0190e3c29bc2",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Data.Producer",
+      "version": "0.1.0",
+      "summary": "数据生产者",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "count",
+          "type": "int",
+          "default": 5,
+          "summary": "生成数据的数量"
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "default": "data",
+          "summary": "数据前缀"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "default": 10.0,
+          "summary": "持续发送时长（秒）"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "data",
+          "summary": "生成的数据流",
+          "type": "std_msgs/msg/String",
+          "required": false
+        }
+      ],
+      "source": "primitives/python/R2R_Data_Producer.py",
+      "sourceHash": "4288293b8deca80c26088707cfba19ce73d0bfaaac377ee7ab160de582487230",
+      "simulation": false
+    },
+    {
+      "id": "R2R.FC.Camera.Capture",
+      "version": "0.1.0",
+      "summary": "SIMULATION ONLY: R2R.FC.Camera.Capture; real device/model adapter not implemented",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "rig_id",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "head",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "left_wrist",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "right_wrist",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": true
+        }
+      ],
+      "source": "primitives/python/R2R_FC_Camera_Capture.py",
+      "sourceHash": "1eaf7ed9c356351fa8dfe616e7f451e66783439cb44e7b35e47c1781d30b5e1b",
+      "simulation": true
+    },
+    {
+      "id": "R2R.FC.Goal.WebSocket",
+      "version": "0.1.0",
+      "summary": "Receive one authenticated user goal, freeze and repeatedly publish it as Stream",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "endpoint_profile",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "receive_timeout_ms",
+          "type": "int",
+          "default": 120000
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "goal",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream"
+        }
+      ],
+      "source": "primitives/python/R2R_FC_Goal_WebSocket.py",
+      "sourceHash": "a7ad1f26f9ffa6e004d83c2bfdfe4f4c651e07c94eb827e7ea9678118c620304",
+      "simulation": false
+    },
+    {
+      "id": "R2R.FC.Joint.Control",
+      "version": "0.1.0",
+      "summary": "SIMULATION ONLY: R2R.FC.Joint.Control; real device/model adapter not implemented",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "control_mode",
+          "type": "string",
+          "default": "pose",
+          "enum": [
+            "pose",
+            "stream"
+          ]
+        },
+        {
+          "name": "pose",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "wait_for_goal",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "goal_timeout_ms",
+          "type": "int",
+          "default": 5000
+        }
+      ],
+      "inputs": [
+        {
+          "name": "grasp_commands",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": false
+        },
+        {
+          "name": "pack_commands",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": false
+        },
+        {
+          "name": "joints",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "goal",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "feedback",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream"
+        }
+      ],
+      "source": "primitives/python/R2R_FC_Joint_Control.py",
+      "sourceHash": "3a453c58f5753efff63827ec15d30e660ffee44911c0e9fec82ce8de93d168fe",
+      "simulation": true
+    },
+    {
+      "id": "R2R.FC.Joint.Read",
+      "version": "0.1.0",
+      "summary": "SIMULATION ONLY: R2R.FC.Joint.Read; real device/model adapter not implemented",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "robot_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "rate_hz",
+          "type": "int",
+          "default": 50
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "state",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": true
+        }
+      ],
+      "source": "primitives/python/R2R_FC_Joint_Read.py",
+      "sourceHash": "22115603dab27a8f951f5f2afe8fc72095cfe2a960bf6e11a62b6bbe4d4c4ddf",
+      "simulation": true
+    },
+    {
+      "id": "R2R.FC.Navigation.MoveTo",
+      "version": "0.1.0",
+      "summary": "SIMULATION ONLY: R2R.FC.Navigation.MoveTo; real device/model adapter not implemented",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "target",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "goal_mode",
+          "type": "string",
+          "default": "static"
+        },
+        {
+          "name": "goal_timeout_ms",
+          "type": "int",
+          "default": 5000
+        }
+      ],
+      "inputs": [
+        {
+          "name": "joints",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "goal",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": false
+        }
+      ],
+      "outputs": [],
+      "source": "primitives/python/R2R_FC_Navigation_MoveTo.py",
+      "sourceHash": "777dce5e7fb7252db3b5773aa36dd9376e7e8f25595719aa24aaecab41d75566",
+      "simulation": true
+    },
+    {
+      "id": "R2R.FC.VLA.Grasp",
+      "version": "0.1.0",
+      "summary": "SIMULATION ONLY: R2R.FC.VLA.Grasp; outputs command Stream, waits for joint feedback; no real model/device adapter",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "execution_mode",
+          "type": "string",
+          "default": "joint_stream",
+          "enum": [
+            "joint_stream",
+            "legacy_direct"
+          ]
+        },
+        {
+          "name": "controller_id",
+          "type": "string",
+          "default": "joint_controller"
+        },
+        {
+          "name": "control_timeout_ms",
+          "type": "int",
+          "default": 5000
+        },
+        {
+          "name": "goal_mode",
+          "type": "string",
+          "default": "stream"
+        },
+        {
+          "name": "goal_timeout_ms",
+          "type": "int",
+          "default": 5000
+        }
+      ],
+      "inputs": [
+        {
+          "name": "feedback",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": false
+        },
+        {
+          "name": "head",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "left_wrist",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "right_wrist",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "joints",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "goal",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "commands",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream"
+        }
+      ],
+      "source": "primitives/python/R2R_FC_VLA_Grasp.py",
+      "sourceHash": "81073c33af22f6b658d3250ca940e9ac6a187ef9baf3e2800fc7b939777d4829",
+      "simulation": true
+    },
+    {
+      "id": "R2R.FC.VLA.Pack",
+      "version": "0.1.0",
+      "summary": "SIMULATION ONLY: R2R.FC.VLA.Pack; outputs command Stream, waits for joint feedback; no real model/device adapter",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "execution_mode",
+          "type": "string",
+          "default": "joint_stream",
+          "enum": [
+            "joint_stream",
+            "legacy_direct"
+          ]
+        },
+        {
+          "name": "controller_id",
+          "type": "string",
+          "default": "joint_controller"
+        },
+        {
+          "name": "control_timeout_ms",
+          "type": "int",
+          "default": 5000
+        },
+        {
+          "name": "goal_mode",
+          "type": "string",
+          "default": "stream"
+        },
+        {
+          "name": "goal_timeout_ms",
+          "type": "int",
+          "default": 5000
+        }
+      ],
+      "inputs": [
+        {
+          "name": "feedback",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": false
+        },
+        {
+          "name": "head",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "left_wrist",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "right_wrist",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "joints",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "goal",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "commands",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream"
+        }
+      ],
+      "source": "primitives/python/R2R_FC_VLA_Pack.py",
+      "sourceHash": "15cc68748a1d692ea873646bb34597df45ab3872c9e9dbf0fb2ee49cf91802a0",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Math.Add",
+      "version": "0.1.0",
+      "summary": "加法运算",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [
+        {
+          "name": "sum",
+          "type": "float"
+        }
+      ],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "a",
+          "type": "float",
+          "default": 0.0,
+          "summary": "加数a"
+        },
+        {
+          "name": "b",
+          "type": "float",
+          "default": 0.0,
+          "summary": "加数b"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "input_a",
+          "summary": "可选的流式输入a",
+          "type": "std_msgs/msg/Float64",
+          "required": false
+        },
+        {
+          "name": "input_b",
+          "summary": "可选的流式输入b",
+          "type": "std_msgs/msg/Float64",
+          "required": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "summary": "计算结果",
+          "type": "std_msgs/msg/Float64",
+          "required": false
+        }
+      ],
+      "source": "primitives/python/R2R_Math_Add.py",
+      "sourceHash": "8f9681d3685835c2f9f37832305adb26c1c1e8c16d08a36a9463df5938198050",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Perception.CameraObservation",
+      "version": "0.1.0",
+      "summary": "订阅相机画面流，按需固定最新有效帧供仲裁取证",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "snapshot"
+            ]
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "image_root",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "camera_id",
+          "type": "string",
+          "default": "camera"
+        },
+        {
+          "name": "message_type",
+          "type": "string",
+          "default": "sensor_msgs/msg/CompressedImage",
+          "enum": [
+            "sensor_msgs/msg/CompressedImage",
+            "sensor_msgs/msg/Image"
+          ]
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "summary": "已有相机流的主题，缺省按任务会话和camera_id匹配"
+        },
+        {
+          "name": "max_age_ms",
+          "type": "int",
+          "default": 2000
+        },
+        {
+          "name": "wait_timeout_ms",
+          "type": "int",
+          "default": 3000
+        },
+        {
+          "name": "retention_ms",
+          "type": "int",
+          "default": 120000
+        },
+        {
+          "name": "max_files",
+          "type": "int",
+          "default": 128
+        },
+        {
+          "name": "max_bytes",
+          "type": "int",
+          "default": 134217728
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Perception_CameraObservation.py",
+      "sourceHash": "b042ef73d5ec188e5023ccbd5d9a1461c8f614553a97d0c69679d599b8055c89",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Perception.CameraSnapshot",
+      "version": "0.1.0",
+      "summary": "按需提供本机相机快照，返回图像引用、采集时间和分辨率",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "snapshot"
+            ]
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "image_root",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "camera_id",
+          "type": "string",
+          "default": "camera"
+        },
+        {
+          "name": "device",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "fps",
+          "type": "int",
+          "default": 5
+        },
+        {
+          "name": "max_age_ms",
+          "type": "int",
+          "default": 2000
+        },
+        {
+          "name": "wait_timeout_ms",
+          "type": "int",
+          "default": 3000
+        },
+        {
+          "name": "max_width",
+          "type": "int",
+          "default": 1280
+        },
+        {
+          "name": "jpeg_quality",
+          "type": "int",
+          "default": 85
+        },
+        {
+          "name": "retention_ms",
+          "type": "int",
+          "default": 120000
+        },
+        {
+          "name": "max_files",
+          "type": "int",
+          "default": 128
+        },
+        {
+          "name": "max_bytes",
+          "type": "int",
+          "default": 134217728
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Perception_CameraSnapshot.py",
+      "sourceHash": "60a22fb2f581311933f3da4b7b2784cafdbbacc121a6683119d8dabf2d112ee8",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Perception.CameraStream",
+      "version": "0.1.0",
+      "summary": "持续发布带来源、时间戳和帧编号的压缩相机画面",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "camera_id",
+          "type": "string",
+          "default": "camera"
+        },
+        {
+          "name": "frame_id",
+          "type": "string",
+          "default": "",
+          "summary": "图像光学坐标系，缺省为camera_id_optical"
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "summary": "可选的固定共享画面主题，缺省按任务会话隔离"
+        },
+        {
+          "name": "device",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "fps",
+          "type": "int",
+          "default": 5
+        },
+        {
+          "name": "max_age_ms",
+          "type": "int",
+          "default": 2000
+        },
+        {
+          "name": "wait_timeout_ms",
+          "type": "int",
+          "default": 3000
+        },
+        {
+          "name": "max_width",
+          "type": "int",
+          "default": 1280
+        },
+        {
+          "name": "jpeg_quality",
+          "type": "int",
+          "default": 85
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Perception_CameraStream.py",
+      "sourceHash": "f4e058cbc55ca3f43ae5860efe73fb62907968a20b6434a5498c43f9311c1624",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Perception.PresenceEvents",
+      "version": "0.1.0",
+      "summary": "读取标准检测结果，在稳定出现或离场时发送任务事件",
+      "operationProtocol": null,
+      "supportsService": true,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "requestSchema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "additionalProperties": false
+      },
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "topic",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "message_type",
+          "type": "string",
+          "default": "r2r_msgs/msg/Detections2D",
+          "enum": [
+            "r2r_msgs/msg/Detections2D",
+            "std_msgs/msg/Bool"
+          ]
+        },
+        {
+          "name": "arrival_source",
+          "type": "string",
+          "default": "visitor_arrived"
+        },
+        {
+          "name": "departure_source",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "person"
+        },
+        {
+          "name": "confidence",
+          "type": "float",
+          "default": 0.7
+        },
+        {
+          "name": "stable_ms",
+          "type": "int",
+          "default": 500
+        },
+        {
+          "name": "release_ms",
+          "type": "int",
+          "default": 1500
+        },
+        {
+          "name": "cooldown_ms",
+          "type": "int",
+          "default": 30000
+        },
+        {
+          "name": "max_age_ms",
+          "type": "int",
+          "default": 2000
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Perception_PresenceEvents.py",
+      "sourceHash": "41c913b36a05e7034afe940a3b6257c05f6ef7729c249b119fea2939c33f235f",
+      "simulation": false
+    },
+    {
+      "id": "R2R.Test.AgentProbe",
+      "version": "0.1.0",
+      "summary": "Write execution evidence; optionally fail or delay for agent integration tests",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "evidence_dir",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "fail",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "delay_s",
+          "type": "float",
+          "default": 0.0
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_AgentProbe.py",
+      "sourceHash": "a1ed69a52df31c4296eccaec762a3eeb0b1d440690a304a13a66bc15a3d11bbb",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.BlobPortConsumer",
+      "version": "0.1.0",
+      "summary": "按 source_port 取 blob 并落盘（阶段2验证）",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "marker_file",
+          "type": "string",
+          "default": "/tmp/r2r_blob_port_consumer.json",
+          "summary": "结果落盘路径"
+        },
+        {
+          "name": "expect_port",
+          "type": "string",
+          "default": "model",
+          "summary": "按此 source_port 取 blob"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "weights",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "rpc",
+          "required": false,
+          "summary": "上游产出的 blob"
+        }
+      ],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_BlobPortConsumer.py",
+      "sourceHash": "3013005ba9c30b906e27d9569958f97df391f0fa7b55514fa5e84079f8b584f9",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.BlobPortConsumer3",
+      "version": "0.1.0",
+      "summary": "用自己的输入端口名取 blob（阶段3验证，端口翻译）",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "marker_file",
+          "type": "string",
+          "default": "/tmp/r2r_blob_port3.json",
+          "summary": "结果落盘路径"
+        },
+        {
+          "name": "input_port",
+          "type": "string",
+          "default": "weights",
+          "summary": "本原语的输入端口名（用它取 blob）"
+        },
+        {
+          "name": "expect_source_port",
+          "type": "string",
+          "default": "config",
+          "summary": "翻译后应命中的上游 source_port（判据）"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "weights",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "rpc",
+          "required": false,
+          "summary": "输入端口，经路由表映射到上游某输出端口"
+        }
+      ],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_BlobPortConsumer3.py",
+      "sourceHash": "99f1d6fc0d65545efc86c297ed820c29f8ac33f8346e48a7510afcbc38148d87",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.BlobPortProducer",
+      "version": "0.1.0",
+      "summary": "产出带 source_port 的测试 blob（阶段1验证）",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "port",
+          "type": "string",
+          "default": "model",
+          "summary": "产出 blob 绑定的输出端口名"
+        },
+        {
+          "name": "size",
+          "type": "int",
+          "default": 64,
+          "summary": "blob 字节数"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "rpc",
+          "required": false,
+          "summary": "带 source_port 的产出 blob"
+        }
+      ],
+      "source": "primitives/python/R2R_Test_BlobPortProducer.py",
+      "sourceHash": "2446d724e75d8b5e44cc7daf79448bed2313f93121f854cf2899d0cca4d3650c",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.BlobPortProducer2",
+      "version": "0.1.0",
+      "summary": "产出带 source_port 的第二个测试 blob（阶段2多上游验证）",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "port",
+          "type": "string",
+          "default": "config",
+          "summary": "产出 blob 绑定的输出端口名"
+        },
+        {
+          "name": "size",
+          "type": "int",
+          "default": 128,
+          "summary": "blob 字节数"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "config",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "rpc",
+          "required": false,
+          "summary": "带 source_port 的产出 blob"
+        }
+      ],
+      "source": "primitives/python/R2R_Test_BlobPortProducer2.py",
+      "sourceHash": "d4587b0180b7c2e4f4f72dee3ba4f73304de0cfac6f5b046cf6abe604b6d5a0a",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.CameraStream",
+      "version": "0.1.0",
+      "summary": "Continuous deterministic camera frames, shared by VLA and milestone",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "evidence_dir",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "fault",
+          "type": "string",
+          "default": "none"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "frames",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream"
+        }
+      ],
+      "source": "primitives/python/R2R_Test_CameraStream.py",
+      "sourceHash": "ded1e8b4b4836825be420624a4c8b91484619ef34f6a5b4049702dc57811c0ee",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.ComponentInitializer",
+      "version": "0.1.0",
+      "summary": "组件初始化器 - 模拟组件初始化过程",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [
+        {
+          "name": "done",
+          "summary": "组件初始化完成信号"
+        }
+      ],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "component_name",
+          "summary": "组件名称",
+          "type": "string",
+          "default": "Unknown Component"
+        },
+        {
+          "name": "init_duration",
+          "summary": "初始化耗时（秒）",
+          "type": "number",
+          "default": 1.0
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_ComponentInitializer.py",
+      "sourceHash": "c4726264d0850f67ae095decd619e488a41f91f7f898f16cdb69430330c62088",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.ImageObservation",
+      "version": "0.1.0",
+      "summary": "Produce a deterministic PNG and matching observation metadata",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [
+        {
+          "name": "captured",
+          "summary": "Image and observation are available"
+        }
+      ],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "artifact_dir",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "stage_id",
+          "type": "string",
+          "default": "green_marker"
+        },
+        {
+          "name": "fault",
+          "type": "string",
+          "default": "none"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "frame",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "rpc",
+          "required": true
+        },
+        {
+          "name": "capture",
+          "type": "r2r_msgs/msg/Json",
+          "method": "rpc",
+          "required": true
+        }
+      ],
+      "source": "primitives/python/R2R_Test_ImageObservation.py",
+      "sourceHash": "70c9a07eaaf371c310fbc9a75d9de8c031ce51f0bf6b2a086ca2a07c6d4582cf",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.LifecycleTest",
+      "version": "0.1.0",
+      "summary": "测试原语生命周期管理",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "value",
+          "type": "int",
+          "default": 0,
+          "summary": "测试值"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "std_msgs/msg/Int64",
+          "summary": "计算结果"
+        }
+      ],
+      "source": "primitives/python/R2R_Test_LifecycleTest.py",
+      "sourceHash": "0302968f5ee6c5d6bde44af2b3d89845d7a4098aa82c4598e7ae419af8f2d745",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.ManualResidentAction",
+      "version": "0.1.0",
+      "summary": "TEST ONLY: primitive-owned execute/while with explicit READY, receive and completion",
+      "operationProtocol": "r2r.operation.v1",
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "evidence_dir",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "load_ms",
+          "type": "int",
+          "default": 500
+        },
+        {
+          "name": "init_fail",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_ManualResidentAction.py",
+      "sourceHash": "adae9553d818bf1ed52c9b83f05a1bec91c551647937e46de47691ca65403ccf",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.Marker",
+      "version": "0.1.0",
+      "summary": "写入执行标记文件",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "marker_file",
+          "type": "string",
+          "default": "/tmp/r2r_marker.json",
+          "summary": "标记文件路径"
+        },
+        {
+          "name": "marker_content",
+          "type": "string",
+          "default": "executed",
+          "summary": "标记内容"
+        },
+        {
+          "name": "sleep",
+          "type": "float",
+          "default": 0.0,
+          "summary": "执行前延迟（秒）"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_Marker.py",
+      "sourceHash": "c1d852c720e6a6eef81e95e39b38793dbb11a8ebbe34a4f10abfa3ad2eafd157",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.MilestoneSink",
+      "version": "0.1.0",
+      "summary": "Write proof that the selected milestone signal and its result blob reached the consumer",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "marker_file",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "expected_verdict",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "inputs": [
+        {
+          "name": "report",
+          "type": "r2r_msgs/msg/Json",
+          "method": "rpc",
+          "required": true
+        }
+      ],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_MilestoneSink.py",
+      "sourceHash": "d69551d005f06c30856653a2caa816dfbbb3408b31e5bd16b5def33056da0edf",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.OperationClient",
+      "version": "0.1.0",
+      "summary": "TEST ONLY: sends generic requests via Stream, checks correlated results",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "evidence_dir",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "case",
+          "type": "string",
+          "default": "action_fail"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "results",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "requests",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": true
+        }
+      ],
+      "source": "primitives/python/R2R_Test_OperationClient.py",
+      "sourceHash": "55e512ed32091d7f331904b741a096d8c24ac4835450c08343b25c27a52dd806",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.OperationDriver",
+      "version": "0.1.0",
+      "summary": "TEST ONLY: two successful resident requests then terminal negative scenario",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "evidence_dir",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "case",
+          "type": "string",
+          "default": "action_fail"
+        },
+        {
+          "name": "observe_results",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_OperationDriver.py",
+      "sourceHash": "48682fb7c35746e018332f93bab9f8e3083ab13705d00ca8b6a870f210e72a86",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.OperationResultObserver",
+      "version": "0.1.0",
+      "summary": "TEST ONLY independent result subscriber with once-per-terminal failure action",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "evidence_dir",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "case",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_OperationResultObserver.py",
+      "sourceHash": "03d4d9b44f7f47c5f607934fa082e6c2e2c73112c46addf7a5424e0d1f22c073",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.ProbeDemo",
+      "version": "0.1.0",
+      "summary": "probe 验证用常驻原语：每秒打一条 logger 心跳，直到取消",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "interval_ms",
+          "type": "int",
+          "default": 1000,
+          "summary": "心跳间隔（毫秒）"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_ProbeDemo.py",
+      "sourceHash": "3e2e332259e5766d6a2848d8322ea371a1f079219a141c479bc7c8fd0527d389",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.ProgressEmitter",
+      "version": "0.1.0",
+      "summary": "发出 __progress__ 系统信号（验证信号名修复）",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "output_file",
+          "type": "string",
+          "default": "/tmp/r2r_progress_emitter.json",
+          "summary": "结果落盘路径"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_ProgressEmitter.py",
+      "sourceHash": "878845c7ef2c930eca698fc4d32dcbe710f7a0dd84da60c7f1c41941d98d8ed2",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.ProgressWaiter",
+      "version": "0.1.0",
+      "summary": "等待 __progress__ 系统信号（验证信号名修复）",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "duration",
+          "type": "float",
+          "default": 5.0,
+          "summary": "轮询时长（秒）"
+        },
+        {
+          "name": "output_file",
+          "type": "string",
+          "default": "/tmp/r2r_progress_waiter.json",
+          "summary": "结果落盘路径"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_ProgressWaiter.py",
+      "sourceHash": "218e69783bef713806484b5e3cbeb8a8d3daf8f350ca27aae51216844b3fa5ac",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.PubSubPublisher",
+      "version": "0.1.0",
+      "summary": "pub/sub 验证用发布者：周期 publish 到自由 topic，直到取消",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "topic",
+          "type": "string",
+          "default": "test/pubsub",
+          "summary": "发布的 topic 名"
+        },
+        {
+          "name": "interval_ms",
+          "type": "int",
+          "default": 500,
+          "summary": "发布间隔（毫秒）"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_PubSubPublisher.py",
+      "sourceHash": "3e707be1d9666b8c585c93a91ee4f774f607421227ce351b64c4935cb0b9472f",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.PubSubSubscriber",
+      "version": "0.1.0",
+      "summary": "pub/sub 验证用订阅者：订阅 topic 并把收到的消息写标记文件，直到取消",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "topic",
+          "type": "string",
+          "default": "test/pubsub",
+          "summary": "订阅的 topic 名"
+        },
+        {
+          "name": "marker_file",
+          "type": "string",
+          "default": "/tmp/r2r_pubsub_received.jsonl",
+          "summary": "收到消息追加写入的标记文件路径"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_PubSubSubscriber.py",
+      "sourceHash": "11cba72d44fd444a1c3da1a93adb8e750510fe5e44f25aa3c8d782dee7a57686",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.Publisher",
+      "version": "0.1.0",
+      "summary": "测试用发布者",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "topic",
+          "type": "string",
+          "default": "test_topic",
+          "summary": "主题名称"
+        },
+        {
+          "name": "rate",
+          "type": "float",
+          "default": 1.0,
+          "summary": "发送频率 (Hz)"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "default": 10.0,
+          "summary": "持续发送时长（秒）"
+        },
+        {
+          "name": "message_prefix",
+          "type": "string",
+          "default": "msg",
+          "summary": "消息前缀"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "0",
+          "summary": "发布的消息流",
+          "type": "std_msgs/msg/String",
+          "required": false
+        }
+      ],
+      "source": "primitives/python/R2R_Test_Publisher.py",
+      "sourceHash": "06c3cc99e7446a94c34ecbd5dbe39e1ac0b66f67086fa503a9bfbb3b2133c828",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.Relay",
+      "version": "0.1.0",
+      "summary": "测试用中继器",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "duration",
+          "type": "float",
+          "default": 10.0,
+          "summary": "中继持续时长（秒）"
+        },
+        {
+          "name": "output_file",
+          "type": "string",
+          "default": "/tmp/r2r_relay_output.json",
+          "summary": "输出文件路径"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "0",
+          "summary": "输入消息流",
+          "type": "std_msgs/msg/String",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "0",
+          "summary": "输出消息流",
+          "type": "std_msgs/msg/String",
+          "required": false
+        }
+      ],
+      "source": "primitives/python/R2R_Test_Relay.py",
+      "sourceHash": "be2ea1733714665e1c3eba32164b5f8bd40386acb191d84f319b3fdf8bc6b36b",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.ResidentAction",
+      "version": "0.1.0",
+      "summary": "TEST ONLY: resources initialize once, repeated operations on one Worker",
+      "operationProtocol": "r2r.operation.v1",
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "evidence_dir",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "load_ms",
+          "type": "int",
+          "default": 500
+        },
+        {
+          "name": "init_fail",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_ResidentAction.py",
+      "sourceHash": "52502de03c3f4721fd1110804aa22814e7357189739bba8341ed992b69774221",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.ResidentTicker",
+      "version": "0.1.0",
+      "summary": "常驻计数原语:周期写标记文件,直到取消(验证池容量用)",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "marker_file",
+          "type": "string",
+          "default": "/tmp/r2r_ticker.txt",
+          "summary": "计数写入的标记文件"
+        },
+        {
+          "name": "interval_ms",
+          "type": "int",
+          "default": 300,
+          "summary": "tick 间隔(毫秒)"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_ResidentTicker.py",
+      "sourceHash": "f0a9fd6f8a1a8905d4e34f26dafba597c41ba7fd0235b136d5a7de85cf8a8839",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.ServiceStarter",
+      "version": "0.1.0",
+      "summary": "服务启动器 - 等待所有组件就绪后启动服务",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "service_name",
+          "summary": "服务名称",
+          "type": "string",
+          "default": "Main Service"
+        },
+        {
+          "name": "startup_duration",
+          "summary": "启动耗时（秒）",
+          "type": "number",
+          "default": 0.5
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_ServiceStarter.py",
+      "sourceHash": "15cd6a978a92eba3d2afd32fb640685b06e83f64d9bfe47d18f6beb8125d8d25",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.SignalConsumer",
+      "version": "0.1.0",
+      "summary": "信号消费者 - 等待并接收测试信号",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [
+        {
+          "name": "done",
+          "summary": "完成信号"
+        }
+      ],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "signal_name",
+          "type": "string",
+          "default": "test_signal",
+          "summary": "信号名称"
+        },
+        {
+          "name": "expected_count",
+          "type": "int",
+          "default": 1,
+          "summary": "期望接收的信号数量"
+        },
+        {
+          "name": "timeout_ms",
+          "type": "int",
+          "default": 5000,
+          "summary": "等待超时（毫秒）"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_SignalConsumer.py",
+      "sourceHash": "527d0cd70c05a2570c2df45aa97c5b6a550e71dad8a86cb480d317f8d5a18626",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.SignalProducer",
+      "version": "0.1.0",
+      "summary": "信号生产者 - 发出测试信号",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [
+        {
+          "name": "done",
+          "summary": "任务完成信号"
+        },
+        {
+          "name": "task_ready",
+          "summary": "任务就绪信号"
+        }
+      ],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "signal_name",
+          "type": "string",
+          "default": "test_signal",
+          "summary": "信号名称"
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "default": 1,
+          "summary": "发出信号的数量"
+        },
+        {
+          "name": "delay_ms",
+          "type": "int",
+          "default": 100,
+          "summary": "信号间延迟（毫秒）"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_SignalProducer.py",
+      "sourceHash": "44f671b7c1abceb2144d5dd54655be385a01e2775e458b110d6f91851e1af59d",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.StreamAction",
+      "version": "0.1.0",
+      "summary": "Consume camera stream or write a downstream marker; no hardware action",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "evidence_dir",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "action"
+        },
+        {
+          "name": "duration_ms",
+          "type": "int",
+          "default": 500
+        },
+        {
+          "name": "fail",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "inputs": [
+        {
+          "name": "image",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": false
+        }
+      ],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_StreamAction.py",
+      "sourceHash": "951d11823b76d222c3bb607bbc90ec33a8263bb07321267eef169dbdb1457963",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.StreamProbe",
+      "version": "0.1.0",
+      "summary": "流传输方式探测器",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "mode",
+          "type": "string",
+          "default": "consume",
+          "summary": "模式: produce 或 consume"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "default": 6.0,
+          "summary": "运行时长（秒）"
+        },
+        {
+          "name": "rate",
+          "type": "float",
+          "default": 5.0,
+          "summary": "produce 模式的发送频率(Hz)"
+        },
+        {
+          "name": "timeout_ms",
+          "type": "int",
+          "default": 200,
+          "summary": "consume 模式的单次读取超时"
+        },
+        {
+          "name": "probe_id",
+          "type": "string",
+          "default": "",
+          "summary": "标识（多个消费者时区分结果文件）"
+        },
+        {
+          "name": "output_file",
+          "type": "string",
+          "default": "",
+          "summary": "结果落盘路径"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "0",
+          "summary": "输入流（consume模式）",
+          "type": "r2r_msgs/msg/Bytes",
+          "required": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "0",
+          "summary": "输出流（produce模式）",
+          "type": "r2r_msgs/msg/Bytes",
+          "required": false
+        }
+      ],
+      "source": "primitives/python/R2R_Test_StreamProbe.py",
+      "sourceHash": "f18230dfcb826a6f8dd772e388d442d1d9bffef2a1a1a5f95675f0903ccbd6f8",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.StreamPublisher",
+      "version": null,
+      "summary": "接口含动态表达式，离线快照未解析",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": false,
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_StreamPublisher.py",
+      "sourceHash": "5ad84f1da14a3c205c2a7c56191f2483290b356a5dbd878308b9e77975d5fd28",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.StreamSubscriber",
+      "version": null,
+      "summary": "接口含动态表达式，离线快照未解析",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": false,
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_StreamSubscriber.py",
+      "sourceHash": "f7f5110cd783eab131489673fdcd3fc390747d5234780a4e875b22a99cdc7c16",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.Subscriber",
+      "version": "0.1.0",
+      "summary": "测试用订阅者",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "subscriber_id",
+          "type": "string",
+          "default": "sub",
+          "summary": "订阅者ID"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "default": 10.0,
+          "summary": "接收持续时长（秒）"
+        },
+        {
+          "name": "timeout_ms",
+          "type": "int",
+          "default": 100,
+          "summary": "接收超时（毫秒）"
+        },
+        {
+          "name": "output_file",
+          "type": "string",
+          "default": "/tmp/r2r_subscriber_output.json",
+          "summary": "输出文件路径"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "0",
+          "summary": "接收的消息流",
+          "type": "std_msgs/msg/String",
+          "required": true
+        }
+      ],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_Subscriber.py",
+      "sourceHash": "7a062af5979722b7585fe1682f39193c622a3d497b85baa40064aee28ce6fba7",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.TypedConsumer",
+      "version": "0.1.0",
+      "summary": "带数据格式声明的消费者（校验测试）",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "port_type",
+          "type": "string",
+          "default": "Image",
+          "summary": "输入端口声明的类型（仅用于连接兼容，读取端不校验）"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "default": 5.0,
+          "summary": "接收时长（秒）"
+        },
+        {
+          "name": "timeout_ms",
+          "type": "int",
+          "default": 200,
+          "summary": "单次读取超时（毫秒）"
+        },
+        {
+          "name": "output_file",
+          "type": "string",
+          "default": "/tmp/r2r_typed_consumer.json",
+          "summary": "结果落盘路径"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "0",
+          "summary": "输入流",
+          "type": "sensor_msgs/msg/Image",
+          "required": true
+        }
+      ],
+      "outputs": [],
+      "source": "primitives/python/R2R_Test_TypedConsumer.py",
+      "sourceHash": "a16445d2ec0f412101b0cad59a1288df2e07ab4e9cbf2003e7b58d73f908836c",
+      "simulation": true
+    },
+    {
+      "id": "R2R.Test.TypedProducer",
+      "version": "0.1.0",
+      "summary": "带数据格式声明的生产者（校验测试）",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "payload_mode",
+          "type": "string",
+          "default": "valid",
+          "summary": "valid=合法Image / invalid=错字段dict / custom=任意字节"
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "default": 5,
+          "summary": "发送条数"
+        },
+        {
+          "name": "output_file",
+          "type": "string",
+          "default": "/tmp/r2r_typed_producer.json",
+          "summary": "结果落盘路径"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "0",
+          "summary": "图像流（sensor_msgs/Image，CDR）",
+          "type": "sensor_msgs/msg/Image",
+          "required": false
+        }
+      ],
+      "source": "primitives/python/R2R_Test_TypedProducer.py",
+      "sourceHash": "c5aa8eb29626a1cf274c4d18488eddf1ef2ac145454e2be16cbc1123cba84105",
+      "simulation": true
+    },
+    {
+      "id": "R2R.VLM.Milestone",
+      "version": "0.1.0",
+      "summary": "Internal step gate: consume existing camera stream and evaluate via external VLM",
+      "operationProtocol": null,
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "logical_step_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "milestone",
+          "type": "object",
+          "required": true
+        }
+      ],
+      "inputs": [
+        {
+          "name": "image",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": true
+        },
+        {
+          "name": "goal",
+          "type": "r2r_msgs/msg/Json",
+          "method": "stream",
+          "required": false
+        }
+      ],
+      "outputs": [],
+      "source": "primitives/python/R2R_VLM_Milestone.py",
+      "sourceHash": "7418fde67525f2348bade3ace5733ab4fdd7cf8bbc4b9db4b095d27ef31dd95b",
+      "simulation": false
+    },
+    {
+      "id": "R2R.VLM.ResidentMilestone",
+      "version": "0.1.0",
+      "summary": "Resident operation verifier: READY after config initialization, result per operation",
+      "operationProtocol": "r2r.operation.v1",
+      "supportsService": false,
+      "supportsArbitration": false,
+      "serviceRequestHints": [],
+      "resultChannels": [],
+      "emits": [],
+      "sourceForm": "single-file",
+      "declared": true,
+      "args": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "milestone",
+          "type": "object",
+          "required": true
+        }
+      ],
+      "inputs": [
+        {
+          "name": "image",
+          "type": "r2r_msgs/msg/Bytes",
+          "method": "stream",
+          "required": true
+        }
+      ],
+      "outputs": [],
+      "source": "primitives/python/R2R_VLM_ResidentMilestone.py",
+      "sourceHash": "93fe80ccab0140df575fd9d34c3c3b980b017f69e32f748acdf338e918cc7c81",
+      "simulation": false
+    }
+  ]
+}

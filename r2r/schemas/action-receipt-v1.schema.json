@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "r2r.action.receipt.v1"
+    },
+    "invocation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED",
+        "RUNNING",
+        "UNKNOWN"
+      ]
+    },
+    "output": {},
+    "stopped": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "invocation_id",
+    "status",
+    "stopped",
+    "output"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "COMPLETED",
+              "FAILED",
+              "CANCELLED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "stopped": {
+            "const": true
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "stopped": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

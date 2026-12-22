@@ -1,0 +1,106 @@
+schema_version: r2r.workflow.v1
+id: reception
+input_schema:
+  type: object
+  properties:
+    visitor:
+      type: string
+    mock_drink:
+      type: string
+      enum:
+      - coffee
+      - beverage
+      - none
+      - unclear
+  required:
+  - visitor
+  - mock_drink
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    visitor:
+      type: string
+    drink:
+      type: string
+      enum:
+      - coffee
+      - beverage
+      - none
+      - unclear
+  required:
+  - visitor
+  - drink
+  additionalProperties: false
+steps:
+- id: to_door
+  type: call
+  capability: navigate
+  inputs:
+    place: entrance
+- id: open_door
+  type: call
+  capability: press_door
+  inputs:
+    visitor: &id001
+      $ref: input.visitor
+- id: purpose
+  type: call
+  capability: ask_purpose
+  inputs:
+    visitor: *id001
+- id: to_reception
+  type: call
+  capability: navigate
+  inputs:
+    place: reception
+- id: drink
+  type: call
+  capability: ask_drink
+  inputs:
+    visitor: *id001
+    scenario_choice:
+      $ref: input.mock_drink
+- id: choose_drink
+  type: switch
+  value:
+    $ref: steps.drink.choice
+  cases:
+  - equals: coffee
+    steps:
+    - id: coffee
+      type: subflow
+      workflow: coffee_service
+      inputs:
+        visitor: *id001
+  - equals: beverage
+    steps:
+    - id: beverage
+      type: subflow
+      workflow: beverage_service
+      inputs:
+        visitor: *id001
+  - equals: none
+    steps: []
+  default:
+  - id: clarify_drink
+    type: call
+    capability: clarify
+    inputs:
+      visitor: *id001
+- id: showroom
+  type: call
+  capability: tour
+  inputs:
+    visitor: *id001
+    purpose:
+      $ref: steps.purpose.purpose
+- id: return
+  type: call
+  capability: navigate
+  inputs:
+    place: reception
+outputs:
+  visitor: *id001
+  drink:
+    $ref: steps.drink.choice

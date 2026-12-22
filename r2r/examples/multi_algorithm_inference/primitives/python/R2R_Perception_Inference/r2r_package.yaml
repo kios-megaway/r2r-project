@@ -1,0 +1,9 @@
+id: R2R.Perception.Inference
+version: 0.1.0
+author: R2R Example
+summary: Resident multi-algorithm simulated inference service
+assets:
+  - assets/vibration_mock_weights.json
+  - assets/temperature_mock_weights.json
+  - assets/pressure_mock_weights.json
+dependencies: []

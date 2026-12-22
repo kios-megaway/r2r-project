@@ -1,0 +1,28 @@
+# Stage 1 blob source_port authentication: contains self-daemon configuration (single node)
+# The relative path is broken down by this config/ directory.
+node:
+  manifest_path: "blob_port_test_manifest.yaml"
+  log_level: "info"
+
+network:
+  interface_ip: "auto"
+  zenoh:
+    mode: "peer"
+    connect: []
+
+collaboration:
+  bidding_window_ms: 500
+  silent_threshold: 0.1
+
+tasks:
+  config_path: "blob_port_test_tasks.yaml"
+
+time_sync:
+  enabled: false
+
+extensions:
+  python_primitive_dir: "../primitives/python"
+  cpp_primitive_dir: "../primitives/cpp"
+
+daemon:
+  socket_path: "/tmp/r2r_blob_port_test.sock"

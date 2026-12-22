@@ -1,0 +1,55 @@
+# 9 co-location steps (super max = 8) to verify that the upper limit is hunger.
+tasks:
+  - id: "pool_capacity_9"
+    type: "graph"
+    description: "9 个并发常驻步骤,验证超 Worker 池上限饥饿"
+    roles:
+      - id: "w"
+        requirements:
+          type: "Humanoid"
+    steps:
+      - step_id: "t0"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_0.txt", interval_ms: 300 }
+      - step_id: "t1"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_1.txt", interval_ms: 300 }
+      - step_id: "t2"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_2.txt", interval_ms: 300 }
+      - step_id: "t3"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_3.txt", interval_ms: 300 }
+      - step_id: "t4"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_4.txt", interval_ms: 300 }
+      - step_id: "t5"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_5.txt", interval_ms: 300 }
+      - step_id: "t6"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_6.txt", interval_ms: 300 }
+      - step_id: "t7"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_7.txt", interval_ms: 300 }
+      - step_id: "t8"
+        role: "w"
+        action: "R2R.Test.ResidentTicker"
+        background: true
+        params: { marker_file: "/tmp/r2r_cap_8.txt", interval_ms: 300 }

@@ -1,0 +1,137 @@
+uuid: "types_e2e"
+morphology: { type: "Humanoid" }
+robot: { vendor: "Demo", product: "Arm2", name: "arm-a", joints: ["j1", "j2"] }
+capabilities:
+  - id: "R2R.Test.TypedProducer"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Test.TypedConsumer"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Test.Publisher"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Test.Subscriber"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.PulseSource"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.PulseSink"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.TwistPub"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.TwistSub"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.PoseBlobOut"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.PoseBlobIn"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.ChunkOut"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.ChunkIn"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.ImgOut"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.ImgIn"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.PoseJsonOut"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.PoseIn"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.StrIn"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.TensorOut"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }
+  - id: "R2R.Demo.TensorIn"
+    description: "x"
+    implementations:
+      - name: "I"
+        driver: "python"
+        profiles:
+          - { name: "Default", quality: 1.0, params: {}, costs: { energy: 0.0, compute: 0.1, latency: 0.1 } }

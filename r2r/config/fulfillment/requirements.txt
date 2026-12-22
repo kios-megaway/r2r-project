@@ -1,0 +1,5 @@
+# Install into the Python environment actually used by the R2R Worker.
+websockets==12.0
+
+# Safe YAML configuration parsing, in both the client and Worker environments.
+PyYAML>=5.4,<7

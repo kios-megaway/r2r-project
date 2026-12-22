@@ -1,0 +1,1088 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:r2r:arbitration:v2",
+  "title": "R2R conversational arbitration contracts, contexts and responses",
+  "description": "Structural contract, context and response validation for arbitration v2. The compiler and runtime additionally enforce supported schema subsets, identities, content digests, evidence, bindings, version fences and state transitions. Runtime admission may accept a narrower set of lifecycle interactions than this structural schema.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/contract"
+    },
+    {
+      "$ref": "#/$defs/context"
+    },
+    {
+      "$ref": "#/$defs/response"
+    }
+  ],
+  "$defs": {
+    "base": {
+      "type": "object",
+      "properties": {
+        "runtime_instance_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "scope_instance_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "decision_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "conversation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "state_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "conversation_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "availability_revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "runtime_instance_id",
+        "session_id",
+        "scope_instance_id",
+        "decision_id",
+        "conversation_id",
+        "state_version",
+        "conversation_revision",
+        "input_revision",
+        "contract_sha256",
+        "availability_revision",
+        "event_ids"
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "primitive_reference": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "execution": {
+          "type": "object"
+        },
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "uniqueItems": true
+        },
+        "resolved": {
+          "type": "boolean"
+        },
+        "service_id": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "args": {
+          "type": "array"
+        },
+        "inputs": {
+          "type": "array"
+        },
+        "outputs": {
+          "type": "array"
+        },
+        "request_schema": {
+          "type": "object"
+        },
+        "result_channels": {
+          "type": "array"
+        },
+        "dependencies": {
+          "type": "array"
+        },
+        "assets": {
+          "type": "array"
+        },
+        "requirements": {
+          "type": "object"
+        },
+        "requires": {
+          "type": "object"
+        },
+        "target": {}
+      },
+      "required": [
+        "role",
+        "primitive_reference",
+        "contract_sha256",
+        "devices"
+      ],
+      "additionalProperties": false
+    },
+    "intent": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "slots_schema": {
+          "type": "object"
+        },
+        "result_schema": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "transition": {
+          "type": "object"
+        },
+        "resume": {
+          "type": "object"
+        },
+        "allow_new_instance": {
+          "type": "boolean"
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/binding"
+          },
+          "maxItems": 256
+        },
+        "scope_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "slots_schema",
+        "transition",
+        "resume",
+        "allow_new_instance",
+        "bindings"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "r2r.arbitration.contract.v1"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "scope_path": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "intents": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/intent"
+          }
+        },
+        "parent_scope_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "schema_version",
+        "task_id",
+        "scope_path",
+        "contract_sha256",
+        "intents",
+        "parent_scope_path"
+      ],
+      "additionalProperties": false
+    },
+    "availability": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "AVAILABLE",
+            "WAITING",
+            "BLOCKED",
+            "UNKNOWN"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,80}$"
+              },
+              "dependency": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "detail": {
+                "type": "string",
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "code",
+              "dependency"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 64
+        },
+        "age_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_for_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "instances": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "node_id": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "instance_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,80}$"
+              },
+              "generation": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "status": {
+                "enum": [
+                  "AVAILABLE",
+                  "WAITING",
+                  "UNKNOWN"
+                ]
+              }
+            },
+            "required": [
+              "node_id",
+              "instance_id",
+              "generation"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256
+        },
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "reasons",
+        "age_ms",
+        "valid_for_ms",
+        "instances"
+      ],
+      "additionalProperties": false
+    },
+    "turn": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "role": {
+          "enum": [
+            "user",
+            "assistant",
+            "runtime"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 64
+        },
+        "delivery_state": {
+          "enum": [
+            "PENDING",
+            "ACCEPTED",
+            "STARTED",
+            "COMPLETED",
+            "CANCELLED",
+            "FAILED",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "record_id",
+        "role",
+        "text",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "pending": {
+      "type": "object",
+      "properties": {
+        "draft_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "clarification_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "intent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "partial_slots": {
+          "type": "object"
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "uniqueItems": true
+        },
+        "owner": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "arbitration",
+                "activity"
+              ]
+            },
+            "instance_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          "required": [
+            "kind",
+            "instance_id"
+          ],
+          "additionalProperties": false
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 64
+        },
+        "remaining_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "draft_id",
+        "clarification_id",
+        "intent",
+        "partial_slots",
+        "missing_fields",
+        "owner",
+        "evidence_ids",
+        "remaining_ms"
+      ],
+      "additionalProperties": false
+    },
+    "conversation": {
+      "type": "object",
+      "properties": {
+        "participant_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "turns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/turn"
+          },
+          "maxItems": 32
+        },
+        "pending": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/pending"
+            }
+          ]
+        },
+        "summary": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                "covers_through": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,80}$"
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 64
+                },
+                "generator_revision": {
+                  "type": "string",
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "text",
+                "covers_through",
+                "evidence_ids",
+                "generator_revision"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "participant_id",
+        "turns",
+        "pending",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "r2r.arbitration.context.v2"
+        },
+        "base": {
+          "$ref": "#/$defs/base"
+        },
+        "contract": {
+          "$ref": "#/$defs/contract"
+        },
+        "allowed_intents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "uniqueItems": true
+        },
+        "current": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "paused": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "queued": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "active": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "inputs": {
+          "type": "object"
+        },
+        "input_events": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 1,
+          "maxItems": 65
+        },
+        "conversation": {
+          "$ref": "#/$defs/conversation"
+        },
+        "availability": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/availability"
+          }
+        },
+        "budget_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "observations": {
+          "type": "object",
+          "maxProperties": 16,
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "base",
+        "contract",
+        "allowed_intents",
+        "current",
+        "paused",
+        "queued",
+        "conversation",
+        "availability"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "intent"
+            },
+            "intent": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            "slots": {
+              "type": "object"
+            },
+            "new_instance": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "intent"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "update"
+            },
+            "target": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            "slots": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "kind",
+            "slots"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "cancel"
+            },
+            "target": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "unhandled"
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "wait"
+            },
+            "reason": {
+              "enum": [
+                "clarification",
+                "dependency",
+                "stop_confirmation",
+                "no_change"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "observe"
+            },
+            "observation": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          "required": [
+            "kind",
+            "observation"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "interaction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "question"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 2048
+            },
+            "slot_targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,80}$"
+              },
+              "uniqueItems": true
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,80}$"
+              },
+              "uniqueItems": true,
+              "maxItems": 64
+            }
+          },
+          "required": [
+            "kind",
+            "text",
+            "slot_targets",
+            "evidence_ids"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "inform"
+            },
+            "template": {
+              "enum": [
+                "accepted",
+                "waiting",
+                "started",
+                "completed",
+                "stopped",
+                "unavailable",
+                "clarification_expired"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,80}$"
+              },
+              "uniqueItems": true,
+              "maxItems": 64
+            }
+          },
+          "required": [
+            "kind",
+            "template",
+            "evidence_ids"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "answer"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "evidence_ids": {
+              "type": "array",
+              "maxItems": 64,
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "text",
+            "evidence_ids"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "r2r.arbitration.response.v2"
+        },
+        "base": {
+          "$ref": "#/$defs/base"
+        },
+        "decision": {
+          "$ref": "#/$defs/decision"
+        },
+        "draft": {
+          "type": "object",
+          "properties": {
+            "intent": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            "partial_slots": {
+              "type": "object"
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,80}$"
+              },
+              "uniqueItems": true,
+              "maxItems": 64
+            }
+          },
+          "required": [
+            "intent",
+            "partial_slots",
+            "evidence_ids"
+          ],
+          "additionalProperties": false
+        },
+        "interaction": {
+          "$ref": "#/$defs/interaction"
+        }
+      },
+      "required": [
+        "schema_version",
+        "base",
+        "decision"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "properties": {
+                  "kind": {
+                    "const": "wait"
+                  },
+                  "reason": {
+                    "const": "clarification"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "reason"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "required": [
+              "interaction"
+            ],
+            "properties": {
+              "interaction": {
+                "properties": {
+                  "kind": {
+                    "const": "question"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "draft"
+            ]
+          },
+          "then": {
+            "properties": {
+              "decision": {
+                "properties": {
+                  "kind": {
+                    "const": "wait"
+                  },
+                  "reason": {
+                    "const": "clarification"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "reason"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "interaction": {
+                "properties": {
+                  "kind": {
+                    "const": "question"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            },
+            "required": [
+              "interaction"
+            ]
+          },
+          "then": {
+            "properties": {
+              "decision": {
+                "properties": {
+                  "kind": {
+                    "const": "wait"
+                  },
+                  "reason": {
+                    "const": "clarification"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "reason"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "properties": {
+                  "kind": {
+                    "const": "unhandled"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "draft"
+                  ]
+                },
+                {
+                  "required": [
+                    "interaction"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "properties": {
+                  "kind": {
+                    "const": "observe"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "draft"
+                  ]
+                },
+                {
+                  "required": [
+                    "interaction"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$comment": "Runtime and SDK protocol; admission also validates frozen metadata, scope, evidence and execution state."
+}

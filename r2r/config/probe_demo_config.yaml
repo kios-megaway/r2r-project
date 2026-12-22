@@ -1,0 +1,32 @@
+# Probe command end-to-end authentication configuration (source tree).
+# ProbeDemo is a resident primitive in the default python source directory, with default 3.8 workker.
+node:
+  manifest_path: "probe_demo_manifest.yaml"
+  log_level: "info"
+
+network:
+  interface_ip: "127.0.0.1"
+  zenoh:
+    mode: "peer"
+    connect: []
+    listen_port: 7447
+  visualization:
+    port: 30928
+
+collaboration:
+  bidding_window_ms: 500
+  silent_threshold: 0.1
+
+tasks:
+  config_path: "probe_demo_tasks.yaml"
+
+time_sync:
+  enabled: false
+
+extensions:
+  python_primitive_dir: "../primitives/python"
+  cpp_primitive_dir: "../primitives/cpp"
+  worker_pool_size: 2
+
+daemon:
+  socket_path: "/tmp/r2r_probe_demo.sock"

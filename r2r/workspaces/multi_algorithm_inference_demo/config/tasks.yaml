@@ -1,0 +1,153 @@
+tasks:
+- id: multi_algorithm_inference
+  name: 多算法常驻模拟推理
+  type: graph
+  operations:
+    steps:
+    - inference
+    ready_timeout_ms: 15000
+    operation_timeout_ms: 20000
+  steps:
+  - step_id: inference
+    action: R2R.Perception.Inference
+    params:
+      simulation_delay_ms: 30
+      algorithms:
+      - id: vibration
+        description: 机械振动异常评分（模拟）
+        version: 1.0.0-sim
+        input_format: r2r.features.v1
+        output_format: r2r.anomaly.v1
+        weights_asset: assets/vibration_mock_weights.json
+      - id: temperature
+        description: 温度偏离评分（模拟）
+        version: 1.0.0-sim
+        input_format: r2r.features.v1
+        output_format: r2r.anomaly.v1
+        weights_asset: assets/temperature_mock_weights.json
+      - id: pressure
+        description: 压力偏离评分（模拟）
+        version: 1.0.0-sim
+        input_format: r2r.features.v1
+        output_format: r2r.anomaly.v1
+        weights_asset: assets/pressure_mock_weights.json
+- id: yolov8_detection
+  name: YOLOv8 真实 CPU 人员与公交检测
+  type: graph
+  operations:
+    steps:
+    - inference
+    ready_timeout_ms: 30000
+    operation_timeout_ms: 30000
+  steps:
+  - step_id: inference
+    action: R2R.Perception.Inference
+    params:
+      backend: YOLOV8_ONNX
+      algorithms:
+      - id: yolov8_person
+        version: 1.0.0
+        input_format: linconav.image-inline.v1
+        output_format: linconav.detection.v1
+        weights_asset: assets/yolov8n.onnx
+        weights_sha256: bd80d0824e34352205327a99a7571162c01d699f349e2d1e1f523d11656b0551
+        labels: &id001
+        - person
+        - bicycle
+        - car
+        - motorcycle
+        - airplane
+        - bus
+        - train
+        - truck
+        - boat
+        - traffic light
+        - fire hydrant
+        - stop sign
+        - parking meter
+        - bench
+        - bird
+        - cat
+        - dog
+        - horse
+        - sheep
+        - cow
+        - elephant
+        - bear
+        - zebra
+        - giraffe
+        - backpack
+        - umbrella
+        - handbag
+        - tie
+        - suitcase
+        - frisbee
+        - skis
+        - snowboard
+        - sports ball
+        - kite
+        - baseball bat
+        - baseball glove
+        - skateboard
+        - surfboard
+        - tennis racket
+        - bottle
+        - wine glass
+        - cup
+        - fork
+        - knife
+        - spoon
+        - bowl
+        - banana
+        - apple
+        - sandwich
+        - orange
+        - broccoli
+        - carrot
+        - hot dog
+        - pizza
+        - donut
+        - cake
+        - chair
+        - couch
+        - potted plant
+        - bed
+        - dining table
+        - toilet
+        - tv
+        - laptop
+        - mouse
+        - remote
+        - keyboard
+        - cell phone
+        - microwave
+        - oven
+        - toaster
+        - sink
+        - refrigerator
+        - book
+        - clock
+        - vase
+        - scissors
+        - teddy bear
+        - hair drier
+        - toothbrush
+        classes:
+        - 0
+        confidence: 0.25
+        iou: 0.45
+        input_size: 320
+        label: yolov8_person
+      - id: yolov8_bus
+        version: 1.0.0
+        input_format: linconav.image-inline.v1
+        output_format: linconav.detection.v1
+        weights_asset: assets/yolov8n.onnx
+        weights_sha256: bd80d0824e34352205327a99a7571162c01d699f349e2d1e1f523d11656b0551
+        labels: *id001
+        classes:
+        - 5
+        confidence: 0.25
+        iou: 0.45
+        input_size: 320
+        label: yolov8_bus

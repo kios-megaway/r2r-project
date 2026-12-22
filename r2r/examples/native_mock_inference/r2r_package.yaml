@@ -1,0 +1,21 @@
+id: R2R.Example.NativeMockInference
+lang: cpp
+version: 1.0.0
+author: R2R Team
+summary: 带外部动态库、模型缓存、批量检测和取消的 C++ mock 推理
+cost: 0.05
+args:
+  - {name: action, type: string, default: infer, enum: [infer, stats]}
+  - {name: request_id, type: string, default: sample-request}
+  - {name: source, type: string, default: synthetic, enum: [synthetic, blob]}
+  - {name: batch_size, type: int, default: 3}
+  - {name: score_threshold, type: float, default: 0.5}
+  - {name: frame_delay_ms, type: int, default: 20}
+  - {name: return_blob, type: bool, default: false}
+  - {name: inject_failure_at, type: int, default: -1}
+inputs:
+  - {name: frame, type: r2r_msgs/msg/Bytes, method: rpc, required: false}
+outputs:
+  - {name: report, type: r2r_msgs/msg/Bytes, method: rpc}
+waits: []
+emits: []

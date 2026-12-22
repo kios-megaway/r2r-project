@@ -1,0 +1,122 @@
+# History foreach experiment: still use legacy_direct in a visible way, no displacement command stream control.
+# The new single target sample is used as a tool to track the results of the test; it is not recommended as a live machine.
+tasks:
+  - id: fc_foreach_collect
+    type: graph
+    steps:
+      - step_id: goal_input
+        action: R2R.FC.Goal.WebSocket
+        background: true
+        params:
+          endpoint_profile: robot_01_user_goal
+          receive_timeout_ms: 120000
+        outputs:
+          goal: task_goal
+      - step_id: cameras
+        action: R2R.FC.Camera.Capture
+        background: true
+        params:
+          rig_id: robot_01
+        outputs:
+          head: head_frames
+          left_wrist: left_wrist_frames
+          right_wrist: right_wrist_frames
+      - step_id: joints
+        action: R2R.FC.Joint.Read
+        background: true
+        params:
+          robot_id: robot_01
+          rate_hz: 50
+        outputs:
+          state: joint_states
+      - step_id: collect
+        timeout_ms: 120000
+        foreach:
+          from: task_goal
+          steps:
+            - step_id: ready
+              action: R2R.FC.Joint.Control
+              inputs:
+                joints: joint_states
+                goal: task_goal
+              params:
+                pose: transport
+                wait_for_goal: true
+            - step_id: navigate_to_item
+              action: R2R.FC.Navigation.MoveTo
+              waits:
+                start: ready
+              inputs:
+                joints: joint_states
+                goal: task_goal
+              params:
+                goal_mode: stream
+                goal_timeout_ms: 5000
+            - step_id: grasp
+              action: R2R.FC.VLA.Grasp
+              waits:
+                start: navigate_to_item
+              inputs:
+                head: head_frames
+                left_wrist: left_wrist_frames
+                right_wrist: right_wrist_frames
+                joints: joint_states
+                goal: task_goal
+              params:
+                goal_mode: stream
+                goal_timeout_ms: 5000
+                execution_mode: legacy_direct
+              milestone:
+                enabled: true
+                inputs:
+                  image: head_frames
+                context_inputs:
+                  goal: task_goal
+                criteria:
+                  - id: goal_item_held
+                    description: 冻结目标指定的商品位于目标指定的手中，已经离开货架；无法辨别时不判通过
+                on_fail: fail
+                on_uncertain: fail
+                on_error: fail
+            - step_id: pack
+              action: R2R.FC.VLA.Pack
+              waits:
+                start: grasp
+              inputs:
+                head: head_frames
+                left_wrist: left_wrist_frames
+                right_wrist: right_wrist_frames
+                joints: joint_states
+                goal: task_goal
+              params:
+                goal_mode: stream
+                goal_timeout_ms: 5000
+                execution_mode: legacy_direct
+              milestone:
+                enabled: true
+                inputs:
+                  image: head_frames
+                context_inputs:
+                  goal: task_goal
+                criteria:
+                  - id: goal_item_packed
+                    description: 目标商品可见地位于目标箱体的指定区域，持物手已释放并退出；看不清时不判通过
+                on_fail: fail
+                on_uncertain: fail
+                on_error: fail
+            - step_id: retract
+              action: R2R.FC.Joint.Control
+              waits:
+                start: pack
+              inputs:
+                joints: joint_states
+              params:
+                pose: transport
+      - step_id: navigate_handoff
+        action: R2R.FC.Navigation.MoveTo
+        waits:
+          start: collect
+        inputs:
+          joints: joint_states
+        params:
+          target: handoff

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "comprehensive-reception",
+    "title": "综合迎宾 · 仲裁、服务与数据流",
+    "source": "examples/comprehensive_reception/tasks.yaml",
+    "sha256": "a8f4031b305e76b82810f3d23b8d924464452dc181b90b5f01f1827a2976a8c6"
+  },
+  {
+    "id": "schema-arbitration-composed",
+    "title": "服务契约仲裁 · 多步骤饮品服务",
+    "source": "examples/schema_driven_arbitration/tasks.composed.yaml",
+    "sha256": "2292db4e1972fbbd3d8c83d24bbbbf0dbbd605fc425c526f625ed9c1f1dd861a"
+  },
+  {
+    "id": "schema-arbitration",
+    "title": "服务契约仲裁 · 饮品点单",
+    "source": "examples/schema_driven_arbitration/tasks.yaml",
+    "sha256": "e41b38b7a5060cafff8e200a9ae8adef2e9a32633a889e593be6a5c27129368e"
+  },
+  {
+    "id": "reception",
+    "title": "迎宾接待 · 0.7.0 意图仲裁",
+    "source": "examples/reception_arbitration/diagram.yaml",
+    "sha256": "6ce177a7d94026f9b196ad5271d4d57510c82c66d931e39136712fd4728af015"
+  },
+  {
+    "id": "reception-composed",
+    "title": "迎宾接待 · 完整组合服务",
+    "source": "examples/reception_arbitration/composed.yaml",
+    "sha256": "2f0e9ea2701a30eda6b45c52218f0fe899b26758c96621e114ea8a82c6702481"
+  },
+  {
+    "id": "vla",
+    "title": "VLA · 相同原语的两种调用",
+    "source": "examples/vla_task/tasks.yaml",
+    "sha256": "14fb530d5f93a0771926a4763bcc2fc6b1e9e4801f397ef884ac718f667f3073"
+  },
+  {
+    "id": "fulfillment",
+    "title": "前置仓 · 单次目标",
+    "source": "config/fulfillment/tasks.yaml",
+    "sha256": "2534e5209fc638a58b8bd7f80d416b937939adf4a3e261c728985f7ee586d9a4"
+  },
+  {
+    "id": "resident",
+    "title": "常驻操作 · 结果驱动",
+    "source": "config/resident-operations/pipeline-tasks.yaml",
+    "sha256": "e71cf1fd7c67a9a2d91eddd5c35fa47163dfe4388040d9f8efc439b650eb60ed"
+  },
+  {
+    "id": "foreach",
+    "title": "有界 foreach · 实验",
+    "source": "config/fulfillment/foreach-tasks.yaml",
+    "sha256": "79f467a35369b7afb6b5c4587ef7f6afa3b8e07955d9cf8f20a4b9ec34e8a66b"
+  },
+  {
+    "id": "simple",
+    "title": "内置目标 · 简洁操作任务",
+    "source": "config/resident-operations/simple-tasks.yaml",
+    "sha256": "f3744fd19b05cd4f7b15b41add2d6095ae66741f3e5264cf5765225d087c2382"
+  }
+]

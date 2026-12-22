@@ -1,0 +1,14 @@
+id: R2R.Example.CppEcho
+lang: cpp
+version: 1.0.0
+author: R2R Team
+summary: 回显 message 参数
+cost: 0.01
+args:
+  - name: message
+    type: string
+    default: hello
+inputs: []
+outputs: []
+waits: []
+emits: []

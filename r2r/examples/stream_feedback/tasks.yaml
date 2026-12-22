@@ -1,0 +1,12 @@
+tasks:
+  - id: stream_feedback
+    type: graph
+    steps:
+      - step_id: simulator
+        action: R2R.Demo.FeedbackSimulator
+        inputs: {command: policy_commands}
+        outputs: {observation: simulator_observations}
+      - step_id: policy
+        action: R2R.Demo.FeedbackPolicy
+        inputs: {observation: simulator_observations}
+        outputs: {command: policy_commands}

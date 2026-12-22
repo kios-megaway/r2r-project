@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(R2RTransportProbe LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+if(NOT R2R_BUILD OR NOT R2R_SOURCE)
+    message(FATAL_ERROR "Pass -DR2R_BUILD=... -DR2R_SOURCE=...")
+endif()
+add_executable(transport_probe transport_probe.cpp
+    "${R2R_SOURCE}/r2r_core/src/core/worker_zenoh_bridge.cpp"
+    "${R2R_SOURCE}/r2r_core/src/core/shm_ring_buffer.cpp")
+ament_target_dependencies(transport_probe rclcpp std_msgs)
+target_include_directories(transport_probe PRIVATE "${R2R_SOURCE}/r2r_core/include" "${R2R_SOURCE}/deps/zenoh-c/include" "${R2R_SOURCE}/deps/zenoh-cpp/include")
+target_link_libraries(transport_probe "${R2R_BUILD}/lib/libr2r_core.so")
+
+target_compile_definitions(transport_probe PRIVATE ZENOHCXX_ZENOHC ZENOH_UNSTABLE_API ZENOHC_UNSTABLE_API)
+find_package(spdlog REQUIRED)
+find_package(OpenSSL REQUIRED)
+target_link_libraries(transport_probe spdlog::spdlog OpenSSL::Crypto "${R2R_BUILD}/lib/libzenohc.so")

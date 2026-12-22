@@ -1,0 +1,66 @@
+# ==============================================================================
+# R2R Node Run-time Configuration
+#
+# Path code: all paths are relative** to the directory where this document is located** (see config_loader.hpp)
+# . Do not write an absolute path, or a ./ path that relies on a startup directory.
+#   - Relative Path - > Relative Directory to This Document
+#   - Absolute path - > Usage as it is
+#   - $ {R2R_ROOT} / - > Expand the environment variable to allow the whole tree to be reoriented when deployed
+# On startup, daemon prints the absolute path after the resolution, and checks the path questions first on those lines.
+# ==============================================================================
+
+# This is the "aerial default configuration": `./run.sh ' (without parameters) uses it as a legal, zero-capacity node.
+# `r2r project create ' after construction `./run.sh > /config/node.yaml ' ,
+# Or replace the manifest_path with the manifest of your own declaration of Capabilities.
+node:
+  manifest_path: "default.yaml"   # 空 manifest（capabilities: []），不指向任何专有机型
+  log_level: "info"
+
+network:
+  # Interface_ip:
+  #   Auto autodetects the best home engine IP (default, any environment openable)
+  #   Specific IPs such as "192.0.2.10 " ; DHCP environment careful (rent change IP lapses)
+  #   The Internet (CIDR) like "192.0.2.0/24"; DHCP/Multi-net recommendations - IP will change without changing the content.
+  #               Configure stable; not matching the IP or format is illegal and starts (unsilently binds the wrong section)
+  #   Netname interface_ip stay auto with interface_name (e. g. eth0) by card
+  interface_ip: "auto"
+  zenoh:
+    mode: "peer"
+    connect: []
+  visualization:
+    host: 127.0.0.1
+    # This must be consistent with the default connection port for r2r_cli (30928), otherwise the CLI cannot be connected to daemon.
+    port: 30928
+
+collaboration:
+  bidding_window_ms: 500
+  silent_threshold: 0.1
+  stsa_weights:
+    latency: 0.3
+    energy: 0.2
+    semantic: 0.2
+    mobility: 0.2
+    reliability: 0.1
+  safety:
+    min_battery_soc: 0.15
+
+tasks:
+  config_path: "tasks.yaml"
+
+security:
+  local_auth: true
+  cluster_secret: "r2r_default_secret"
+  token_ttl_seconds: 3600
+  ca_cert: "../certs/ca.crt"
+  node_cert: "../certs/node.crt"
+  node_key: "../certs/node.key"
+
+time_sync:
+  enabled: false
+  ntp_server: "pool.ntp.org"
+  sync_interval_s: 60
+  request_timeout_ms: 1000
+
+extensions:
+  python_primitive_dir: "../primitives/python"
+  cpp_primitive_dir: "../primitives/cpp"

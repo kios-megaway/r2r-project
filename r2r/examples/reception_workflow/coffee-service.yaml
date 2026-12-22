@@ -1,0 +1,33 @@
+schema_version: r2r.workflow.v1
+id: coffee_service
+input_schema:
+  type: object
+  properties:
+    visitor:
+      type: string
+  required:
+  - visitor
+  additionalProperties: false
+output_schema:
+  type: object
+  properties: {}
+  required: []
+  additionalProperties: false
+steps:
+- id: to_coffee
+  type: call
+  capability: navigate
+  inputs:
+    place: coffee_station
+- id: brew
+  type: call
+  capability: make_coffee
+  inputs:
+    visitor: &id001
+      $ref: input.visitor
+- id: serve
+  type: call
+  capability: deliver
+  inputs:
+    visitor: *id001
+outputs: {}

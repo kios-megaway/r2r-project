@@ -1,0 +1,412 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:r2r:task-plan:v2",
+  "title": "R2R Task authoring contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "graph_version",
+    "steps"
+  ],
+  "properties": {
+    "arbitration": {},
+    "arbitrators": {},
+    "arbitration_limits": {},
+    "event_sources": {},
+    "finish_when": {},
+    "operations": {},
+    "reinject": {},
+    "on_intent": {},
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "input": {
+      "type": "object"
+    },
+    "context": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "data_sources": {
+      "type": "object"
+    },
+    "services": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/service"
+      }
+    },
+    "roles": {
+      "type": "array"
+    },
+    "graph_version": {
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "entry": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Initial Intent activated after scope initialization."
+    },
+    "cycle_targets": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Input-to-output cycle budgets for one step or a connected step group.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "steps",
+          "period_ms"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "period_ms": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 3600000
+          },
+          "input": {
+            "type": "string",
+            "pattern": "^[^.]+\\.[^.]+$"
+          },
+          "output": {
+            "type": "string",
+            "pattern": "^[^.]+\\.[^.]+$"
+          },
+          "correlation_key": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+          },
+          "target_miss_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.02
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "anyOf": [
+                {
+                  "required": [
+                    "input"
+                  ]
+                },
+                {
+                  "required": [
+                    "output"
+                  ]
+                },
+                {
+                  "required": [
+                    "correlation_key"
+                  ]
+                },
+                {
+                  "properties": {
+                    "steps": {
+                      "minItems": 2
+                    }
+                  }
+                }
+              ]
+            },
+            "then": {
+              "required": [
+                "input",
+                "output",
+                "correlation_key"
+              ]
+            }
+          }
+        ]
+      },
+      "maxItems": 32
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_id"
+      ],
+      "properties": {
+        "params": {
+          "type": "object"
+        },
+        "request": {
+          "type": [
+            "object",
+            "string"
+          ]
+        },
+        "context": {
+          "type": "object"
+        },
+        "depends_on": {},
+        "waits": {
+          "type": "object"
+        },
+        "emits": {
+          "type": "object"
+        },
+        "inputs": {},
+        "outputs": {},
+        "preload": {},
+        "mutex": {},
+        "branches": {},
+        "repeat": {},
+        "observe": {},
+        "interrupt": {},
+        "milestone": {},
+        "foreach": {},
+        "retry": {},
+        "slots": {},
+        "on_intent": {},
+        "resume": {},
+        "transition": {},
+        "stop_confirmation": {},
+        "operations": {},
+        "arbitration": {},
+        "arbitrators": {},
+        "step_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "arbiter": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name declared in arbitrators; use an explicit name even for one arbitrator."
+        },
+        "background": {
+          "type": "boolean"
+        },
+        "race": {
+          "type": "boolean"
+        },
+        "re_auction": {
+          "type": "boolean"
+        },
+        "requirements": {
+          "type": "object"
+        },
+        "requires": {
+          "type": "object"
+        },
+        "request_schema": {
+          "type": "object"
+        },
+        "result": {
+          "type": "object"
+        },
+        "data_sources": {
+          "type": "object"
+        },
+        "result_channels": {
+          "type": "array"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "request_timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600000
+        },
+        "loop": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reinject": {},
+        "devices": {},
+        "cpu_cores": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uniqueItems": true
+        },
+        "cpu_exclude": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uniqueItems": true
+        },
+        "entry": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Initial Intent activated after scope initialization."
+        },
+        "allow_new_instance": {
+          "type": "boolean",
+          "description": "Allow the arbiter to create independent instances of this Intent."
+        },
+        "affinity_key": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "action"
+          ]
+        },
+        {
+          "required": [
+            "service"
+          ]
+        },
+        {
+          "required": [
+            "steps"
+          ]
+        },
+        {
+          "required": [
+            "foreach"
+          ]
+        }
+      ]
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "params": {},
+        "requirements": {},
+        "requires": {},
+        "on_event": {},
+        "publish": {},
+        "timeout_ms": {},
+        "inputs": {},
+        "outputs": {},
+        "waits": {},
+        "emits": {},
+        "depends_on": {},
+        "result": {},
+        "request_schema": {},
+        "result_channels": {},
+        "data_sources": {},
+        "cpu_cores": {},
+        "cpu_exclude": {},
+        "name": {
+          "type": "string"
+        },
+        "primitive": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "minItems": 1
+        },
+        "scheduling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            }
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "primitive"
+          ]
+        },
+        {
+          "required": [
+            "steps"
+          ]
+        }
+      ]
+    }
+  }
+}

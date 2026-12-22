@@ -1,0 +1,28 @@
+# Open-box test 2: 2-step dependencies. Step2 depends on waits.start until step1 is successful.
+# Show a multi-step arrangement (dependent on waters, no obsolete depends_on). Both steps add up.
+# Run: ./run.sh config/quickstart_chain.yaml
+#   Then: r2r_cli run quickstart_chain-wait
+tasks:
+  - id: "quickstart_chain"
+    name: "开箱测试：两步依赖链"
+    type: "graph"
+    roles:
+      - id: "node"
+        requirements:
+          type: "Humanoid"
+    steps:
+      - step_id: "step1"
+        role: "node"
+        action: "R2R.Math.Add"
+        params:
+          a: 2
+          b: 3
+
+      - step_id: "step2"
+        role: "node"
+        action: "R2R.Math.Add"
+        waits:
+          start: "step1"      # step1 成功后 step2 才启动
+        params:
+          a: 10
+          b: 20

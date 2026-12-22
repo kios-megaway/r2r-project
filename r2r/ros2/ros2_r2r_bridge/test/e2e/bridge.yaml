@@ -1,0 +1,12 @@
+r2r:
+  root: ""          # 由 run.sh 经 R2R_ROOT 指定
+  connect: [tcp/127.0.0.1:7495]
+  type_check: strict
+mappings:
+  - { ros: /r2r_twist, r2r: demo/to_ros, type: geometry_msgs/msg/Twist, direction: r2r_to_ros }
+  - { ros: /ros_twist, r2r: demo/from_ros, type: geometry_msgs/msg/Twist, direction: ros_to_r2r }
+  - { ros: /r2r_tensor, r2r: demo/tensor_to_ros, type: r2r_msgs/msg/Tensor, direction: r2r_to_ros }
+  - { ros: /ros_tensor, r2r: demo/tensor_from_ros, type: r2r_msgs/msg/Tensor, direction: ros_to_r2r }
+  - { ros: /loop, r2r: demo/loop, type: geometry_msgs/msg/Twist, direction: both }
+  # Range field of Jazzy has many fields, unlike Humble structure. This map should be rejected when starting
+  - { ros: /range, r2r: demo/range, type: sensor_msgs/msg/Range, direction: both }

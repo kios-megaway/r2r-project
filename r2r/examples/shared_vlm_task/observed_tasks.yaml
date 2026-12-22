@@ -1,0 +1,39 @@
+tasks:
+  - id: observed_reception
+    name: 两轮访客状态观察与共享模型调用
+    type: graph
+    steps:
+      - step_id: vlm
+        action: R2R.Example.SharedVLM
+        params:
+          weights: mock-v1
+      - step_id: reception
+        repeat: 2
+        observe:
+          - step_id: departure
+            sources:
+              visitor:
+                signal: camera.state
+                field: present
+                max_age_ms: 1000
+            rule:
+              not: visitor
+            stable_ms: 30
+            timeout_ms: 3000
+        steps:
+          - step_id: camera
+            action: R2R.Example.VisitorState
+          - step_id: greet
+            service: vlm
+            waits:
+              start: departure.no_match
+            request:
+              prompt: 访客在场，模拟询问来意
+              visitor_id: { $ref: activation.round, type: integer }
+          - step_id: record_departure
+            service: vlm
+            waits:
+              start: departure.match
+            request:
+              prompt: 访客已离开，模拟记录本轮接待结束
+              visitor_id: { $ref: activation.round, type: integer }

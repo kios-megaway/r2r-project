@@ -1,0 +1,4 @@
+R2R reentrant segmentation case
+R2R original code is licensed under Apache-2.0. DINO model weights, the original model project,
+framework dependencies and source video are not distributed in this example package.
+Historical evidence contains test metrics and selected segmentation overlays supplied for this case.

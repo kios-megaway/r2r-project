@@ -1,0 +1,37 @@
+#  Route validation configuration (source tree, non-packaged).
+# Definition of Named Environment vision-py311: workingrker with bild/bin/r2r_worker_py311, PYTHONPATH prefix
+# venvs/vision-py31/ page311/ policy/
+# - Primitive_dir undisclosed, extrapolated from .. ./venvs/vision-py311/primitives.
+# R2R. Vision.Probe in the directory, Damon according to the directory, leads it to py311 workker.
+node:
+  manifest_path: "vision_probe_manifest.yaml"
+  log_level: "info"
+
+network:
+  interface_ip: "auto"
+  zenoh:
+    mode: "peer"
+    connect: []
+
+collaboration:
+  bidding_window_ms: 500
+  silent_threshold: 0.1
+
+tasks:
+  config_path: "vision_probe_tasks.yaml"
+
+time_sync:
+  enabled: false
+
+extensions:
+  python_primitive_dir: "../primitives/python"
+  cpp_primitive_dir: "../primitives/cpp"
+  worker_pool_size: 2
+  environments:
+    - name: vision-py311
+      python_worker_bin: ../build/bin/r2r_worker_py311
+      venv_site: ../venvs/vision-py311/lib/python3.11/site-packages
+      pool_size: 1
+
+daemon:
+  socket_path: "/tmp/r2r_vision_probe.sock"

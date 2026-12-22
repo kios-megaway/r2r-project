@@ -1,0 +1,19 @@
+# ==============================================================================
+# Multinodes E2E: section A
+#
+# The full capacity statement of the parent to inherit the unite_g1.yaml is only modified by two:
+#   uuid - two nodes have to be different, otherwise Zenoh side cannot be distinguished, RPC selector will crash
+#   I'm sorry, morphology. type — as a catcher of** mandatory distribution**
+#
+# Why use morphology.type instead of deleting abilities: role.requirements of the YaML task
+# There is already support for `type: "..." (all configurations are in use), whereby a step can be crucified to a given node.
+# If the two nodes have the same capacity, the STSA bid will be based on scores -- then the test will turn into luck.
+# It is not possible to determine that the "cross the nodes" route has actually been passed.
+# ==============================================================================
+
+parent: "unitree_g1.yaml"
+
+uuid: "r2r_node_a"
+
+morphology:
+  type: "Humanoid"

@@ -1,0 +1,10 @@
+# Visible analogue backend; not robotic-driven configuration, cannot be directly switched to live machine mode.
+mode: simulation
+robot_id: robot_01
+evidence_dir: /tmp/r2r-fc-simulation
+action_duration_ms: 200
+waypoints:
+  - shelf_water
+  - shelf_box
+  - shelf_bag
+  - handoff

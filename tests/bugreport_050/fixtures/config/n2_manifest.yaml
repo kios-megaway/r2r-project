@@ -1,0 +1,45 @@
+uuid: "bug_n2"
+morphology:
+  type: "BugNode"
+groups: [n2]
+capabilities:
+  - id: "R2R.Bug.Sleep"
+    description: "Sleep"
+    implementations:
+      - name: "Sleep"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs: { energy: 0.0, compute: 0.1, latency: 0.1 }
+  - id: "R2R.Bug.Resident"
+    description: "Resident"
+    implementations:
+      - name: "Resident"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs: { energy: 0.0, compute: 0.1, latency: 0.1 }
+  - id: "R2R.Bug.BlobProducer"
+    description: "BlobProducer"
+    implementations:
+      - name: "BlobProducer"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs: { energy: 0.0, compute: 0.1, latency: 0.1 }
+  - id: "R2R.Bug.BlobConsumer"
+    description: "BlobConsumer"
+    implementations:
+      - name: "BlobConsumer"
+        driver: "python"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs: { energy: 0.0, compute: 0.1, latency: 0.1 }

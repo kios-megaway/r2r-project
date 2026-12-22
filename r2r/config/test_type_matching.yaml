@@ -1,0 +1,54 @@
+tasks:
+  # Test 1: Matches accurately
+  - id: "test_type_exact_match"
+    type: "graph"
+    description: "Test exact type match (Humanoid)"
+    roles:
+      - id: "worker"
+        requirements: { "type": "Humanoid" }
+    steps:
+      - step_id: "mark_exact"
+        role: "worker"
+        action: "R2R.Test.Marker"
+        params:
+          marker_file: "/tmp/r2r_test_type_exact.json"
+          step_id: "mark_exact"
+          data:
+            test: "type_exact_match"
+            expected_type: "Humanoid"
+
+  # Test 2: Any wildcard
+  - id: "test_type_any"
+    type: "graph"
+    description: "Test type: Any wildcard"
+    roles:
+      - id: "worker"
+        requirements: { "type": "Any" }
+    steps:
+      - step_id: "mark_any"
+        role: "worker"
+        action: "R2R.Test.Marker"
+        params:
+          marker_file: "/tmp/r2r_test_type_any.json"
+          step_id: "mark_any"
+          data:
+            test: "type_any_wildcard"
+            note: "Should work with Any type"
+
+  # Test 3: Unmatched type (should fail)
+  - id: "test_type_mismatch"
+    type: "graph"
+    description: "Test type mismatch (should fail allocation)"
+    roles:
+      - id: "worker"
+        requirements: { "type": "Quadruped" }  # 不匹配当前节点类型
+    steps:
+      - step_id: "mark_mismatch"
+        role: "worker"
+        action: "R2R.Test.Marker"
+        params:
+          marker_file: "/tmp/r2r_test_type_mismatch.json"
+          step_id: "mark_mismatch"
+          data:
+            test: "type_mismatch"
+            note: "Should NOT be created"

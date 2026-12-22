@@ -1,0 +1,6 @@
+# The default node is empty. `./run.sh ' is used when no parameters are available — a legal, zero-capacity node.
+# Before the real run, construction was done with `r2r project condition ' or a statement of Capabilities was replaced by a statement of the manifest.
+uuid: "r2r_default_node"
+morphology:
+  type: "Generic"
+capabilities: []

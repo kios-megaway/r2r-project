@@ -1,0 +1,39 @@
+# Open-box test 1: a single-step job (daemon + worker + monolingual).
+# Upon packing, direct: ./run.sh config/quickstart_single.yaml
+#   Open a separate terminal when recovered: r2r_cli-socket/tmp/r2r_quickstart.sock runqstart_add-wait (expected 2 + 3 = 5)
+#
+# Path to the directory of this document. Config/ is under the root of the distribution package.
+node:
+  manifest_path: "quickstart_single_manifest.yaml"
+  log_level: "info"
+
+network:
+  interface_ip: "127.0.0.1"
+  zenoh:
+    mode: "peer"
+    connect: []
+    listen_port: 7447
+  visualization:
+    host: 127.0.0.1
+    port: 30928
+
+collaboration:
+  bidding_window_ms: 500
+  silent_threshold: 0.1
+
+tasks:
+  config_path: "quickstart_single_tasks.yaml"
+
+time_sync:
+  enabled: false
+
+extensions:
+  python_primitive_dir: "../primitives/python"
+  cpp_primitive_dir: "../primitives/cpp"
+  worker_pool_size: 2
+
+daemon:
+  socket_path: "/tmp/r2r_quickstart.sock"
+
+security:
+  local_auth: true

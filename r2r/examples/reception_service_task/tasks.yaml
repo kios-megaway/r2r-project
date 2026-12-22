@@ -1,0 +1,388 @@
+tasks:
+  - id: reception_service
+    name: 基于共享服务的动态迎宾接待
+    input:
+      visitor_id: visitor-001
+      purpose_utterance: 我想参观展厅
+      purpose_clarification: 我想参观 AI 展区
+      drink_utterance: 我想喝咖啡
+      drink_clarification: 咖啡
+      dialogue_report: /tmp/r2r-reception-demo/dialogue.jsonl
+      intent_report: /tmp/r2r-reception-demo/intent.jsonl
+      vla_report: /tmp/r2r-reception-demo/vla.jsonl
+      robot_report: /tmp/r2r-reception-demo/robot.jsonl
+      failures:
+        approach: false
+        open_door: false
+        return_to_desk: false
+        coffee: false
+        beverage: false
+        tour: false
+      policy:
+        allow_door_button: true
+        allow_coffee: true
+        allow_beverage: true
+    services:
+      dialogue:
+        primitive: R2R.Example.ReceptionDialogue
+        params:
+          report_path: {from: input.dialogue_report}
+      intent:
+        primitive: R2R.Example.ReceptionIntent
+        params:
+          report_path: {from: input.intent_report}
+      vla:
+        primitive: R2R.Example.ReceptionVLA
+        params:
+          weights: mock-reception-v1
+          report_path: {from: input.vla_report}
+      robot:
+        primitive: R2R.Example.ReceptionRobot
+        params:
+          report_path: {from: input.robot_report}
+    steps:
+      - step_id: approach_door
+        service: robot
+        devices: [robot01.base]
+        request:
+          action: navigate
+          target: entrance
+          visitor_id: {from: input.visitor_id}
+          simulate_failure: {from: input.failures.approach}
+        request_timeout_ms: 8000
+        branches:
+          field: status
+          cases:
+            arrived: done
+            failed: failed
+
+      - step_id: plan_door_button
+        service: vla
+        waits: {start: approach_door.arrived}
+        request:
+          action: press_door_button
+          visitor_id: {from: input.visitor_id}
+          allow: {from: input.policy.allow_door_button}
+        request_timeout_ms: 8000
+        branches:
+          field: status
+          cases:
+            planned: planned
+            rejected: rejected
+
+      - step_id: press_door_button
+        service: robot
+        waits: {start: plan_door_button.planned}
+        devices: [robot01.arm]
+        request:
+          action: execute
+          command: {from: steps.plan_door_button.result.command}
+          visitor_id: {from: input.visitor_id}
+          simulate_failure: {from: input.failures.open_door}
+        request_timeout_ms: 8000
+        branches:
+          field: status
+          cases:
+            opened: done
+            failed: failed
+
+      - step_id: ask_purpose
+        service: dialogue
+        waits: {start: press_door_button.opened}
+        request:
+          phase: purpose
+          visitor_id: {from: input.visitor_id}
+          prompt: 请问您今天来访的目的是什么？
+          utterance: {from: input.purpose_utterance}
+
+      - step_id: parse_purpose
+        service: intent
+        request:
+          phase: purpose
+          attempt: 1
+          visitor_id: {from: input.visitor_id}
+          transcript: {from: steps.ask_purpose.result.transcript}
+        branches:
+          field: outcome
+          cases:
+            understood: understood
+            clarify: needs_clarification
+            needs_staff: needs_staff
+
+      - step_id: clarify_purpose
+        service: dialogue
+        waits: {start: parse_purpose.clarify}
+        request:
+          phase: purpose_clarification
+          visitor_id: {from: input.visitor_id}
+          prompt: {from: steps.parse_purpose.result.clarification_question}
+          utterance: {from: input.purpose_clarification}
+
+      - step_id: parse_purpose_again
+        service: intent
+        waits: {start: clarify_purpose}
+        request:
+          phase: purpose
+          attempt: 2
+          visitor_id: {from: input.visitor_id}
+          transcript: {from: steps.clarify_purpose.result.transcript}
+        branches:
+          field: outcome
+          cases:
+            understood: understood
+            needs_staff: needs_staff
+
+      - step_id: return_to_desk
+        service: robot
+        waits:
+          start:
+            or: [parse_purpose.understood, parse_purpose_again.understood]
+        devices: [robot01.base]
+        request:
+          action: navigate
+          target: reception
+          visitor_id: {from: input.visitor_id}
+          simulate_failure: {from: input.failures.return_to_desk}
+        request_timeout_ms: 8000
+        branches:
+          field: status
+          cases:
+            arrived: done
+            failed: failed
+
+      - step_id: finalize_purpose
+        service: intent
+        waits: {start: return_to_desk.arrived}
+        request:
+          phase: purpose_summary
+          visitor_id: {from: input.visitor_id}
+
+      - step_id: ask_drink
+        service: dialogue
+        waits: {start: return_to_desk.arrived}
+        request:
+          phase: drink
+          visitor_id: {from: input.visitor_id}
+          prompt: 您想喝咖啡、现成饮料，还是不需要饮品？
+          utterance: {from: input.drink_utterance}
+
+      - step_id: parse_drink
+        service: intent
+        request:
+          phase: drink
+          attempt: 1
+          visitor_id: {from: input.visitor_id}
+          transcript: {from: steps.ask_drink.result.transcript}
+        branches:
+          field: outcome
+          cases:
+            coffee: coffee
+            beverage: beverage
+            none: none
+            clarify: needs_clarification
+            needs_staff: needs_staff
+
+      - step_id: clarify_drink
+        service: dialogue
+        waits: {start: parse_drink.clarify}
+        request:
+          phase: drink_clarification
+          visitor_id: {from: input.visitor_id}
+          prompt: {from: steps.parse_drink.result.clarification_question}
+          utterance: {from: input.drink_clarification}
+
+      - step_id: parse_drink_again
+        service: intent
+        waits: {start: clarify_drink}
+        request:
+          phase: drink
+          attempt: 2
+          visitor_id: {from: input.visitor_id}
+          transcript: {from: steps.clarify_drink.result.transcript}
+        branches:
+          field: outcome
+          cases:
+            coffee: coffee
+            beverage: beverage
+            none: none
+            needs_staff: needs_staff
+
+      - step_id: plan_coffee
+        service: vla
+        waits:
+          start:
+            or: [parse_drink.coffee, parse_drink_again.coffee]
+        request:
+          action: prepare_coffee
+          visitor_id: {from: input.visitor_id}
+          allow: {from: input.policy.allow_coffee}
+        request_timeout_ms: 15000
+        branches:
+          field: status
+          cases:
+            planned: planned
+            rejected: rejected
+
+      - step_id: make_coffee
+        service: robot
+        waits: {start: plan_coffee.planned}
+        devices: [robot01.arm]
+        request:
+          action: execute
+          command: {from: steps.plan_coffee.result.command}
+          visitor_id: {from: input.visitor_id}
+          simulate_failure: {from: input.failures.coffee}
+        request_timeout_ms: 15000
+        branches:
+          field: status
+          cases:
+            done: done
+            failed: failed
+
+      - step_id: plan_beverage
+        service: vla
+        waits:
+          start:
+            or: [parse_drink.beverage, parse_drink_again.beverage]
+        request:
+          action: fetch_beverage
+          visitor_id: {from: input.visitor_id}
+          allow: {from: input.policy.allow_beverage}
+        request_timeout_ms: 15000
+        branches:
+          field: status
+          cases:
+            planned: planned
+            rejected: rejected
+
+      - step_id: fetch_beverage
+        service: robot
+        waits: {start: plan_beverage.planned}
+        devices: [robot01.arm]
+        request:
+          action: execute
+          command: {from: steps.plan_beverage.result.command}
+          visitor_id: {from: input.visitor_id}
+          simulate_failure: {from: input.failures.beverage}
+        request_timeout_ms: 15000
+        branches:
+          field: status
+          cases:
+            done: done
+            failed: failed
+
+      - step_id: tour
+        service: robot
+        waits:
+          start:
+            or: [make_coffee.done, fetch_beverage.done,
+                 parse_drink.none, parse_drink_again.none]
+        devices: [robot01.base]
+        request:
+          action: tour
+          target: {from: steps.finalize_purpose.result.intent}
+          visitor_id: {from: input.visitor_id}
+          simulate_failure: {from: input.failures.tour}
+        request_timeout_ms: 30000
+        branches:
+          field: status
+          cases:
+            done: done
+            failed: failed
+
+      - step_id: handoff
+        service: dialogue
+        waits:
+          start:
+            or: [approach_door.failed, plan_door_button.rejected,
+                 press_door_button.failed, parse_purpose.needs_staff,
+                 parse_purpose_again.needs_staff, return_to_desk.failed,
+                 parse_drink.needs_staff, parse_drink_again.needs_staff,
+                 plan_coffee.rejected, make_coffee.failed,
+                 plan_beverage.rejected, fetch_beverage.failed, tour.failed]
+        request:
+          phase: human_handoff
+          visitor_id: {from: input.visitor_id}
+          prompt: 当前流程无法安全继续，已通知前台工作人员协助。
+          utterance: 已转交工作人员
+
+      - step_id: return_to_frontdesk
+        service: robot
+        waits: {start: tour.done}
+        devices: [robot01.base]
+        request:
+          action: return_to_frontdesk
+          visitor_id: {from: input.visitor_id}
+        request_timeout_ms: 15000
+        branches:
+          field: status
+          cases:
+            done: done
+            failed: failed
+
+      - step_id: close_dialogue
+        service: dialogue
+        waits:
+          start: {or: [return_to_frontdesk.done, return_to_frontdesk.failed, handoff]}
+        request:
+          phase: closing
+          visitor_id: {from: input.visitor_id}
+          prompt: 感谢来访，祝您参观愉快。
+          utterance: 谢谢
+
+  - id: reception_visitor_left
+    name: 访客离开时中断服务动作
+    input:
+      visitor_id: visitor-leaving
+      leave_after_ms: 300
+      action_delay_ms: 5000
+      robot_report: /tmp/r2r-reception-departure/robot.jsonl
+      dialogue_report: /tmp/r2r-reception-departure/dialogue.jsonl
+    services:
+      robot:
+        primitive: R2R.Example.ReceptionRobot
+        params:
+          report_path: {from: input.robot_report}
+      dialogue:
+        primitive: R2R.Example.ReceptionDialogue
+        params:
+          report_path: {from: input.dialogue_report}
+    steps:
+      - step_id: visit_phase
+        interrupt:
+          when: departure.match
+          timeout_ms: 3000
+        observe:
+          - step_id: departure
+            sources:
+              visitor:
+                signal: presence.state
+                field: present
+                max_age_ms: 2000
+            rule:
+              not: visitor
+            stable_ms: 20
+            timeout_ms: 10000
+        steps:
+          - step_id: presence
+            action: R2R.Example.ReceptionPresence
+            params:
+              leave_after_ms: {from: input.leave_after_ms}
+            stop_confirmation: return
+          - step_id: escort
+            service: robot
+            devices: [robot01.base]
+            request:
+              action: navigate
+              target: safe_stop
+              visitor_id: {from: input.visitor_id}
+              delay_ms: {from: input.action_delay_ms}
+            request_timeout_ms: 15000
+      - step_id: departure_notice
+        service: dialogue
+        waits: {start: visit_phase.interrupted}
+        request:
+          phase: departure_notice
+          visitor_id: {from: input.visitor_id}
+          prompt: 检测到访客已离开，当前动作已停止。
+          utterance: 已停止并结束接待

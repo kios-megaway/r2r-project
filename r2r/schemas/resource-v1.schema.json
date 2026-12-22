@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R2R resource descriptor v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "kind", "version", "uri", "loader"],
+  "properties": {
+    "schema_version": {"const": "r2r.resource.v1"},
+    "id": {"$ref": "#/$defs/text"},
+    "kind": {"$ref": "#/$defs/name"},
+    "version": {"$ref": "#/$defs/text"},
+    "uri": {"allOf": [{"$ref": "#/$defs/text"}, {"pattern": "^[a-z][a-z0-9+.-]*:"}]},
+    "loader": {"$ref": "#/$defs/name"},
+    "options": {"type": "object", "default": {}},
+    "sha256": {"$ref": "#/$defs/digest"},
+    "files": {"type": "object", "additionalProperties": {"$ref": "#/$defs/digest"}, "default": {}},
+    "cost": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807, "default": 1}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^(?=.*\\S)[^\\u0000-\\u001f\\u007f]+$"},
+    "name": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"},
+    "digest": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"}
+  },
+  "$comment": "SDK validation also enforces finite JSON values and relative, non-escaping files paths. Resolver verifies source existence and content integrity."
+}

@@ -1,0 +1,10 @@
+uuid: native_mock_example
+morphology: {type: Generic}
+capabilities:
+  - id: R2R.Example.NativeMockInference
+    implementations:
+      - name: native
+        profiles:
+          - name: default
+            quality: 1.0
+            costs: {latency: 0.05, energy: 0.0, compute: 0.01}

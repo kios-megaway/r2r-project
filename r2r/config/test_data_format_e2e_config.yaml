@@ -1,0 +1,20 @@
+node:
+  id: "r2r_test_node"
+  name: "test_node"
+
+manifest_path: "config/unitree_g1.yaml"
+
+tasks:
+  config_path: "test_data_format_e2e.yaml"
+
+primitives:
+  python_primitive_dir: "primitives/python"
+
+daemon:
+  socket_path: "/tmp/r2r_daemon.sock"
+
+zenoh:
+  mode: "peer"
+  listen_port: 7447
+
+journal_dir: ""

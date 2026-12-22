@@ -1,0 +1,9 @@
+# 集成测试的临时产物不入库。工作区默认在 /tmp（见 run_integration_test.sh 的
+# mktemp），正常不会落在本目录；这里是防御性排除，避免误建的产物被提交。
+# 只有脚本、fixtures/、README.md、本文件应入仓。
+dist/
+*.tar.gz
+*.tar.gz.sha256
+*.log
+extract/
+__pycache__/

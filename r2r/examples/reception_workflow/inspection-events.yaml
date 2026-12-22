@@ -1,0 +1,93 @@
+schema_version: r2r.workflow.v1
+id: inspection_events
+input_schema:
+  type: object
+  properties:
+    checkpoints:
+      type: array
+      items:
+        type: string
+  required:
+  - checkpoints
+  additionalProperties: false
+events:
+  checkpoint_ack:
+    type: object
+    properties:
+      value:
+        type: string
+    required:
+    - value
+    additionalProperties: false
+steps:
+- id: route
+  type: foreach
+  items:
+    $ref: input.checkpoints
+  max_items: 20
+  steps:
+  - id: checkpoint
+    type: parallel
+    mode: all
+    branches:
+    - id: navigation
+      steps:
+      - id: navigate
+        type: call
+        capability: navigate
+        inputs:
+          place:
+            $ref: loop.item
+      output_schema:
+        type: object
+        properties:
+          arrived:
+            type: boolean
+            enum:
+            - true
+        required:
+        - arrived
+        additionalProperties: false
+      outputs:
+        $ref: steps.navigate
+    - id: observation
+      steps:
+      - id: observe
+        type: wait_event
+        event: checkpoint_ack
+        correlation:
+          $ref: loop.item
+        timeout_s: 5
+      output_schema:
+        type: object
+        properties:
+          value:
+            type: string
+        required:
+        - value
+        additionalProperties: false
+      outputs:
+        $ref: steps.observe
+  output_schema:
+    type: object
+    properties:
+      place:
+        type: string
+    required:
+    - place
+    additionalProperties: false
+  outputs:
+    place:
+      $ref: loop.item
+output_schema:
+  type: array
+  items:
+    type: object
+    properties:
+      place:
+        type: string
+    required:
+    - place
+    additionalProperties: false
+outputs:
+  $ref: steps.route

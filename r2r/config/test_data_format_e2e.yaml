@@ -1,0 +1,117 @@
+tasks:
+  - id: "data_format_gps"
+    type: "graph"
+    roles:
+      - id: "worker"
+        requirements: { type: "Humanoid" }
+    steps:
+      - step_id: "test_gps"
+        role: "worker"
+        action: "R2R.Test.DataFormatProbe"
+        params:
+          test_mode: "gps"
+          marker_file: "/tmp/r2r_test_gps.json"
+
+  - id: "data_format_imu"
+    type: "graph"
+    roles:
+      - id: "worker"
+        requirements: { type: "Humanoid" }
+    steps:
+      - step_id: "test_imu"
+        role: "worker"
+        action: "R2R.Test.DataFormatProbe"
+        params:
+          test_mode: "imu"
+          marker_file: "/tmp/r2r_test_imu.json"
+
+  - id: "data_format_image"
+    type: "graph"
+    roles:
+      - id: "worker"
+        requirements: { type: "Humanoid" }
+    steps:
+      - step_id: "test_image"
+        role: "worker"
+        action: "R2R.Test.DataFormatProbe"
+        params:
+          test_mode: "image"
+          marker_file: "/tmp/r2r_test_image.json"
+
+  - id: "data_format_detections_2d"
+    type: "graph"
+    roles:
+      - id: "worker"
+        requirements: { type: "Humanoid" }
+    steps:
+      - step_id: "test_det2d"
+        role: "worker"
+        action: "R2R.Test.DataFormatProbe"
+        params:
+          test_mode: "detections_2d"
+          marker_file: "/tmp/r2r_test_detections_2d.json"
+
+  - id: "data_format_detections_3d"
+    type: "graph"
+    roles:
+      - id: "worker"
+        requirements: { type: "Humanoid" }
+    steps:
+      - step_id: "test_det3d"
+        role: "worker"
+        action: "R2R.Test.DataFormatProbe"
+        params:
+          test_mode: "detections_3d"
+          marker_file: "/tmp/r2r_test_detections_3d.json"
+
+  - id: "data_format_nav_goal"
+    type: "graph"
+    roles:
+      - id: "worker"
+        requirements: { type: "Humanoid" }
+    steps:
+      - step_id: "test_nav"
+        role: "worker"
+        action: "R2R.Test.DataFormatProbe"
+        params:
+          test_mode: "nav_goal"
+          marker_file: "/tmp/r2r_test_nav_goal.json"
+
+  - id: "data_format_path"
+    type: "graph"
+    roles:
+      - id: "worker"
+        requirements: { type: "Humanoid" }
+    steps:
+      - step_id: "test_path"
+        role: "worker"
+        action: "R2R.Test.DataFormatProbe"
+        params:
+          test_mode: "path"
+          marker_file: "/tmp/r2r_test_path.json"
+
+  - id: "data_format_task"
+    type: "graph"
+    roles:
+      - id: "worker"
+        requirements: { type: "Humanoid" }
+    steps:
+      - step_id: "test_task"
+        role: "worker"
+        action: "R2R.Test.DataFormatProbe"
+        params:
+          test_mode: "task"
+          marker_file: "/tmp/r2r_test_task.json"
+
+  - id: "data_format_collaboration"
+    type: "graph"
+    roles:
+      - id: "worker"
+        requirements: { type: "Humanoid" }
+    steps:
+      - step_id: "test_collab"
+        role: "worker"
+        action: "R2R.Test.DataFormatProbe"
+        params:
+          test_mode: "collaboration"
+          marker_file: "/tmp/r2r_test_collaboration.json"

@@ -1,0 +1,34 @@
+# ==============================================================================
+# Signal testing: node B configuration
+# ==============================================================================
+
+node:
+  manifest_path: "node_b.yaml"
+  log_level: "debug"
+
+network:
+  interface_ip: "127.0.0.1"
+  zenoh:
+    mode: "peer"
+    connect:
+      - "tcp/127.0.0.1:7447"
+    listen_port: 7448
+
+daemon:
+  socket_path: "/tmp/r2r_signal_node_b.sock"
+
+tasks:
+  config_path: "../tasks"
+
+collaboration:
+  bidding_window_ms: 800
+  stsa_weights:
+    latency: 0.3
+    energy: 0.2
+    semantic: 0.2
+    mobility: 0.2
+    reliability: 0.1
+
+extensions:
+  python_primitive_dir: "../primitives/python"
+  cpp_primitive_dir: "../primitives/cpp"

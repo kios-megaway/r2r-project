@@ -1,0 +1,527 @@
+{
+  "author": {
+    "id": "simple_pick_pack",
+    "type": "graph",
+    "operations": {
+      "steps": [
+        {
+          "step_id": "pick",
+          "milestone": "verify"
+        },
+        "pack"
+      ]
+    },
+    "steps": [
+      {
+        "step_id": "camera",
+        "action": "R2R.Test.Camera",
+        "background": true,
+        "outputs": {
+          "image": "frames"
+        }
+      },
+      {
+        "step_id": "pick",
+        "action": "R2R.Test.Action",
+        "params": {
+          "load_ms": 1200
+        }
+      },
+      {
+        "step_id": "verify",
+        "action": "R2R.Test.Verify",
+        "inputs": {
+          "image": "frames"
+        },
+        "params": {
+          "milestone": {
+            "criteria": [
+              {
+                "id": "held",
+                "description": "object held"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step_id": "pack",
+        "action": "R2R.Test.Action"
+      }
+    ]
+  },
+  "catalog": [
+    {
+      "id": "R2R.Test.Camera",
+      "spec_declared": true,
+      "resident": true,
+      "args": [],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "id": "R2R.Test.Action",
+      "spec_declared": true,
+      "resident": true,
+      "args": [
+        {
+          "name": "channel",
+          "type": "string",
+          "default": "legacy"
+        }
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "id": "R2R.Test.Verify",
+      "spec_declared": true,
+      "resident": true,
+      "args": [
+        {
+          "name": "channel",
+          "type": "string",
+          "default": "legacy"
+        }
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "id": "R2R.Core.TaskService",
+      "spec_declared": true,
+      "resident": true,
+      "args": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "steps",
+          "type": "array",
+          "required": true
+        },
+        {
+          "name": "record_business",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "ready_timeout_ms",
+          "type": "int",
+          "default": 30000
+        },
+        {
+          "name": "operation_timeout_ms",
+          "type": "int",
+          "default": 30000
+        }
+      ],
+      "inputs": [],
+      "outputs": []
+    }
+  ],
+  "lock": {
+    "schema_version": "r2r.flow-lock.v1",
+    "canonicalization": "r2r.typed-json.v1",
+    "compiler_contract": "r2r.task-operations.v1",
+    "flow_id": "operations-demo",
+    "plan": {
+      "id": "simple_pick_pack",
+      "type": "graph",
+      "operations": {
+        "steps": [
+          {
+            "step_id": "pick",
+            "milestone": "verify"
+          },
+          {
+            "step_id": "pack"
+          }
+        ],
+        "ready_timeout_ms": 30000,
+        "operation_timeout_ms": 30000
+      },
+      "steps": [
+        {
+          "step_id": "camera",
+          "action": "R2R.Test.Camera",
+          "background": true,
+          "outputs": {
+            "image": "frames"
+          }
+        },
+        {
+          "step_id": "pick",
+          "action": "R2R.Test.Action",
+          "params": {
+            "load_ms": 1200
+          }
+        },
+        {
+          "step_id": "verify",
+          "action": "R2R.Test.Verify",
+          "inputs": {
+            "image": "frames"
+          },
+          "params": {
+            "milestone": {
+              "criteria": [
+                {
+                  "id": "held",
+                  "description": "object held"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "step_id": "pack",
+          "action": "R2R.Test.Action"
+        }
+      ]
+    },
+    "capabilities": {
+      "R2R.Core.TaskService": {
+        "id": "R2R.Core.TaskService",
+        "args": [
+          {
+            "name": "channel",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "steps",
+            "type": "array",
+            "required": true
+          },
+          {
+            "name": "record_business",
+            "type": "bool",
+            "default": true
+          },
+          {
+            "name": "ready_timeout_ms",
+            "type": "int",
+            "default": 30000
+          },
+          {
+            "name": "operation_timeout_ms",
+            "type": "int",
+            "default": 30000
+          }
+        ],
+        "inputs": [],
+        "outputs": [],
+        "resident": true,
+        "spec_declared": true
+      },
+      "R2R.Test.Action": {
+        "id": "R2R.Test.Action",
+        "args": [
+          {
+            "name": "channel",
+            "type": "string",
+            "default": "legacy"
+          }
+        ],
+        "inputs": [],
+        "outputs": [],
+        "resident": true,
+        "spec_declared": true
+      },
+      "R2R.Test.Camera": {
+        "id": "R2R.Test.Camera",
+        "args": [],
+        "inputs": [],
+        "outputs": [],
+        "resident": true,
+        "spec_declared": true
+      },
+      "R2R.Test.Verify": {
+        "id": "R2R.Test.Verify",
+        "args": [
+          {
+            "name": "channel",
+            "type": "string",
+            "default": "legacy"
+          }
+        ],
+        "inputs": [],
+        "outputs": [],
+        "resident": true,
+        "spec_declared": true
+      }
+    },
+    "expanded_digest": "5f7734c34805e22567723fe529ab3b8b20d27501ed4933d4e29f758b7a054424",
+    "revision": "b05f41c59fe66e266d087fe0440fdd4a01944075094dd356c04b5b11a0a69915"
+  },
+  "executable": {
+    "id": "simple_pick_pack",
+    "type": "graph",
+    "operations": {
+      "steps": [
+        {
+          "step_id": "pick",
+          "milestone": "verify"
+        },
+        {
+          "step_id": "pack"
+        }
+      ],
+      "ready_timeout_ms": 30000,
+      "operation_timeout_ms": 30000
+    },
+    "steps": [
+      {
+        "step_id": "camera",
+        "action": "R2R.Test.Camera",
+        "background": true,
+        "outputs": {
+          "image": "frames"
+        }
+      },
+      {
+        "step_id": "pick",
+        "action": "R2R.Test.Action",
+        "params": {
+          "load_ms": 1200
+        }
+      },
+      {
+        "step_id": "verify",
+        "action": "R2R.Test.Verify",
+        "inputs": {
+          "image": "frames"
+        },
+        "params": {
+          "milestone": {
+            "criteria": [
+              {
+                "id": "held",
+                "description": "object held"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step_id": "pack",
+        "action": "R2R.Test.Action"
+      }
+    ],
+    "metadata": {
+      "flow_ref": {
+        "id": "operations-demo",
+        "revision": "b05f41c59fe66e266d087fe0440fdd4a01944075094dd356c04b5b11a0a69915",
+        "canonicalization": "r2r.typed-json.v1"
+      },
+      "flow_lock": {
+        "schema_version": "r2r.flow-lock.v1",
+        "canonicalization": "r2r.typed-json.v1",
+        "compiler_contract": "r2r.task-operations.v1",
+        "flow_id": "operations-demo",
+        "plan": {
+          "id": "simple_pick_pack",
+          "type": "graph",
+          "operations": {
+            "steps": [
+              {
+                "step_id": "pick",
+                "milestone": "verify"
+              },
+              {
+                "step_id": "pack"
+              }
+            ],
+            "ready_timeout_ms": 30000,
+            "operation_timeout_ms": 30000
+          },
+          "steps": [
+            {
+              "step_id": "camera",
+              "action": "R2R.Test.Camera",
+              "background": true,
+              "outputs": {
+                "image": "frames"
+              }
+            },
+            {
+              "step_id": "pick",
+              "action": "R2R.Test.Action",
+              "params": {
+                "load_ms": 1200
+              }
+            },
+            {
+              "step_id": "verify",
+              "action": "R2R.Test.Verify",
+              "inputs": {
+                "image": "frames"
+              },
+              "params": {
+                "milestone": {
+                  "criteria": [
+                    {
+                      "id": "held",
+                      "description": "object held"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "step_id": "pack",
+              "action": "R2R.Test.Action"
+            }
+          ]
+        },
+        "capabilities": {
+          "R2R.Core.TaskService": {
+            "id": "R2R.Core.TaskService",
+            "args": [
+              {
+                "name": "channel",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "steps",
+                "type": "array",
+                "required": true
+              },
+              {
+                "name": "record_business",
+                "type": "bool",
+                "default": true
+              },
+              {
+                "name": "ready_timeout_ms",
+                "type": "int",
+                "default": 30000
+              },
+              {
+                "name": "operation_timeout_ms",
+                "type": "int",
+                "default": 30000
+              }
+            ],
+            "inputs": [],
+            "outputs": [],
+            "resident": true,
+            "spec_declared": true
+          },
+          "R2R.Test.Action": {
+            "id": "R2R.Test.Action",
+            "args": [
+              {
+                "name": "channel",
+                "type": "string",
+                "default": "legacy"
+              }
+            ],
+            "inputs": [],
+            "outputs": [],
+            "resident": true,
+            "spec_declared": true
+          },
+          "R2R.Test.Camera": {
+            "id": "R2R.Test.Camera",
+            "args": [],
+            "inputs": [],
+            "outputs": [],
+            "resident": true,
+            "spec_declared": true
+          },
+          "R2R.Test.Verify": {
+            "id": "R2R.Test.Verify",
+            "args": [
+              {
+                "name": "channel",
+                "type": "string",
+                "default": "legacy"
+              }
+            ],
+            "inputs": [],
+            "outputs": [],
+            "resident": true,
+            "spec_declared": true
+          }
+        },
+        "expanded_digest": "5f7734c34805e22567723fe529ab3b8b20d27501ed4933d4e29f758b7a054424",
+        "revision": "b05f41c59fe66e266d087fe0440fdd4a01944075094dd356c04b5b11a0a69915"
+      }
+    }
+  },
+  "expanded": {
+    "id": "simple_pick_pack",
+    "type": "graph",
+    "steps": [
+      {
+        "step_id": "camera",
+        "action": "R2R.Test.Camera",
+        "background": true,
+        "outputs": {
+          "image": "frames"
+        }
+      },
+      {
+        "step_id": "pick",
+        "action": "R2R.Test.Action",
+        "params": {
+          "load_ms": 1200,
+          "channel": "task_goal"
+        },
+        "background": true
+      },
+      {
+        "step_id": "verify",
+        "action": "R2R.Test.Verify",
+        "inputs": {
+          "image": "frames"
+        },
+        "params": {
+          "milestone": {
+            "criteria": [
+              {
+                "id": "held",
+                "description": "object held"
+              }
+            ]
+          },
+          "channel": "task_goal"
+        },
+        "background": true
+      },
+      {
+        "step_id": "pack",
+        "action": "R2R.Test.Action",
+        "params": {
+          "channel": "task_goal"
+        },
+        "background": true
+      },
+      {
+        "step_id": "r2r_task_service",
+        "action": "R2R.Core.TaskService",
+        "background": true,
+        "params": {
+          "channel": "task_goal",
+          "steps": [
+            {
+              "step_id": "pick",
+              "milestone": "verify"
+            },
+            {
+              "step_id": "pack"
+            }
+          ],
+          "record_business": true,
+          "ready_timeout_ms": 30000,
+          "operation_timeout_ms": 30000
+        }
+      }
+    ]
+  }
+}

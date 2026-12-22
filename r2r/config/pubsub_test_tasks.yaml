@@ -1,0 +1,32 @@
+# pub/sub end-to-end validation: two stand-alone one-step tasks with no DAG connection between them.
+# This is precisely what is to be proved — the publisher and the subscriber are connected to the topic name freely and need not be connected to the task map.
+tasks:
+  - id: "pubsub_publish"
+    type: "graph"
+    description: "常驻发布者：周期 publish 到 test/pubsub"
+    roles:
+      - id: "pub"
+        requirements:
+          type: "Humanoid"
+    steps:
+      - step_id: "publisher"
+        role: "pub"
+        action: "R2R.Test.PubSubPublisher"
+        params:
+          topic: "test/pubsub"
+          interval_ms: 500
+
+  - id: "pubsub_subscribe"
+    type: "graph"
+    description: "常驻订阅者：订阅 test/pubsub 并写标记文件"
+    roles:
+      - id: "sub"
+        requirements:
+          type: "Humanoid"
+    steps:
+      - step_id: "subscriber"
+        role: "sub"
+        action: "R2R.Test.PubSubSubscriber"
+        params:
+          topic: "test/pubsub"
+          marker_file: "/tmp/r2r_pubsub_received.jsonl"

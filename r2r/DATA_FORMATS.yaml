@@ -1,0 +1,3328 @@
+# Abandoned (0.6.0). Port data type used for ROS2 .msg definition in msgs/.
+# This document is used for historical reference purposes only and is not read at the time of running.
+# R2R Data Format Definition
+# Version: 1.0
+# Harmonized data formats for smart collaborative scenes
+
+# ============================================================================
+# Field definition norm
+# ============================================================================
+
+field_schema:
+  description: "每个property字段必须包含以下5个子字段"
+  structure:
+    type:
+      description: "数据类型"
+      values: [string, number, bool, array, object, binary]
+      required: true
+
+    description:
+      description: "字段说明（包含单位说明）"
+      required: true
+
+    required:
+      description: "是否必需"
+      values: [true, false]
+      required: true
+
+    default:
+      description: "默认值（无默认值填null）"
+      required: true
+
+    range:
+      description: "取值范围[min, max]（无范围限制填null）"
+      required: true
+
+# ============================================================================
+# P0: Sensor Raw Data
+# ============================================================================
+
+image:
+  name: image
+  category: sensor/vision
+  description: "单张图片"
+  size: medium
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: image
+      range: null
+
+    data:
+      type: binary
+      description: "图像二进制数据（JPEG/PNG编码）"
+      required: true
+      default: null
+      range: null
+
+    width:
+      type: number
+      description: "图像宽度（像素）"
+      required: true
+      default: null
+      range: [1, 10000]
+
+    height:
+      type: number
+      description: "图像高度（像素）"
+      required: true
+      default: null
+      range: [1, 10000]
+
+    format:
+      type: string
+      description: "图像编码格式（jpeg/png/bmp/raw）"
+      required: true
+      default: jpeg
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "采集时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    camera_id:
+      type: string
+      description: "相机标识符"
+      required: false
+      default: null
+      range: null
+
+image_batch:
+  name: image_batch
+  category: sensor/vision
+  description: "多张图片的批次"
+  size: large
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: image_batch
+      range: null
+
+    count:
+      type: number
+      description: "批次中的图片数量"
+      required: true
+      default: null
+      range: [1, 10000]
+
+    images:
+      type: array
+      description: "图片数组，每个元素是image类型"
+      required: true
+      default: null
+      range: null
+
+depth_map:
+  name: depth_map
+  category: sensor/vision
+  description: "深度图"
+  size: medium
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: depth_map
+      range: null
+
+    data:
+      type: binary
+      description: "深度数据（float32数组，长度=width*height*4字节）"
+      required: true
+      default: null
+      range: null
+
+    width:
+      type: number
+      description: "深度图宽度（像素）"
+      required: true
+      default: null
+      range: [1, 10000]
+
+    height:
+      type: number
+      description: "深度图高度（像素）"
+      required: true
+      default: null
+      range: [1, 10000]
+
+    unit:
+      type: string
+      description: "深度值单位（meters/millimeters）"
+      required: true
+      default: meters
+      range: null
+
+    min_depth:
+      type: number
+      description: "最小深度值（单位同unit）"
+      required: false
+      default: null
+      range: null
+
+    max_depth:
+      type: number
+      description: "最大深度值（单位同unit）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "采集时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    camera_id:
+      type: string
+      description: "相机标识符"
+      required: false
+      default: null
+      range: null
+
+point_cloud:
+  name: point_cloud
+  category: sensor/vision
+  description: "三维点云"
+  size: large
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: point_cloud
+      range: null
+
+    points:
+      type: binary
+      description: "点云数据（float32数组，xyz交错排列，长度=num_points*3*4字节）"
+      required: true
+      default: null
+      range: null
+
+    num_points:
+      type: number
+      description: "点的数量"
+      required: true
+      default: null
+      range: [1, 10000000]
+
+    colors:
+      type: binary
+      description: "颜色数据（uint8数组，RGB交错排列，长度=num_points*3字节）"
+      required: false
+      default: null
+      range: null
+
+    normals:
+      type: binary
+      description: "法向量数据（float32数组，xyz交错排列，长度=num_points*3*4字节）"
+      required: false
+      default: null
+      range: null
+
+    coordinate_frame:
+      type: string
+      description: "坐标系名称"
+      required: false
+      default: world
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "采集时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    sensor_id:
+      type: string
+      description: "传感器标识符"
+      required: false
+      default: null
+      range: null
+
+lidar_scan:
+  name: lidar_scan
+  category: sensor/lidar
+  description: "激光雷达扫描数据"
+  size: large
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: lidar_scan
+      range: null
+
+    points:
+      type: binary
+      description: "点云数据（float32数组，xyzi交错排列，长度=num_points*4*4字节）"
+      required: true
+      default: null
+      range: null
+
+    num_points:
+      type: number
+      description: "点的数量"
+      required: true
+      default: null
+      range: [1, 10000000]
+
+    angle_min:
+      type: number
+      description: "扫描起始角度（弧度）"
+      required: false
+      default: null
+      range: null
+
+    angle_max:
+      type: number
+      description: "扫描结束角度（弧度）"
+      required: false
+      default: null
+      range: null
+
+    range_min:
+      type: number
+      description: "最小测距（米）"
+      required: false
+      default: null
+      range: null
+
+    range_max:
+      type: number
+      description: "最大测距（米）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "采集时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    sensor_id:
+      type: string
+      description: "传感器标识符"
+      required: false
+      default: null
+      range: null
+
+audio:
+  name: audio
+  category: sensor/audio
+  description: "音频数据"
+  size: medium
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: audio
+      range: null
+
+    data:
+      type: binary
+      description: "音频二进制数据"
+      required: true
+      default: null
+      range: null
+
+    format:
+      type: string
+      description: "音频编码格式（pcm/wav/mp3/opus）"
+      required: true
+      default: wav
+      range: null
+
+    sample_rate:
+      type: number
+      description: "采样率（Hz）"
+      required: true
+      default: null
+      range: null
+
+    channels:
+      type: number
+      description: "声道数（1=单声道，2=立体声）"
+      required: true
+      default: 1
+      range: [1, 2]
+
+    duration_ms:
+      type: number
+      description: "音频时长（毫秒）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "采集时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    microphone_id:
+      type: string
+      description: "麦克风标识符"
+      required: false
+      default: null
+      range: null
+
+imu:
+  name: imu
+  category: sensor/motion
+  description: "惯性测量单元数据"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: imu
+      range: null
+
+    accel:
+      type: object
+      description: "加速度计读数（m/s²）"
+      required: true
+      default: null
+      range: null
+      properties:
+        x:
+          type: number
+          description: "x轴加速度"
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          description: "y轴加速度"
+          required: true
+          default: null
+          range: null
+        z:
+          type: number
+          description: "z轴加速度"
+          required: true
+          default: null
+          range: null
+
+    gyro:
+      type: object
+      description: "陀螺仪读数（rad/s）"
+      required: true
+      default: null
+      range: null
+      properties:
+        x:
+          type: number
+          description: "x轴角速度"
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          description: "y轴角速度"
+          required: true
+          default: null
+          range: null
+        z:
+          type: number
+          description: "z轴角速度"
+          required: true
+          default: null
+          range: null
+
+    magnetometer:
+      type: object
+      description: "磁力计读数（微特斯拉）"
+      required: false
+      default: null
+      range: null
+      properties:
+        x:
+          type: number
+          description: "x轴磁场强度"
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          description: "y轴磁场强度"
+          required: true
+          default: null
+          range: null
+        z:
+          type: number
+          description: "z轴磁场强度"
+          required: true
+          default: null
+          range: null
+
+    timestamp_us:
+      type: number
+      description: "采集时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    imu_id:
+      type: string
+      description: "IMU标识符"
+      required: false
+      default: null
+      range: null
+
+gps:
+  name: gps
+  category: sensor/localization
+  description: "GPS定位数据"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: gps
+      range: null
+
+    latitude:
+      type: number
+      description: "纬度（度）"
+      required: true
+      default: null
+      range: [-90, 90]
+
+    longitude:
+      type: number
+      description: "经度（度）"
+      required: true
+      default: null
+      range: [-180, 180]
+
+    altitude:
+      type: number
+      description: "海拔高度（米）"
+      required: false
+      default: null
+      range: null
+
+    accuracy:
+      type: number
+      description: "定位精度（米）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "采集时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    satellite_count:
+      type: number
+      description: "可见卫星数量"
+      required: false
+      default: null
+      range: null
+
+# ============================================================================
+# P0: Perception Results
+# ============================================================================
+
+detections_2d:
+  name: detections_2d
+  category: perception/detection
+  description: "2D目标检测结果"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: detections_2d
+      range: null
+
+    boxes:
+      type: array
+      description: "检测框数组"
+      required: true
+      default: null
+      range: null
+      properties:
+        x_min:
+          type: number
+          description: "左上角x坐标（像素）"
+          required: true
+          default: null
+          range: null
+        y_min:
+          type: number
+          description: "左上角y坐标（像素）"
+          required: true
+          default: null
+          range: null
+        x_max:
+          type: number
+          description: "右下角x坐标（像素）"
+          required: true
+          default: null
+          range: null
+        y_max:
+          type: number
+          description: "右下角y坐标（像素）"
+          required: true
+          default: null
+          range: null
+        label:
+          type: string
+          description: "物体类别"
+          required: true
+          default: null
+          range: null
+        confidence:
+          type: number
+          description: "置信度"
+          required: true
+          default: null
+          range: [0, 1]
+        track_id:
+          type: number
+          description: "跟踪ID"
+          required: false
+          default: null
+          range: null
+
+    image_id:
+      type: string
+      description: "关联的图像ID"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    model_name:
+      type: string
+      description: "检测模型名称"
+      required: false
+      default: null
+      range: null
+
+detections_3d:
+  name: detections_3d
+  category: perception/detection
+  description: "3D目标检测结果"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: detections_3d
+      range: null
+
+    boxes:
+      type: array
+      description: "3D检测框数组"
+      required: true
+      default: null
+      range: null
+      properties:
+        center:
+          type: object
+          description: "中心坐标（米）"
+          required: true
+          default: null
+          range: null
+          properties:
+            x:
+              type: number
+              description: "x坐标"
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              description: "y坐标"
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              description: "z坐标"
+              required: true
+              default: null
+              range: null
+        size:
+          type: object
+          description: "尺寸（米）"
+          required: true
+          default: null
+          range: null
+          properties:
+            length:
+              type: number
+              description: "长度"
+              required: true
+              default: null
+              range: null
+            width:
+              type: number
+              description: "宽度"
+              required: true
+              default: null
+              range: null
+            height:
+              type: number
+              description: "高度"
+              required: true
+              default: null
+              range: null
+        rotation_yaw:
+          type: number
+          description: "偏航角（弧度）"
+          required: true
+          default: null
+          range: null
+        label:
+          type: string
+          description: "物体类别"
+          required: true
+          default: null
+          range: null
+        confidence:
+          type: number
+          description: "置信度"
+          required: true
+          default: null
+          range: [0, 1]
+        track_id:
+          type: number
+          description: "跟踪ID"
+          required: false
+          default: null
+          range: null
+
+    coordinate_frame:
+      type: string
+      description: "坐标系名称"
+      required: false
+      default: world
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+segmentation:
+  name: segmentation
+  category: perception/segmentation
+  description: "语义分割掩码"
+  size: medium
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: segmentation
+      range: null
+
+    mask:
+      type: binary
+      description: "分割掩码（uint8数组，长度=width*height）"
+      required: true
+      default: null
+      range: null
+
+    width:
+      type: number
+      description: "掩码宽度（像素）"
+      required: true
+      default: null
+      range: [1, 10000]
+
+    height:
+      type: number
+      description: "掩码高度（像素）"
+      required: true
+      default: null
+      range: [1, 10000]
+
+    labels:
+      type: object
+      description: "类别ID到标签的映射（例：{0: 'background', 1: 'person', 2: 'car'}）"
+      required: true
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+instance_segmentation:
+  name: instance_segmentation
+  category: perception/segmentation
+  description: "实例分割结果"
+  size: medium
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: instance_segmentation
+      range: null
+
+    masks:
+      type: array
+      description: "实例掩码数组"
+      required: true
+      default: null
+      range: null
+      properties:
+        instance_id:
+          type: number
+          description: "实例ID"
+          required: true
+          default: null
+          range: null
+        mask:
+          type: binary
+          description: "实例掩码（uint8数组，0/1二值）"
+          required: true
+          default: null
+          range: null
+        label:
+          type: string
+          description: "实例类别"
+          required: true
+          default: null
+          range: null
+        confidence:
+          type: number
+          description: "置信度"
+          required: true
+          default: null
+          range: [0, 1]
+
+    width:
+      type: number
+      description: "掩码宽度（像素）"
+      required: true
+      default: null
+      range: [1, 10000]
+
+    height:
+      type: number
+      description: "掩码高度（像素）"
+      required: true
+      default: null
+      range: [1, 10000]
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+human_pose:
+  name: human_pose
+  category: perception/pose
+  description: "人体姿态估计"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: human_pose
+      range: null
+
+    keypoints:
+      type: array
+      description: "关键点数组"
+      required: true
+      default: null
+      range: null
+      properties:
+        name:
+          type: string
+          description: "关键点名称（如nose, left_eye, right_shoulder等）"
+          required: true
+          default: null
+          range: null
+        x:
+          type: number
+          description: "x坐标（像素或米）"
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          description: "y坐标（像素或米）"
+          required: true
+          default: null
+          range: null
+        z:
+          type: number
+          description: "z坐标（米，3D姿态时使用）"
+          required: false
+          default: null
+          range: null
+        confidence:
+          type: number
+          description: "置信度"
+          required: true
+          default: null
+          range: [0, 1]
+
+    person_id:
+      type: number
+      description: "人物ID（多人跟踪时使用）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+# ============================================================================
+# P0: Robot State
+# ============================================================================
+
+joint_state:
+  name: joint_state
+  category: robot/state
+  description: "机器人关节状态"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: joint_state
+      range: null
+
+    joint_names:
+      type: array
+      description: "关节名称列表"
+      required: true
+      default: null
+      range: null
+
+    positions:
+      type: array
+      description: "关节位置（弧度或米，数组长度必须等于joint_names长度）"
+      required: true
+      default: null
+      range: null
+
+    velocities:
+      type: array
+      description: "关节速度（rad/s或m/s，数组长度必须等于joint_names长度）"
+      required: false
+      default: null
+      range: null
+
+    efforts:
+      type: array
+      description: "关节力矩/力（Nm或N，数组长度必须等于joint_names长度）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    robot_id:
+      type: string
+      description: "机器人标识符"
+      required: false
+      default: null
+      range: null
+
+joint_command:
+  name: joint_command
+  category: robot/control
+  description: "机器人关节控制命令"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: joint_command
+      range: null
+
+    joint_names:
+      type: array
+      description: "关节名称列表"
+      required: true
+      default: null
+      range: null
+
+    target_positions:
+      type: array
+      description: "目标位置（弧度或米）"
+      required: false
+      default: null
+      range: null
+
+    target_velocities:
+      type: array
+      description: "目标速度（rad/s或m/s）"
+      required: false
+      default: null
+      range: null
+
+    target_efforts:
+      type: array
+      description: "目标力矩/力（Nm或N）"
+      required: false
+      default: null
+      range: null
+
+    mode:
+      type: string
+      description: "控制模式（position/velocity/effort/trajectory）"
+      required: true
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    command_id:
+      type: string
+      description: "命令ID"
+      required: false
+      default: null
+      range: null
+
+end_effector_pose:
+  name: end_effector_pose
+  category: robot/state
+  description: "末端执行器位姿"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: end_effector_pose
+      range: null
+
+    position:
+      type: object
+      description: "位置（米）"
+      required: true
+      default: null
+      range: null
+      properties:
+        x:
+          type: number
+          description: "x坐标"
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          description: "y坐标"
+          required: true
+          default: null
+          range: null
+        z:
+          type: number
+          description: "z坐标"
+          required: true
+          default: null
+          range: null
+
+    orientation:
+      type: object
+      description: "姿态（可用欧拉角roll/pitch/yaw或四元数w/x/y/z）"
+      required: true
+      default: null
+      range: null
+      properties:
+        roll:
+          type: number
+          description: "滚转角（弧度）"
+          required: false
+          default: null
+          range: null
+        pitch:
+          type: number
+          description: "俯仰角（弧度）"
+          required: false
+          default: null
+          range: null
+        yaw:
+          type: number
+          description: "偏航角（弧度）"
+          required: false
+          default: null
+          range: null
+        w:
+          type: number
+          description: "四元数w分量"
+          required: false
+          default: null
+          range: null
+        x:
+          type: number
+          description: "四元数x分量"
+          required: false
+          default: null
+          range: null
+        y:
+          type: number
+          description: "四元数y分量"
+          required: false
+          default: null
+          range: null
+        z:
+          type: number
+          description: "四元数z分量"
+          required: false
+          default: null
+          range: null
+
+    coordinate_frame:
+      type: string
+      description: "坐标系名称"
+      required: false
+      default: world
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    robot_id:
+      type: string
+      description: "机器人标识符"
+      required: false
+      default: null
+      range: null
+
+gripper_state:
+  name: gripper_state
+  category: robot/state
+  description: "夹爪状态"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: gripper_state
+      range: null
+
+    position:
+      type: number
+      description: "夹爪开合度（0=完全闭合, 1=完全张开）"
+      required: true
+      default: null
+      range: [0, 1]
+
+    force:
+      type: number
+      description: "夹持力（牛顿）"
+      required: false
+      default: null
+      range: null
+
+    is_grasping:
+      type: bool
+      description: "是否正在抓取"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    gripper_id:
+      type: string
+      description: "夹爪标识符"
+      required: false
+      default: null
+      range: null
+
+gripper_command:
+  name: gripper_command
+  category: robot/control
+  description: "夹爪控制命令"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: gripper_command
+      range: null
+
+    target_position:
+      type: number
+      description: "目标开合度（0=完全闭合, 1=完全张开）"
+      required: true
+      default: null
+      range: [0, 1]
+
+    max_force:
+      type: number
+      description: "最大夹持力（牛顿）"
+      required: false
+      default: null
+      range: null
+
+    speed:
+      type: number
+      description: "运动速度（0-1归一化）"
+      required: false
+      default: 0.5
+      range: [0, 1]
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    command_id:
+      type: string
+      description: "命令ID"
+      required: false
+      default: null
+      range: null
+
+# ============================================================================
+# P0: Motion Planning
+# ============================================================================
+
+trajectory:
+  name: trajectory
+  category: robot/planning
+  description: "运动轨迹"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: trajectory
+      range: null
+
+    waypoints:
+      type: array
+      description: "路径点数组"
+      required: true
+      default: null
+      range: null
+      properties:
+        time_ms:
+          type: number
+          description: "相对起始时间（毫秒）"
+          required: true
+          default: null
+          range: null
+        position:
+          type: object
+          description: "位置"
+          required: true
+          default: null
+          range: null
+          properties:
+            x:
+              type: number
+              description: "x坐标"
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              description: "y坐标"
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              description: "z坐标"
+              required: true
+              default: null
+              range: null
+        velocity:
+          type: object
+          description: "速度"
+          required: false
+          default: null
+          range: null
+          properties:
+            vx:
+              type: number
+              description: "x方向速度"
+              required: true
+              default: null
+              range: null
+            vy:
+              type: number
+              description: "y方向速度"
+              required: true
+              default: null
+              range: null
+            vz:
+              type: number
+              description: "z方向速度"
+              required: true
+              default: null
+              range: null
+
+    total_duration_ms:
+      type: number
+      description: "总时长（毫秒）"
+      required: true
+      default: null
+      range: null
+
+    trajectory_id:
+      type: string
+      description: "轨迹ID"
+      required: false
+      default: null
+      range: null
+
+velocity_command:
+  name: velocity_command
+  category: robot/control
+  description: "速度命令（用于移动底盘等）"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: velocity_command
+      range: null
+
+    linear:
+      type: object
+      description: "线速度（m/s）"
+      required: true
+      default: null
+      range: null
+      properties:
+        x:
+          type: number
+          description: "x方向线速度"
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          description: "y方向线速度"
+          required: true
+          default: null
+          range: null
+        z:
+          type: number
+          description: "z方向线速度"
+          required: true
+          default: null
+          range: null
+
+    angular:
+      type: object
+      description: "角速度（rad/s）"
+      required: true
+      default: null
+      range: null
+      properties:
+        x:
+          type: number
+          description: "x轴角速度"
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          description: "y轴角速度"
+          required: true
+          default: null
+          range: null
+        z:
+          type: number
+          description: "z轴角速度"
+          required: true
+          default: null
+          range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+collision_object:
+  name: collision_object
+  category: planning/collision
+  description: "碰撞物体定义"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: collision_object
+      range: null
+
+    object_id:
+      type: string
+      description: "物体ID"
+      required: true
+      default: null
+      range: null
+
+    shape_type:
+      type: string
+      description: "形状类型（box/sphere/cylinder/mesh）"
+      required: true
+      default: null
+      range: null
+
+    pose:
+      type: object
+      description: "物体位姿"
+      required: true
+      default: null
+      range: null
+      properties:
+        position:
+          type: object
+          required: true
+          default: null
+          range: null
+          properties:
+            x:
+              type: number
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              required: true
+              default: null
+              range: null
+        orientation:
+          type: object
+          required: true
+          default: null
+          range: null
+          properties:
+            w:
+              type: number
+              required: true
+              default: null
+              range: null
+            x:
+              type: number
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              required: true
+              default: null
+              range: null
+
+    dimensions:
+      type: object
+      description: "尺寸参数（box: length/width/height, sphere: radius, cylinder: radius/height）"
+      required: true
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+# ============================================================================
+# P0: Navigation
+# ============================================================================
+
+map_2d:
+  name: map_2d
+  category: navigation/map
+  description: "2D占据栅格地图"
+  size: medium
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: map_2d
+      range: null
+
+    data:
+      type: binary
+      description: "栅格数据（int8数组，长度=width*height，0=空闲 100=占据 -1=未知）"
+      required: true
+      default: null
+      range: null
+
+    width:
+      type: number
+      description: "地图宽度（栅格数）"
+      required: true
+      default: null
+      range: [1, 100000]
+
+    height:
+      type: number
+      description: "地图高度（栅格数）"
+      required: true
+      default: null
+      range: [1, 100000]
+
+    resolution:
+      type: number
+      description: "地图分辨率（米/栅格）"
+      required: true
+      default: null
+      range: null
+
+    origin:
+      type: object
+      description: "地图原点的世界坐标（米）"
+      required: true
+      default: null
+      range: null
+      properties:
+        x:
+          type: number
+          description: "原点x坐标"
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          description: "原点y坐标"
+          required: true
+          default: null
+          range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+path:
+  name: path
+  category: navigation/planning
+  description: "导航路径"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: path
+      range: null
+
+    poses:
+      type: array
+      description: "路径点数组"
+      required: true
+      default: null
+      range: null
+      properties:
+        x:
+          type: number
+          description: "x坐标（米）"
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          description: "y坐标（米）"
+          required: true
+          default: null
+          range: null
+        theta:
+          type: number
+          description: "朝向（弧度）"
+          required: true
+          default: null
+          range: null
+
+    path_id:
+      type: string
+      description: "路径ID"
+      required: false
+      default: null
+      range: null
+
+    coordinate_frame:
+      type: string
+      description: "坐标系名称"
+      required: false
+      default: world
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+nav_goal:
+  name: nav_goal
+  category: navigation/planning
+  description: "导航目标点"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: nav_goal
+      range: null
+
+    target:
+      type: object
+      description: "目标位姿"
+      required: true
+      default: null
+      range: null
+      properties:
+        x:
+          type: number
+          description: "目标x坐标（米）"
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          description: "目标y坐标（米）"
+          required: true
+          default: null
+          range: null
+        theta:
+          type: number
+          description: "目标朝向（弧度）"
+          required: true
+          default: null
+          range: null
+
+    tolerance:
+      type: number
+      description: "位置容差（米）"
+      required: false
+      default: 0.1
+      range: null
+
+    goal_id:
+      type: string
+      description: "目标ID"
+      required: true
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+obstacle:
+  name: obstacle
+  category: navigation/obstacle
+  description: "障碍物信息"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: obstacle
+      range: null
+
+    obstacle_id:
+      type: string
+      description: "障碍物ID"
+      required: true
+      default: null
+      range: null
+
+    position:
+      type: object
+      description: "障碍物位置（米）"
+      required: true
+      default: null
+      range: null
+      properties:
+        x:
+          type: number
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          required: true
+          default: null
+          range: null
+        z:
+          type: number
+          required: false
+          default: null
+          range: null
+
+    size:
+      type: object
+      description: "障碍物尺寸（米）"
+      required: true
+      default: null
+      range: null
+      properties:
+        length:
+          type: number
+          required: true
+          default: null
+          range: null
+        width:
+          type: number
+          required: true
+          default: null
+          range: null
+        height:
+          type: number
+          required: false
+          default: null
+          range: null
+
+    velocity:
+      type: object
+      description: "障碍物速度（m/s，动态障碍物使用）"
+      required: false
+      default: null
+      range: null
+      properties:
+        vx:
+          type: number
+          required: true
+          default: null
+          range: null
+        vy:
+          type: number
+          required: true
+          default: null
+          range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+# ============================================================================
+# P0: Task and collaboration (Task & Collaboration)
+# ============================================================================
+
+task:
+  name: task
+  category: task/definition
+  description: "任务描述"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: task
+      range: null
+
+    task_id:
+      type: string
+      description: "任务ID"
+      required: true
+      default: null
+      range: null
+
+    description:
+      type: string
+      description: "任务自然语言描述"
+      required: true
+      default: null
+      range: null
+
+    priority:
+      type: number
+      description: "任务优先级"
+      required: false
+      default: 5
+      range: [0, 10]
+
+    required_capabilities:
+      type: array
+      description: "所需能力列表"
+      required: false
+      default: null
+      range: null
+
+    preconditions:
+      type: array
+      description: "前置条件"
+      required: false
+      default: null
+      range: null
+
+    postconditions:
+      type: array
+      description: "后置条件"
+      required: false
+      default: null
+      range: null
+
+task_status:
+  name: task_status
+  category: task/execution
+  description: "任务执行状态"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: task_status
+      range: null
+
+    task_id:
+      type: string
+      description: "任务ID"
+      required: true
+      default: null
+      range: null
+
+    status:
+      type: string
+      description: "执行状态（pending/running/succeeded/failed/cancelled）"
+      required: true
+      default: null
+      range: null
+
+    progress:
+      type: number
+      description: "执行进度"
+      required: false
+      default: null
+      range: [0, 1]
+
+    current_step:
+      type: string
+      description: "当前步骤"
+      required: false
+      default: null
+      range: null
+
+    error_message:
+      type: string
+      description: "错误信息"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+    executor_id:
+      type: string
+      description: "执行者ID"
+      required: false
+      default: null
+      range: null
+
+task_result:
+  name: task_result
+  category: task/execution
+  description: "任务执行结果"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: task_result
+      range: null
+
+    task_id:
+      type: string
+      description: "任务ID"
+      required: true
+      default: null
+      range: null
+
+    success:
+      type: bool
+      description: "是否成功"
+      required: true
+      default: null
+      range: null
+
+    result_data:
+      type: object
+      description: "结果数据（任务特定的输出）"
+      required: false
+      default: null
+      range: null
+
+    execution_time_ms:
+      type: number
+      description: "执行耗时（毫秒）"
+      required: false
+      default: null
+      range: null
+
+    error_message:
+      type: string
+      description: "错误信息（失败时）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+collaboration_request:
+  name: collaboration_request
+  category: task/collaboration
+  description: "协作请求"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: collaboration_request
+      range: null
+
+    request_id:
+      type: string
+      description: "请求ID"
+      required: true
+      default: null
+      range: null
+
+    requester_id:
+      type: string
+      description: "请求者ID"
+      required: true
+      default: null
+      range: null
+
+    requested_capability:
+      type: string
+      description: "请求的能力"
+      required: true
+      default: null
+      range: null
+
+    task_description:
+      type: string
+      description: "任务描述"
+      required: true
+      default: null
+      range: null
+
+    timeout_ms:
+      type: number
+      description: "超时时间（毫秒）"
+      required: false
+      default: 30000
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+collaboration_response:
+  name: collaboration_response
+  category: task/collaboration
+  description: "协作响应"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: collaboration_response
+      range: null
+
+    request_id:
+      type: string
+      description: "请求ID"
+      required: true
+      default: null
+      range: null
+
+    responder_id:
+      type: string
+      description: "响应者ID"
+      required: true
+      default: null
+      range: null
+
+    accepted:
+      type: bool
+      description: "是否接受"
+      required: true
+      default: null
+      range: null
+
+    estimated_completion_time_ms:
+      type: number
+      description: "预计完成时间（毫秒）"
+      required: false
+      default: null
+      range: null
+
+    rejection_reason:
+      type: string
+      description: "拒绝原因（如果拒绝）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+capability_query:
+  name: capability_query
+  category: task/collaboration
+  description: "能力查询"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: capability_query
+      range: null
+
+    query_id:
+      type: string
+      description: "查询ID"
+      required: true
+      default: null
+      range: null
+
+    querier_id:
+      type: string
+      description: "查询者ID"
+      required: true
+      default: null
+      range: null
+
+    requested_capability:
+      type: string
+      description: "查询的能力（可选，为空表示查询所有能力）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+# ============================================================================
+# P0: Reference Type (Reference Type)
+# ============================================================================
+
+file_ref:
+  name: file_ref
+  category: reference
+  description: "文件路径引用"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: file_ref
+      range: null
+
+    path:
+      type: string
+      description: "文件绝对路径"
+      required: true
+      default: null
+      range: null
+
+    format:
+      type: string
+      description: "文件格式"
+      required: false
+      default: null
+      range: null
+
+    size_bytes:
+      type: number
+      description: "文件大小（字节）"
+      required: false
+      default: null
+      range: null
+
+    checksum:
+      type: string
+      description: "文件校验和（MD5/SHA256）"
+      required: false
+      default: null
+      range: null
+
+topic_ref:
+  name: topic_ref
+  category: reference
+  description: "Zenoh topic引用"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: topic_ref
+      range: null
+
+    topic:
+      type: string
+      description: "Zenoh topic名称"
+      required: true
+      default: null
+      range: null
+
+    data_type:
+      type: string
+      description: "topic中的数据类型"
+      required: true
+      default: null
+      range: null
+
+shm_ref:
+  name: shm_ref
+  category: reference
+  description: "共享内存引用"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: shm_ref
+      range: null
+
+    shm_key:
+      type: string
+      description: "共享内存键"
+      required: true
+      default: null
+      range: null
+
+    data_type:
+      type: string
+      description: "数据类型"
+      required: true
+      default: null
+      range: null
+
+    size_bytes:
+      type: number
+      description: "数据大小（字节）"
+      required: true
+      default: null
+      range: null
+
+    owner_node:
+      type: string
+      description: "创建该共享内存的节点"
+      required: false
+      default: null
+      range: null
+
+database_ref:
+  name: database_ref
+  category: reference
+  description: "数据库记录引用"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: database_ref
+      range: null
+
+    database:
+      type: string
+      description: "数据库名称"
+      required: true
+      default: null
+      range: null
+
+    table:
+      type: string
+      description: "表名"
+      required: true
+      default: null
+      range: null
+
+    primary_key:
+      type: string
+      description: "主键值"
+      required: true
+      default: null
+      range: null
+
+    query_hint:
+      type: string
+      description: "查询提示（可选的SQL片段）"
+      required: false
+      default: null
+      range: null
+
+# ============================================================================
+# P1: Positioning
+# ============================================================================
+
+odometry:
+  name: odometry
+  category: localization/odometry
+  description: "里程计数据"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: odometry
+      range: null
+
+    pose:
+      type: object
+      description: "位姿"
+      required: true
+      default: null
+      range: null
+      properties:
+        position:
+          type: object
+          required: true
+          default: null
+          range: null
+          properties:
+            x:
+              type: number
+              description: "x坐标（米）"
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              description: "y坐标（米）"
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              description: "z坐标（米）"
+              required: true
+              default: null
+              range: null
+        orientation:
+          type: object
+          required: true
+          default: null
+          range: null
+          properties:
+            w:
+              type: number
+              required: true
+              default: null
+              range: null
+            x:
+              type: number
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              required: true
+              default: null
+              range: null
+
+    twist:
+      type: object
+      description: "速度"
+      required: true
+      default: null
+      range: null
+      properties:
+        linear:
+          type: object
+          required: true
+          default: null
+          range: null
+          properties:
+            x:
+              type: number
+              description: "x方向线速度（m/s）"
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              description: "y方向线速度（m/s）"
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              description: "z方向线速度（m/s）"
+              required: true
+              default: null
+              range: null
+        angular:
+          type: object
+          required: true
+          default: null
+          range: null
+          properties:
+            x:
+              type: number
+              description: "x轴角速度（rad/s）"
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              description: "y轴角速度（rad/s）"
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              description: "z轴角速度（rad/s）"
+              required: true
+              default: null
+              range: null
+
+    coordinate_frame:
+      type: string
+      description: "坐标系名称"
+      required: false
+      default: odom
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+pose_estimate:
+  name: pose_estimate
+  category: localization/estimation
+  description: "位姿估计"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: pose_estimate
+      range: null
+
+    position:
+      type: object
+      description: "位置（米）"
+      required: true
+      default: null
+      range: null
+      properties:
+        x:
+          type: number
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          required: true
+          default: null
+          range: null
+        z:
+          type: number
+          required: true
+          default: null
+          range: null
+
+    orientation:
+      type: object
+      description: "姿态（四元数）"
+      required: true
+      default: null
+      range: null
+      properties:
+        w:
+          type: number
+          required: true
+          default: null
+          range: null
+        x:
+          type: number
+          required: true
+          default: null
+          range: null
+        y:
+          type: number
+          required: true
+          default: null
+          range: null
+        z:
+          type: number
+          required: true
+          default: null
+          range: null
+
+    covariance:
+      type: array
+      description: "6x6协方差矩阵（按行展开，36个元素）"
+      required: false
+      default: null
+      range: null
+
+    coordinate_frame:
+      type: string
+      description: "坐标系名称"
+      required: false
+      default: map
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+localization_score:
+  name: localization_score
+  category: localization/evaluation
+  description: "定位置信度"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: localization_score
+      range: null
+
+    score:
+      type: number
+      description: "置信度分数"
+      required: true
+      default: null
+      range: [0, 1]
+
+    position_uncertainty:
+      type: number
+      description: "位置不确定性（米）"
+      required: false
+      default: null
+      range: null
+
+    orientation_uncertainty:
+      type: number
+      description: "姿态不确定性（弧度）"
+      required: false
+      default: null
+      range: null
+
+    num_features:
+      type: number
+      description: "匹配的特征点数量"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+# ============================================================================
+# P1: Semantic & Decision-making
+# ============================================================================
+
+natural_language_command:
+  name: natural_language_command
+  category: semantic/command
+  description: "自然语言命令"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: natural_language_command
+      range: null
+
+    command_id:
+      type: string
+      description: "命令ID"
+      required: true
+      default: null
+      range: null
+
+    text:
+      type: string
+      description: "命令文本"
+      required: true
+      default: null
+      range: null
+
+    language:
+      type: string
+      description: "语言代码（如en, zh）"
+      required: false
+      default: en
+      range: null
+
+    user_id:
+      type: string
+      description: "用户ID"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+vlm_query:
+  name: vlm_query
+  category: semantic/vlm
+  description: "视觉-语言模型查询"
+  size: medium
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: vlm_query
+      range: null
+
+    query_id:
+      type: string
+      description: "查询ID"
+      required: true
+      default: null
+      range: null
+
+    image:
+      type: object
+      description: "输入图像（image类型或image_ref）"
+      required: true
+      default: null
+      range: null
+
+    question:
+      type: string
+      description: "问题文本"
+      required: true
+      default: null
+      range: null
+
+    context:
+      type: string
+      description: "上下文信息"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+vlm_response:
+  name: vlm_response
+  category: semantic/vlm
+  description: "视觉-语言模型响应"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: vlm_response
+      range: null
+
+    query_id:
+      type: string
+      description: "查询ID"
+      required: true
+      default: null
+      range: null
+
+    answer:
+      type: string
+      description: "回答文本"
+      required: true
+      default: null
+      range: null
+
+    confidence:
+      type: number
+      description: "置信度"
+      required: false
+      default: null
+      range: [0, 1]
+
+    grounding:
+      type: array
+      description: "视觉grounding（检测框列表）"
+      required: false
+      default: null
+      range: null
+
+    reasoning:
+      type: string
+      description: "推理过程"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+action_primitive:
+  name: action_primitive
+  category: semantic/action
+  description: "动作原语"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: action_primitive
+      range: null
+
+    action_id:
+      type: string
+      description: "动作ID"
+      required: true
+      default: null
+      range: null
+
+    action_type:
+      type: string
+      description: "动作类型（如pick, place, push, grasp等）"
+      required: true
+      default: null
+      range: null
+
+    parameters:
+      type: object
+      description: "动作参数（动作特定）"
+      required: true
+      default: null
+      range: null
+
+    preconditions:
+      type: array
+      description: "前置条件"
+      required: false
+      default: null
+      range: null
+
+    expected_duration_ms:
+      type: number
+      description: "预期执行时长（毫秒）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+# ============================================================================
+# P1: Object and Capture (Object & Grass)
+# ============================================================================
+
+object_state:
+  name: object_state
+  category: object/state
+  description: "物体状态"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: object_state
+      range: null
+
+    object_id:
+      type: string
+      description: "物体ID"
+      required: true
+      default: null
+      range: null
+
+    label:
+      type: string
+      description: "物体类别"
+      required: true
+      default: null
+      range: null
+
+    pose:
+      type: object
+      description: "物体位姿"
+      required: true
+      default: null
+      range: null
+      properties:
+        position:
+          type: object
+          required: true
+          default: null
+          range: null
+          properties:
+            x:
+              type: number
+              description: "x坐标（米）"
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              description: "y坐标（米）"
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              description: "z坐标（米）"
+              required: true
+              default: null
+              range: null
+        orientation:
+          type: object
+          required: true
+          default: null
+          range: null
+          properties:
+            w:
+              type: number
+              required: true
+              default: null
+              range: null
+            x:
+              type: number
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              required: true
+              default: null
+              range: null
+
+    is_grasped:
+      type: bool
+      description: "是否被抓取"
+      required: false
+      default: false
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+grasp_pose:
+  name: grasp_pose
+  category: object/grasp
+  description: "抓取姿态"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: grasp_pose
+      range: null
+
+    grasp_id:
+      type: string
+      description: "抓取ID"
+      required: true
+      default: null
+      range: null
+
+    object_id:
+      type: string
+      description: "目标物体ID"
+      required: true
+      default: null
+      range: null
+
+    pose:
+      type: object
+      description: "抓取姿态"
+      required: true
+      default: null
+      range: null
+      properties:
+        position:
+          type: object
+          required: true
+          default: null
+          range: null
+          properties:
+            x:
+              type: number
+              description: "x坐标（米）"
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              description: "y坐标（米）"
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              description: "z坐标（米）"
+              required: true
+              default: null
+              range: null
+        orientation:
+          type: object
+          required: true
+          default: null
+          range: null
+          properties:
+            w:
+              type: number
+              required: true
+              default: null
+              range: null
+            x:
+              type: number
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              required: true
+              default: null
+              range: null
+
+    gripper_width:
+      type: number
+      description: "夹爪开度（米）"
+      required: false
+      default: null
+      range: null
+
+    quality_score:
+      type: number
+      description: "抓取质量评分"
+      required: false
+      default: null
+      range: [0, 1]
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+contact_points:
+  name: contact_points
+  category: object/manipulation
+  description: "接触点信息"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: contact_points
+      range: null
+
+    points:
+      type: array
+      description: "接触点数组"
+      required: true
+      default: null
+      range: null
+      properties:
+        position:
+          type: object
+          required: true
+          default: null
+          range: null
+          properties:
+            x:
+              type: number
+              description: "x坐标（米）"
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              description: "y坐标（米）"
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              description: "z坐标（米）"
+              required: true
+              default: null
+              range: null
+        normal:
+          type: object
+          description: "接触法向量"
+          required: true
+          default: null
+          range: null
+          properties:
+            x:
+              type: number
+              required: true
+              default: null
+              range: null
+            y:
+              type: number
+              required: true
+              default: null
+              range: null
+            z:
+              type: number
+              required: true
+              default: null
+              range: null
+        force:
+          type: number
+          description: "接触力（牛顿）"
+          required: false
+          default: null
+          range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+manipulation_primitive:
+  name: manipulation_primitive
+  category: object/manipulation
+  description: "操作原语"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: manipulation_primitive
+      range: null
+
+    primitive_id:
+      type: string
+      description: "原语ID"
+      required: true
+      default: null
+      range: null
+
+    primitive_type:
+      type: string
+      description: "原语类型（如pick, place, push, pull, insert等）"
+      required: true
+      default: null
+      range: null
+
+    object_id:
+      type: string
+      description: "操作对象ID"
+      required: true
+      default: null
+      range: null
+
+    parameters:
+      type: object
+      description: "原语参数"
+      required: true
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+# ============================================================================
+# P1: Diagnosis and debugging (Diagnostics & Debug)
+# ============================================================================
+
+error_report:
+  name: error_report
+  category: diagnostics/error
+  description: "错误报告"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: error_report
+      range: null
+
+    error_id:
+      type: string
+      description: "错误ID"
+      required: true
+      default: null
+      range: null
+
+    severity:
+      type: string
+      description: "严重程度（critical/error/warning/info）"
+      required: true
+      default: null
+      range: null
+
+    component:
+      type: string
+      description: "产生错误的组件"
+      required: true
+      default: null
+      range: null
+
+    message:
+      type: string
+      description: "错误消息"
+      required: true
+      default: null
+      range: null
+
+    stack_trace:
+      type: string
+      description: "堆栈跟踪"
+      required: false
+      default: null
+      range: null
+
+    context:
+      type: object
+      description: "错误上下文（额外信息）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+warning:
+  name: warning
+  category: diagnostics/warning
+  description: "警告信息"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: warning
+      range: null
+
+    warning_id:
+      type: string
+      description: "警告ID"
+      required: true
+      default: null
+      range: null
+
+    component:
+      type: string
+      description: "产生警告的组件"
+      required: true
+      default: null
+      range: null
+
+    message:
+      type: string
+      description: "警告消息"
+      required: true
+      default: null
+      range: null
+
+    suggested_action:
+      type: string
+      description: "建议的处理措施"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+performance_metrics:
+  name: performance_metrics
+  category: diagnostics/performance
+  description: "性能指标"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: performance_metrics
+      range: null
+
+    component:
+      type: string
+      description: "组件名称"
+      required: true
+      default: null
+      range: null
+
+    cpu_usage:
+      type: number
+      description: "CPU使用率（0-1）"
+      required: false
+      default: null
+      range: [0, 1]
+
+    memory_usage_mb:
+      type: number
+      description: "内存使用量（MB）"
+      required: false
+      default: null
+      range: null
+
+    latency_ms:
+      type: number
+      description: "延迟（毫秒）"
+      required: false
+      default: null
+      range: null
+
+    throughput:
+      type: number
+      description: "吞吐量（单位取决于组件）"
+      required: false
+      default: null
+      range: null
+
+    custom_metrics:
+      type: object
+      description: "自定义指标"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null
+
+debug_trace:
+  name: debug_trace
+  category: diagnostics/debug
+  description: "调试跟踪"
+  size: small
+  properties:
+    type:
+      type: string
+      description: "数据格式标识"
+      required: true
+      default: debug_trace
+      range: null
+
+    trace_id:
+      type: string
+      description: "跟踪ID"
+      required: true
+      default: null
+      range: null
+
+    component:
+      type: string
+      description: "组件名称"
+      required: true
+      default: null
+      range: null
+
+    level:
+      type: string
+      description: "日志级别（debug/info/warn/error）"
+      required: true
+      default: debug
+      range: null
+
+    message:
+      type: string
+      description: "调试消息"
+      required: true
+      default: null
+      range: null
+
+    data:
+      type: object
+      description: "调试数据（变量值等）"
+      required: false
+      default: null
+      range: null
+
+    timestamp_us:
+      type: number
+      description: "时间戳（微秒）"
+      required: true
+      default: null
+      range: null

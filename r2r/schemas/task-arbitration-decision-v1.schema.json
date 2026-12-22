@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R2R arbitration decision v1",
+  "description": "Business decision from arbitrate(event, context); identity and version remain in the framework envelope.",
+  "$defs": {
+    "identifier": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,80}$"}
+  },
+  "oneOf": [
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "intent"],
+      "properties": {
+        "kind": {"const": "intent"}, "intent": {"$ref": "#/$defs/identifier"},
+        "slots": {"type": "object"}, "new_instance": {"type": "boolean"}
+      }
+    },
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "slots"],
+      "properties": {
+        "kind": {"const": "update"}, "slots": {"type": "object"},
+        "target": {"$ref": "#/$defs/identifier"}
+      }
+    },
+    {
+      "type": "object", "additionalProperties": false, "required": ["kind"],
+      "properties": {
+        "kind": {"const": "cancel"}, "target": {"$ref": "#/$defs/identifier"},
+        "reason": {"type": "string"}
+      }
+    },
+    {
+      "type": "object", "additionalProperties": false, "required": ["kind"],
+      "properties": {"kind": {"const": "unhandled"}, "reason": {"type": "string"}}
+    }
+  ]
+}

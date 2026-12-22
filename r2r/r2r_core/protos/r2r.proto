@@ -1,0 +1,136 @@
+syntax = "proto3";
+
+package r2r.proto;
+
+service R2RService {
+  // [Auth] 登录换取 Token
+  rpc Login (LoginRequest) returns (LoginResponse);
+  // [Core] 原语调用 (支持 Blob 返回)
+  rpc InvokePrimitive (PrimitiveRequest) returns (PrimitiveResponse);
+  // [Collab] 竞价请求 (支持 KV 约束)
+  rpc RequestBid (BidRequest) returns (BidResponse);
+  // [Discovery] 清单交换
+  rpc ExchangeManifest (ManifestData) returns (ManifestData);
+
+  // [New] 分布式计划分发
+  rpc DispatchPlan (DispatchPlanRequest) returns (DispatchPlanResponse);
+
+  // [New] 请求步骤的输出blob数据
+  rpc RequestStepBlobs (StepBlobsRequest) returns (StepBlobsResponse);
+}
+
+// --- Auth Messages ---
+message LoginRequest {
+  string uuid = 1;
+  int64 timestamp = 2;
+  string signature = 3;
+}
+
+message LoginResponse {
+  bool success = 1;
+  string token = 2;
+  int64 expiry = 3;
+}
+
+// --- Primitive Messages ---
+message BlobData {
+  bytes data = 1;
+  string mime_type = 2;
+  repeated int64 shape = 3;
+  int64 timestamp_us = 4;
+}
+
+message PrimitiveRequest {
+  string request_id = 1;
+  string primitive_name = 2;
+  string params_json = 3;
+  string requester_uid = 4;
+  repeated BlobData blobs = 5;
+}
+
+message PrimitiveResponse {
+  bool success = 1;
+  string message = 2;
+  string result_json = 3;
+  repeated BlobData blobs = 4; 
+}
+
+// --- Bid Messages ---
+message BidRequest {
+  string task_id = 1;
+  double estimated_flops = 2;
+  string model_selector = 3;
+  double energy_cost_joule = 4;
+  double max_latency_ms = 5;
+  repeated string semantic_tags = 6;
+  int32 ttl = 7;
+  string original_requester_uid = 8;
+  map<string, string> requirements = 9;
+}
+
+message BidResponse {
+  string bidder_id = 1;
+  double score = 2;
+  string service_endpoint = 3;
+  string proposed_impl = 4;
+  string proposed_profile = 5;
+}
+
+// --- Discovery Messages ---
+message ManifestData {
+  string uuid = 1;
+  string manifest_yaml = 2;
+  string t1_multicast_group = 3;
+  string t2_media_endpoint = 4;
+}
+
+// --- Distributed Coordination Messages ---
+
+message DistributedTaskUnit {
+  string step_uuid = 1;
+  string primitive_name = 2;
+  string params_json = 3;
+
+  // 启动依赖：必须收到这些信号才能开始
+  repeated string wait_for_uuids = 4;
+
+  string emit_success_uuid = 5;
+  string emit_fail_uuid = 6;
+  string task_session_id = 7;
+  string emit_start_uuid = 8;
+
+  // 显式停止依赖：收到这些信号立即停止 (涵盖正常结束/报错)
+  repeated string stop_on_uuids = 9;
+
+  // 隐式看门狗：如果这些节点掉线(心跳超时)，任务立即终止 (涵盖死机/断网)
+  repeated string watchdog_node_uids = 10;
+
+  // 依赖信号延时时间 (Key: 信号UUID, Value: 延时毫秒数)
+  map<string, int32> signal_delays_ms = 11;
+
+  // 输入blob数据：跨节点传输时携带上游步骤的blob输出
+  repeated BlobData input_blobs = 12;
+}
+
+message DispatchPlanRequest {
+  string session_id = 1;
+  string scheduler_uid = 2;
+  repeated DistributedTaskUnit units = 3; 
+}
+
+message DispatchPlanResponse {
+  bool accepted = 1;
+  string message = 2;
+}
+
+// --- Step Blobs Request/Response ---
+message StepBlobsRequest {
+  string session_id = 1;
+  string step_id = 2;
+}
+
+message StepBlobsResponse {
+  bool success = 1;
+  string message = 2;
+  repeated BlobData blobs = 3;
+}

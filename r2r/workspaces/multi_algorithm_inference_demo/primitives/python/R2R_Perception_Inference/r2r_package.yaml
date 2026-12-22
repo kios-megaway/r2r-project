@@ -1,0 +1,18 @@
+id: R2R.Perception.Inference
+version: 0.3.0
+author: R2R Example
+summary: Resident YOLOv8 ONNX CPU and explicit simulated inference service
+assets:
+- assets/vibration_mock_weights.json
+- assets/temperature_mock_weights.json
+- assets/pressure_mock_weights.json
+- assets/yolov8n.onnx
+- assets/yolov8-provenance.json
+- assets/bus-320.jpg
+- assets/yolov8-labels.json
+dependencies:
+- numpy==1.26.4
+- onnxruntime==1.20.1
+- onnx==1.17.0
+- Pillow==11.1.0
+- assets/yolov8n-seg.onnx

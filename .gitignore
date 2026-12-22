@@ -1,0 +1,234 @@
+# R2R Project - Git Ignore
+
+# ============================================================================
+# 构建产物
+# ============================================================================
+build/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# ============================================================================
+# 编译器和IDE
+# ============================================================================
+# CLion
+.idea/
+cmake-build-*/
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*#
+.#*
+
+# ============================================================================
+# 测试和覆盖率
+# ============================================================================
+# 测试日志
+/tmp/r2r_integration_test/
+*.log
+
+# 覆盖率报告
+*.gcda
+*.gcno
+*.gcov
+coverage.info
+coverage_html/
+callgrind.out*
+
+# Google Test
+test/bin/
+Testing/
+
+# ============================================================================
+# Python
+# ============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 虚拟环境
+venv/
+env/
+ENV/
+
+# Python 包
+*.egg-info/
+dist/
+build/
+*.egg
+*.whl
+
+# ============================================================================
+# 依赖和第三方库
+# ============================================================================
+# pybind11 下载
+_deps/
+
+# vcpkg
+vcpkg_installed/
+
+# ============================================================================
+# 运行时文件
+# ============================================================================
+# 配置文件备份
+*.yaml.bak
+*.yml.bak
+
+# 证书（如果是测试用）
+# 注意：生产环境的证书应加密存储，不在 git 中
+# certs/*.key
+# certs/*.crt
+
+# 临时文件
+*.tmp
+*.temp
+
+# 日志文件
+logs/
+*.log.*
+
+# PID 文件
+*.pid
+
+# ============================================================================
+# 系统文件
+# ============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.directory
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ============================================================================
+# 压缩文件
+# ============================================================================
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# ============================================================================
+# 文档生成
+# ============================================================================
+# Doxygen
+html/
+latex/
+Doxyfile.bak
+
+# ============================================================================
+# 性能分析
+# ============================================================================
+perf.data*
+*.prof
+*.out
+
+# Valgrind
+vgcore.*
+massif.out.*
+
+# ============================================================================
+# 其他
+# ============================================================================
+# 备份文件
+*.bak
+*.backup
+
+# 核心转储
+core
+core.[0-9]*
+!core/
+
+# 分发包的解压副本（测试用），不进版本库；用 r2r/packaging/build_dist.sh 重建
+cluster_test/
+
+# 测试运行产物（时间戳目录，每次 E2E 生成），不进版本库
+test_reports/
+
+# Open-source workspace boundaries
+/.local/
+/archive/
+/artifacts/
+/test_reports/
+/.claude/
+/.impeccable/
+/lab-backend/
+/lab-workbench/
+/lincoverse-web/
+/media/
+/r2r-v050/
+/docs/curriculum/
+
+# Machine-specific settings and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.local.yaml
+*.local.yml
+*.local.json
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+/certs/
+
+# Legacy workspace layout: configuration now lives only in config/.
+/configs/
+/tasks/
+/primitives/
+/r2r_security_config.yaml
+/docs/planning/
+/docs/reports/
+/docs/testing/
+/docs/handoffs/
+/test_logs/
+/node_modules/
+/.pytest_cache/
+/.ruff_cache/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+
+# Runtime outputs are local, never source releases.
+*.pcap
+*.pcapng
+*.sqlite
+*.sqlite3
+*.db
+
+# Local interaction gateway credentials
+*.tokens.json
+*.sqlite3-wal
+*.sqlite3-shm

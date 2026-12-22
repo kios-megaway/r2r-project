@@ -1,0 +1,17 @@
+jobs:
+  - id: svc
+    task: svc_task
+    trigger: { type: boot }
+    ready: { delay_s: 2 }
+    restart: { on: failure, backoff_ms: [1000, 4000], max: 5, window_s: 600 }
+    stop_grace_s: 5
+  - id: dep
+    task: dep_task
+    trigger: { type: boot }
+    after: [svc]
+    ready: { delay_s: 1 }
+    stop_grace_s: 5
+  - id: tick
+    task: tick_task
+    trigger: { type: interval, every_s: 3 }
+    overlap: skip

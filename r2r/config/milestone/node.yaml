@@ -1,0 +1,23 @@
+node:
+  manifest_path: manifest.yaml
+  log_level: info
+network:
+  interface_ip: 127.0.0.1
+  zenoh:
+    mode: peer
+    listen_port: 7475
+    connect: []
+  visualization:
+    port: 30975
+daemon:
+  socket_path: /tmp/r2r-milestone.sock
+tasks:
+  config_path: tasks.yaml
+  journal_dir: logs/sessions
+extensions:
+  python_primitive_dir: ../../primitives/python
+security:
+  local_auth: true
+  cluster_secret: milestone_demo_only
+time_sync:
+  enabled: false

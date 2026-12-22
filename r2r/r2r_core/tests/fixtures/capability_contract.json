@@ -1,0 +1,104 @@
+{
+  "spec": {
+    "id": "R2R.Test.能力",
+    "version": "1.2.3",
+    "spec_declared": true,
+    "summary": "视觉与语言",
+    "args": [
+      {
+        "name": "threshold",
+        "type": "float",
+        "default": -0.0
+      }
+    ],
+    "inputs": [],
+    "outputs": [],
+    "waits": [],
+    "emits": [],
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number",
+          "default": 1.0
+        }
+      }
+    },
+    "execution": {
+      "interruptible": true
+    },
+    "supports_service": true,
+    "script_path": "/local/private/path.py",
+    "resolved": false,
+    "cost": 0.5,
+    "resident": true,
+    "node_requirements": {
+      "gpu": "optional"
+    },
+    "operation_protocol": "r2r.operation.v1",
+    "arbitration": {
+      "monitor": {
+        "conditions": {
+          "visitor": "检测来宾"
+        }
+      }
+    },
+    "extensions": {
+      "custom": {
+        "mode": "safe"
+      }
+    }
+  },
+  "expected": {
+    "schema_version": "r2r.capability.v1",
+    "kind": "primitive",
+    "primitive_reference": "R2R.Test.能力@1.2.3",
+    "resolved": true,
+    "contract_sha256": "78e0595b16e58c2732edd384cd151f9553714c333ee23e1f32e44e45c14c0453",
+    "id": "R2R.Test.能力",
+    "version": "1.2.3",
+    "summary": "视觉与语言",
+    "args": [
+      {
+        "name": "threshold",
+        "type": "float",
+        "default": -0.0
+      }
+    ],
+    "inputs": [],
+    "outputs": [],
+    "waits": [],
+    "emits": [],
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number",
+          "default": 1.0
+        }
+      }
+    },
+    "execution": {
+      "interruptible": true
+    },
+    "supports_service": true,
+    "cost": 0.5,
+    "resident": true,
+    "node_requirements": {
+      "gpu": "optional"
+    },
+    "operation_protocol": "r2r.operation.v1",
+    "arbitration": {
+      "monitor": {
+        "conditions": {
+          "visitor": "检测来宾"
+        }
+      }
+    },
+    "extensions": {
+      "custom": {
+        "mode": "safe"
+      }
+    }
+  }
+}

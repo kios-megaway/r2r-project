@@ -1,0 +1,17 @@
+uuid: "r2r_vision_probe_node"
+morphology:
+  type: "Humanoid"
+capabilities:
+  - id: "R2R.Vision.Probe"
+    description: "报告执行所在 Python 版本与 numpy 路径（命名环境路由验证）"
+    implementations:
+      - name: "VisionProbe"
+        driver: "python_script"
+        profiles:
+          - name: "Default"
+            quality: 1.0
+            params: {}
+            costs:
+              energy: 0.0
+              compute: 0.0
+              latency: 0.1

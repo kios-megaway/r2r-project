@@ -1,0 +1,3352 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "status": "passed",
+  "runtime_version": "0.7.5",
+  "source_head": "b24c68e1b8b11e623cef6457cf0d6d68c20c5be4",
+  "source_state": "0.7.5 production code with uncommitted benchmark additions; exact source hashes below",
+  "scope": "C++ SDK application APIs; same-host separate processes; no Daemon task dispatch",
+  "conclusion": "No universal R2R advantage over ROS 2 C++. Some short-Action results favor R2R; typed large Topic and Service favor rclcpp in this matrix.",
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) i9-14900HX",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "ros_distro": "humble",
+    "ros_packages": {
+      "rmw_fastrtps_cpp": "6.2.11",
+      "rclcpp_action": "16.0.21",
+      "rclcpp": "16.0.21",
+      "rmw_dds_common": "1.6.0",
+      "rmw_cyclonedds_cpp": "1.3.5"
+    },
+    "compiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+  },
+  "timing": {
+    "started_at_utc": "2026-11-30T16:44:57.007315+00:00",
+    "finished_at_utc": "2026-11-30T16:48:21.162355+00:00"
+  },
+  "build_type": "Release (-O3 -DNDEBUG)",
+  "arguments": {
+    "binary": "artifacts/verification/cpp-communication-2026-11-30/build/communication_benchmark",
+    "r2r_build": "artifacts/verification/performance-optimization-2026-11-30/build",
+    "out": "artifacts/verification/cpp-communication-2026-11-30/baseline-final",
+    "date": "2026-11-30",
+    "repeats": 3,
+    "samples": 300,
+    "throughput_samples": 600,
+    "large_samples": 100,
+    "action_samples": 100,
+    "warmup": 30,
+    "windows": [
+      1,
+      4
+    ],
+    "threads": [
+      1
+    ],
+    "sizes": [
+      256,
+      65536,
+      1048576
+    ],
+    "cases": [
+      "topic",
+      "service",
+      "action_short",
+      "action_feedback",
+      "action_cancel"
+    ],
+    "backends": [
+      "r2r",
+      "ros"
+    ],
+    "rmw": [
+      "rmw_cyclonedds_cpp",
+      "rmw_fastrtps_cpp"
+    ],
+    "domain": 174,
+    "seed": 20261130
+  },
+  "binary_sha256": "a085dfc22c4b7e5be1db5299ba920d746c88d8c9f3a7883d6ad01ca6bc8a3760",
+  "key_libraries_sha256": {
+    "libzenohc.so": "de94ba8917610cb439278aacd6f22d8a7c6441b4032bda5d30c4f00351acdc0c",
+    "libr2r_core.so": "cfcdabff88ead6950ad6a1d342dabcf4f4334acf659440900eef17b8a1c4ba74",
+    "librclcpp.so": "cd2a15b5df569fd66e7c9d0c336bff58d92b39932a701a670b6e02611b4f4119",
+    "librmw_cyclonedds_cpp.so": "49c2fb5524cbb9ed51bce6460c9c0f781262b0d30287734018f11f17abde17f0",
+    "librclcpp_action.so": "0c3c4c44b2f5db83afea6b9453d980ce597e2e244f515edf8c5f40f4c8c8eec6",
+    "librmw_fastrtps_cpp.so": "585c7af5428bf7aed6045a826e4f40c17629ada83dc0a1ee367c1621d403baab",
+    "libfastrtps.so": "5b0a6bb929c71de135a3910a9d386c7f080400ef7b2a1f9522e4475e0827076f"
+  },
+  "source_sha256": {
+    "tests/performance/cpp/benchmark_host.hpp": "c637d059deecf18f60deef42461b35ac037427ede6c6a4f49d737e292f39a23a",
+    "tests/performance/cpp/CMakeLists.txt": "ec5fd7846cb33fdea27bc288519cff0160e2dd2120466bc38d4ff58951324884",
+    "tests/performance/cpp/package.xml": "78e2d6d0f1cc5d3c88192f5b45fbb6337259a91fdc44f1a301c1e2ade09b4c0d",
+    "tests/performance/cpp/communication_benchmark.cpp": "a52b50fb6c9bee00697dc5a356aad13e6acd500b5f992bdc710970032afa7e30",
+    "tests/performance/cpp/srv/Echo.srv": "51358522bf9b016762bc11a9c9c9f9c7fb693cca67f3609fd65f5ff8ea9faa25",
+    "tests/performance/cpp/action/Run.action": "719acd27f8778154e6800b8cc5e0cf84d84ddb424949b7b4848a60281f9363e9",
+    "tests/performance/run_cpp_baseline.py": "890cba92d6eb84f19fa76d38986f7c97a814ca1a062baf2f997eb9e79ca862f3",
+    "cpp_sdk/include/r2r/arbitration.hpp": "99e12a74451b574697abdfd2a86511b2e0e8b77e0dce5ce293ff91d30e85740d",
+    "cpp_sdk/include/r2r/primitive.hpp": "b0f0fa2e559047ae7d91ce86dbfbbe2a10acf6a770c3c9a8607317ee65dda68d",
+    "cpp_sdk/include/r2r/device_lease.hpp": "efe9b1a871969e373cbd53df257822e0014d37c9d680b4f8dca0936718a9b4a3",
+    "cpp_sdk/include/r2r/memory.hpp": "4449dd09713601001a830a9db9dadcaa17305d2464804f5bba8347f159fa4178",
+    "cpp_sdk/include/r2r/primitive_abi.h": "dfe456ac4ce32444ac58ab0f5619d6d081b0455bdc7ce988037c06f9593fd708",
+    "cpp_sdk/include/r2r/ros.hpp": "9caab1b0257262ffa9163e0a2edce14fdcd86dab41f3938f6b474b9028f3bdf0",
+    "cpp_sdk/include/r2r/testing.hpp": "a6ca1ac3cda76b1b52fdc4f41e4a54d6a95ea639195cc13c941b271a47b219c7",
+    "cpp_sdk/include/r2r/resources.hpp": "4bb51a9f6441c2ff307f8df0b84754b927fa703841ba27b2a6302866f7755a31",
+    "r2r_core/include/r2r/types.hpp": "67bc180b41e26b9ed970a1e78549c725152a52fc1daf0d1b543bc4098f96ce1c",
+    "r2r_core/include/r2r/system.hpp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r2r_core/include/r2r/collab/task_scheduler.hpp": "a662bc3adad42bd7a26a7fa8b36548611a5a8e575ffeef02bb9c411e85136d55",
+    "r2r_core/include/r2r/collab/foreach_plan.hpp": "2e5e8899b8e1946d0faa81ae887bc0f152fb17595c8df3007d0e6ff097079a66",
+    "r2r_core/include/r2r/collab/milestone_plan.hpp": "e2bce882943b3cfd8279c1304c84589fc14de108e6f477726b9b0f6502f8361f",
+    "r2r_core/include/r2r/collab/session_debugger.hpp": "0f7dcbef5ec75767610bdfaee83933e4aa15b98bd5426c11435323deeb2749ce",
+    "r2r_core/include/r2r/collab/task_goal.hpp": "f77c2b4fcb2e71d595a53233ef1dee0f1aa9df531148c6fe6b1dbf0c1e465b88",
+    "r2r_core/include/r2r/collab/device_authority.hpp": "6f2ca7f4ec3b1c92ef7a0500bbf130033a531b37df7510c38af9d476e41a8301",
+    "r2r_core/include/r2r/collab/task_journal.hpp": "960a7337b09380b4c5f70a4148545703f20faec42cdf3ac6653b19245016e47b",
+    "r2r_core/include/r2r/collab/flow_asset.hpp": "1619fb44f6fd24aaf3ae54d604d2c6fe1a98220ef8287791b21c0ff4ea618423",
+    "r2r_core/include/r2r/collab/task_composition.hpp": "3a1bda21e2ff80145061f244918e506c7ee082de510c952df0cb33f09ee8bd3c",
+    "r2r_core/include/r2r/collab/task_data.hpp": "c73aeb0a2a942eb9a722eff6bac30fe0ade42803a032adb2f3baaa5d31861c9b",
+    "r2r_core/include/r2r/collab/task_control.hpp": "2dfdfa73960424f98e3560aaab26263ebf8a53d97918c6d0b5a584dfcbccc596",
+    "r2r_core/include/r2r/collab/conversation.hpp": "fc5fb76b03226b6ce8a587fa6426792d82d1b96684d53f58bdfa04cbc93b16d6",
+    "r2r_core/include/r2r/collab/task_registry.hpp": "d261c553fff8e528a87ae3a869ffd8ab2f3ecaa76a781c42e5bd9913ae16a85a",
+    "r2r_core/include/r2r/collab/scheduler_policy.hpp": "21572e2d9b2282146eaa8c16c6afaccd23d6f3236b1aeab07c330a2625f5f356",
+    "r2r_core/include/r2r/collab/task_event.hpp": "200a2025619052adc127965bb8085f12da5d1e6f6d35a565f806330e1b32f047",
+    "r2r_core/include/r2r/collab/stsa_bidder.hpp": "a81e8c3e99f67c46c9feeb995a0236009f683f36bc3b8c85bc55ce2b3f5528a0",
+    "r2r_core/include/r2r/collab/stream_capture.hpp": "f70171743a00d8aa61e883274b9f57fc8418d17f4906bac59318b926d5e5564a",
+    "r2r_core/include/r2r/collab/task_arbitration.hpp": "b07e7bc2a97531f0d6ccd6f3cb4a58d35d4e12a06698bfbf65cd49d8ed1f1085",
+    "r2r_core/include/r2r/collab/operation_observation.hpp": "ec284686f84b4a387227b16228fe1580ca547b3f57f0cedeb6b46136c997671e",
+    "r2r_core/include/r2r/collab/collaboration_manager.hpp": "9dc76240d8bd53fe80626ebbc76eaca5ba563ff43d280d0473517f5e977554a6",
+    "r2r_core/include/r2r/collab/task_config_enhancer.hpp": "b27a7221a583d9f46111e77af08dd7ee6bc9d8ca7990e3edb7329ac69df502b2",
+    "r2r_core/include/r2r/collab/plan_validator.hpp": "62632495da5c769a54db5cd29b59f283872515418251a1ad91f26ef13fdf4649",
+    "r2r_core/include/r2r/collab/policies/stsa_policy.hpp": "590e467b147c44464ceca13e9a344e173e1aaa907d755c1db94fa2c329b884c3",
+    "r2r_core/include/r2r/semantic/crdt_graph.hpp": "d0ad733bfa93dd68547a33a8deec04eb411bcbbbd81fa06d56800084f7ffdc3e",
+    "r2r_core/include/r2r/transport/stream_sha256.hpp": "16a7874c8e65c48f0aea6dba681d3b14c5fd7a394af0036cbee1c0f82fd7220c",
+    "r2r_core/include/r2r/transport/file_commit.hpp": "6c48b389ff3ffba7ea45d5fd92259d19cc1df2d6b53a9c8d1d8aed031cba8495",
+    "r2r_core/include/r2r/transport/zenoh_transport.hpp": "8865d54089f4798524dbd5744b17237096dacb33cefbb9baf56c795ffb0665cc",
+    "r2r_core/include/r2r/transport/websocket_transport.hpp": "24c65bcca7178100103f13a6ead45964be01c0f8b63915e13d4263f12adf2d77",
+    "r2r_core/include/r2r/transport/transport_manager.hpp": "538a0d11941956d0508e6a1c163f2aaa705bd5c3e33ee55c59e71f34303a52f2",
+    "r2r_core/include/r2r/transport/transport_layer.hpp": "a7ead5dfe4ba0e4dc346f06aa538dbc591697700966e2d94c7988edcccaaff5c",
+    "r2r_core/include/r2r/transport/grpc_transport.hpp": "fec6f6cda9f9efeac5830cad654ebb72ce2e2551407b31b8cebed41ba8bf58d8",
+    "r2r_core/include/r2r/transport/stream_transport.hpp": "4e54506acd0c517fb284efc45bccec2da88f8c8cb4f8b05f038a5d0cdaeebc2c",
+    "r2r_core/include/r2r/transport/blob_transfer.hpp": "f088b7884199957855300c4115486f84dbf9318de706443d2085183e9f8d477b",
+    "r2r_core/include/r2r/transport/link_metrics.hpp": "894d7b673e8e660c3f5f7eea6aa1b3ad49d091feaac780eb13315fe388c0fd49",
+    "r2r_core/include/r2r/transport/file_transfer_registry.hpp": "97e1cb9f1cd66349dc422a5035161eb095a2fcb4d1520e18fb875d95ba33095b",
+    "r2r_core/include/r2r/python/py_wrappers.hpp": "7167d26c5293f2bbce3439cd42781ca215a833f408a5a07fa08466f8503b9b18",
+    "r2r_core/include/r2r/core/rpc_execution.hpp": "45fc7990c2499517ef8dfe3364f197f35367f73daf433f0938e44f4e66c53c43",
+    "r2r_core/include/r2r/core/crypto.hpp": "0c9dfdf6125f34bce8599dba32a2e38e6522dae490c97a475c64ca0bf23a9654",
+    "r2r_core/include/r2r/core/worker_zenoh_module.hpp": "4ed036382c901f35490691960aefe7e959fd7dd9015e70f51c2e9bc32bd6875f",
+    "r2r_core/include/r2r/core/shm_ring_buffer.hpp": "f0e4adbc978502896f56fcadd6df8292f67ea622e6dbcb778a5fcd231937bd83",
+    "r2r_core/include/r2r/core/r2r_context.hpp": "874707309f66088a8e72c82f217bba78f65453687b2768c538bc4a67e97c037b",
+    "r2r_core/include/r2r/core/primitive_registry.hpp": "e0d4cf375f7bab09124586ee570ad1967ee36b5d0d350e79990cb872b598b5dd",
+    "r2r_core/include/r2r/core/daemon_server.hpp": "24a30882dba351b7ddf3d8518a0e536746c960ddd5b42090e8a660e4ea08949b",
+    "r2r_core/include/r2r/core/config_loader.hpp": "3fc1590656ac189737077a551ef6ab078d98cfea237c883ffb70b2582d3e7e52",
+    "r2r_core/include/r2r/core/signal_router.hpp": "c4d435e1ef96a701ebb0b97999c407cdf8f1ca1e3420387544c3515434de6040",
+    "r2r_core/include/r2r/core/websocket_server.hpp": "2b7e6ed37e5c891b83ffd0b01c579e31129ce7621cabfea9b15616c568b4899a",
+    "r2r_core/include/r2r/core/robot_model.hpp": "75e16e56c2b307230962478768e3a938938c19cb2722a6c388026facff23149f",
+    "r2r_core/include/r2r/core/native_message_codec.hpp": "570122ea8bece6eae9745ef417effe60868f3805d16b5789097f4bd8da8748fd",
+    "r2r_core/include/r2r/core/signal_compiler.hpp": "199da0ad1f36590a03caf16a0f28289206c17fb9643e0bca727803027ec6a773",
+    "r2r_core/include/r2r/core/memory_client.hpp": "e647dc2d2afc02e5684190d2e74032ec3c863e7bb34ac8ee3b590458705d5bd0",
+    "r2r_core/include/r2r/core/manifest_parser.hpp": "f00a4600984e77673e7681a41e531fdfb18182d8db2b8b56ce0d7633763f6bdc",
+    "r2r_core/include/r2r/core/system_signals.hpp": "9526f443cb689d2b5e7d512f88eeb83c3374c675f6fba9e90c256c4056dd2306",
+    "r2r_core/include/r2r/core/worker_cpu_affinity.hpp": "459feb1e415b3d1bdfe46e3a18d0d8194367b38358c23e0c62a63c20637f2771",
+    "r2r_core/include/r2r/core/workflow_service.hpp": "f914dc0dd9509e7daeebd1b8c9b03950df20013fb3ace604ae156496215e7fe9",
+    "r2r_core/include/r2r/core/python_process_pool.hpp": "ef28e7b3457021900e8dec655bbdd136586caaedf14f6f70adc44bc8400f0fdc",
+    "r2r_core/include/r2r/core/signal_statistics.hpp": "b5f35d6e06c7b8eabf19da3f5e7f541d9957a7de0a6fa690141067d679507213",
+    "r2r_core/include/r2r/core/worker_pipe_codec.hpp": "868758737988bcf34b554c79d2edf57d765c050baab6edaafe9836074d4ad771",
+    "r2r_core/include/r2r/core/capture_wire.hpp": "da659046beb58ae963f220601a6bc6216f2cd061647641b6e4eccfd91cc8130d",
+    "r2r_core/include/r2r/core/daemon_protocol.hpp": "212f03f86b3634c8eb0161aee8865490d50ebcc4fa06c9fef5a6b61393a3a3d9",
+    "r2r_core/include/r2r/core/resource_store.hpp": "1954be7d5a861cf1ef65370f4ffe959cb35c7def037cda925b8398bee5ae1047",
+    "r2r_core/include/r2r/core/python_primitive_adapter.hpp": "0ceb4ede5c3ebdf616cbd4fa1f02e37ec2b6572e6bc80d1b85da855bf09e4c67",
+    "r2r_core/include/r2r/core/primitives.hpp": "410c5668f2e357a72e49a1354a041723b6774018f04c455375fae482d95c8983",
+    "r2r_core/include/r2r/core/primitive_spec.hpp": "5f44d70b8cda756a07303860e59e6f408e0cede15faebd28b335fc3f00e5f52a",
+    "r2r_core/include/r2r/core/runtime_resources.hpp": "10f7320218c16a187a409a25e3c9ecb315cfab16e92cad2dbefdd8459e559363",
+    "r2r_core/include/r2r/core/time_manager.hpp": "75c6e824055daf494f435d3a4034a82df5261970190c3442d9620afe155e0520",
+    "r2r_core/include/r2r/core/request_contract.hpp": "72823b9d6c763c73e6fc755ece82d849d9728b798a6465eba0940b364af4596f",
+    "r2r_core/include/r2r/core/auth_manager.hpp": "63f6d08b2759f5f143c7e7735d0862abb515d7df33a91e3b44add62d3e449429",
+    "r2r_core/include/r2r/core/time_barrier.hpp": "0669af3c19ff9d7298b3099b6cb1aa3a17735c28838b9961e3fbd1abdd854259",
+    "r2r_core/include/r2r/core/worker_time.hpp": "95b8c6e4b685ef9244541c5211798b99022cd03357bad256dfc179533bd95e60",
+    "r2r_core/include/r2r/core/primitive_catalog.hpp": "703ec41dfff8469e8fb9572ac9de269b5cc7bcb486ddce15d9942cc55027d4ea",
+    "r2r_core/include/r2r/core/thread_pool.hpp": "0212ada0d90d6ea44bf0f92db97bfb2a9fd1069e5da5f50835a8b02aa0d6e70b",
+    "r2r_core/include/r2r/core/worker_zenoh_bridge.hpp": "2b2c190b5aa7cea511e2122009062197394a843297329bd2d75d740075d0d2b9",
+    "r2r_core/include/r2r/core/worker_cancel.hpp": "24c9826366ef822157ec932387a81c47ba97dd9717695ce7c1724851677154af",
+    "r2r_core/include/r2r/core/signal_wire.hpp": "118bd274e4d714c643aae130cdd3bada0cf764e2a3b1fc14f7f605b43587afe2",
+    "r2r_core/include/r2r/core/msg_types.hpp": "b3fae4e377d3ad22447a898f8e2264d24f7a795000fe4f974ca71604e08449a3",
+    "r2r_core/include/r2r/core/worker_run_loop.hpp": "6c4e46dd5451a48c93efa09ee23f3e5e42915f0f1199395273126e6a0c1aae86",
+    "r2r_core/include/r2r/core/signal_waiter.hpp": "83ba61df6680f66fafa2c5a453e2f49a86347cf1aa090b91e7acc3188719af43",
+    "r2r_core/include/r2r/core/shm_signal_queue.hpp": "72024c14532fb49a915d2b2499e03fcb11c7ebeafdeee220cf1420f994348e72",
+    "r2r_core/include/r2r/core/plugin_loader.hpp": "89b8e92c2ad98493394a328ac9162a0a397a07511270391aaea1115ae32101bc",
+    "r2r_core/include/r2r/core/native_primitive.hpp": "b75a7ac3bf69f262f537b72acb8261478deef70b5db96c6ed7f9374d3eb5382b",
+    "r2r_core/include/r2r/core/memory_store.hpp": "5eabcfb72815b1f5cabc71327ae0b59eee18f1b683ece9db7cb8c4e02b7d23cc",
+    "r2r_core/include/r2r/core/worker_blob_store.hpp": "ba913536d62da63205864290723123c81ad7a34cb8b12a4e6c597b95e424ca76",
+    "r2r_core/include/r2r/core/job_manager.hpp": "72c3c142de295f2030360add0036eb394ddf389f2fb563772b3af84d83d5dadf",
+    "r2r_core/include/r2r/core/stream_manager.hpp": "b054283b6dcb477d0b1b6ba45fceb763ef944c15e1d5c0f098e069388e0c68ec",
+    "r2r_core/include/r2r/core/key_manager.hpp": "101c22109d9b46a0dfd4e072206aa018bb5cbeea431f44389230b485417e9f04",
+    "r2r_core/include/r2r/core/bounded_executor.hpp": "46ce2fadcc479a10d4aea8b405406c40ee8efdb35b39382b8956fa39ff9671ae",
+    "r2r_core/include/r2r/core/primitive_factory.hpp": "8bb38acab5ea2e93419ccafaf455cf9d985993fd8c3d94359f1bdb67ecac5d79",
+    "r2r_core/include/r2r/core/cpu_affinity_policy.hpp": "6f80bf1269de88b6ecb2dc4f49f2089dded87abef0173b11b33c8f2b4bb74511",
+    "r2r_core/include/r2r/core/signal_message.hpp": "6cafd41fccc688de260fac9a0db674a5faee43189ff11985f78d3359c946b3e4",
+    "r2r_core/include/r2r/core/task_launch_ledger.hpp": "71cca222416566483dc7fb4de5a2e841031f19f0ff39a6dda2f083c8b59deac5",
+    "r2r_core/include/r2r/hardware/monitor_backend.hpp": "afd6a90e2c78c61982d5f1392bea148b4a97f75d240a506a0d366ee1b3d71a8c",
+    "r2r_core/include/r2r/hardware/linux_battery.hpp": "c1abcdf803e424eedcc7ece206789eae171ec150812ef41f78782f905f8512c1",
+    "r2r_core/include/r2r/hardware/resource_monitor.hpp": "46ca7f069edafec3effec7e6c8c3922c71b31d51fea14af432aee0cd16abacd4",
+    "r2r_core/include/r2r/safety/guardian.hpp": "11ae0b10dfa92fc01b2325258ee157e98d47f623a2755243a357044496198016",
+    "r2r_core/src/core/worker_zenoh_bridge.cpp": "5d6d6a502841d46ae1afa898014a6c7f6a361a838d06dfaac67d12c98a6fd5aa",
+    "r2r_core/src/core/shm_ring_buffer.cpp": "b080357492b66e07d801db72684c58016a63a2b457c10c71af83b120eb7f4e48",
+    "r2r_core/src/core/native_message_codec.cpp": "6737734b89d5668a38efc6cf8c1303f873fd653cceb3cd071d18cfbcae8c4fe7",
+    "r2r_core/src/core/msg_types.cpp": "3b87a0955cdde8145c2a549e313deabee3c65227accdea405a6dc1929f75799e",
+    "deps/patches/zenoh-0.11-r2r/routing-lifetime.patch": "71bce84cc084cf72d33c6587f2f62ba361e0f13bec5dbba449039ed9e91342b3",
+    "deps/patches/zenoh-0.11-r2r/keyexpr-empty-chunk.patch": "6757141772ddc5c5665c71ed19f73cf16d3b5af4d0e7e313c68a92c5f8e4839a",
+    "deps/patches/zenoh-0.11-r2r/pipeline-ready-batch.patch": "ffc41fb60eca40ea1335edc9855cb00c1c7689f259a2835204145df6d44ff2b1"
+  },
+  "boundaries": [
+    "ROS typed CDR and R2R typed SDK JSON ABI + R2RM/CDR: actual public APIs, different internal costs.",
+    "R2R Zenoh TCP loopback; ROS installed RMW local defaults, not an identical wire-protocol comparison.",
+    "ROS Topic reliable/volatile/keep_last(10); ordinary R2R Topic does not provide full DDS QoS equivalence.",
+    "No disk persistence, payload security, physical cross-host network or task scheduling.",
+    "Service sizes/counts bounded equally to fit the unmodified R2R 64 MiB request ledger.",
+    "CPU aggregates client and server; RSS before/after is a sum, not unique physical memory or peak.",
+    "Window 1 is serial RTT; window >1 is bounded concurrency, not saturation bandwidth.",
+    "Executor threads select ROS only; R2R uses production bridge threads and window business workers.",
+    "Action cancellation includes matched 5 ms startup work before first feedback on both backends."
+  ],
+  "suite": {
+    "aggregation": "median/min/max of per-run statistics; percentiles are not pooled",
+    "expected_runs": 162,
+    "passed_runs": 162,
+    "complete": true,
+    "completed_events": 43605,
+    "cases": {
+      "r2r/action_cancel/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 27060.286,
+            "min": 26935.41,
+            "max": 27503.151
+          },
+          "p95_us": {
+            "median": 29200.154,
+            "min": 29127.752,
+            "max": 29611.577
+          },
+          "p99_us": {
+            "median": 30032.324,
+            "min": 29815.183,
+            "max": 30073.812
+          },
+          "completions_per_s": {
+            "median": 44.95304875226825,
+            "min": 44.51100449926314,
+            "max": 46.48919172572367
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 17.981219500907304,
+            "min": 16.91418170971999,
+            "max": 18.59567669028947
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.75,
+            "min": 50.25,
+            "max": 50.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 51.25,
+            "min": 50.75,
+            "max": 51.25
+          }
+        }
+      },
+      "r2r/action_cancel/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 26860.459,
+            "min": 26780.296,
+            "max": 26993.676
+          },
+          "p95_us": {
+            "median": 28459.833,
+            "min": 28456.211,
+            "max": 28843.604
+          },
+          "p99_us": {
+            "median": 28869.879,
+            "min": 28851.543,
+            "max": 28943.692
+          },
+          "completions_per_s": {
+            "median": 170.54375989924452,
+            "min": 159.08094306752827,
+            "max": 184.7074977330064
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 55.67833007363488,
+            "min": 51.16312796977335,
+            "max": 59.10639927456205
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.5,
+            "min": 50.25,
+            "max": 51.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 51.75,
+            "min": 51.25,
+            "max": 52.0
+          }
+        }
+      },
+      "r2r/action_feedback/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 21728.914,
+            "min": 21608.356,
+            "max": 22643.073
+          },
+          "p95_us": {
+            "median": 23642.88,
+            "min": 23319.975,
+            "max": 24244.621
+          },
+          "p99_us": {
+            "median": 23996.598,
+            "min": 23943.038,
+            "max": 24403.857
+          },
+          "completions_per_s": {
+            "median": 45.39591293940766,
+            "min": 44.157324609864276,
+            "max": 45.89796169860077
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 9.987100846669685,
+            "min": 8.720612722734145,
+            "max": 10.597757906367427
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.5,
+            "min": 50.25,
+            "max": 51.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 50.5,
+            "min": 50.5,
+            "max": 51.0
+          }
+        }
+      },
+      "r2r/action_feedback/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 21567.329,
+            "min": 21522.23,
+            "max": 22100.886
+          },
+          "p95_us": {
+            "median": 23135.681,
+            "min": 23059.462,
+            "max": 23318.29
+          },
+          "p99_us": {
+            "median": 23697.796,
+            "min": 23420.106,
+            "max": 23900.25
+          },
+          "completions_per_s": {
+            "median": 182.5267719865124,
+            "min": 180.74688223060392,
+            "max": 183.72677497435993
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 30.72696997920266,
+            "min": 29.396283995897594,
+            "max": 31.029551237707096
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.25,
+            "min": 49.75,
+            "max": 50.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 50.50390625,
+            "min": 50.3359375,
+            "max": 50.83203125
+          }
+        }
+      },
+      "r2r/action_short/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 244.064,
+            "min": 184.369,
+            "max": 250.676
+          },
+          "p95_us": {
+            "median": 612.626,
+            "min": 251.787,
+            "max": 1097.511
+          },
+          "p99_us": {
+            "median": 804.679,
+            "min": 282.807,
+            "max": 1250.998
+          },
+          "completions_per_s": {
+            "median": 3033.981717812738,
+            "min": 2473.236775091828,
+            "max": 5145.730783564268
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 151.6990858906369,
+            "min": 123.66183875459143,
+            "max": 154.37192350692803
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.25,
+            "min": 50.0,
+            "max": 50.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 50.75,
+            "min": 50.75,
+            "max": 51.5
+          }
+        }
+      },
+      "r2r/action_short/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 240.6,
+            "min": 231.871,
+            "max": 312.91
+          },
+          "p95_us": {
+            "median": 381.01,
+            "min": 344.983,
+            "max": 382.157
+          },
+          "p99_us": {
+            "median": 523.641,
+            "min": 453.745,
+            "max": 557.438
+          },
+          "completions_per_s": {
+            "median": 15184.995382116364,
+            "min": 12357.175762536603,
+            "max": 15491.65677459833
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 455.549861463491,
+            "min": 391.3105658136591,
+            "max": 464.74970323794986
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.75,
+            "min": 50.25,
+            "max": 51.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 52.17578125,
+            "min": 51.99609375,
+            "max": 52.34375
+          }
+        }
+      },
+      "r2r/service/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 42828.557,
+            "min": 42721.223,
+            "max": 44340.086
+          },
+          "p95_us": {
+            "median": 54267.265,
+            "min": 47338.765,
+            "max": 58212.658
+          },
+          "p99_us": {
+            "median": 54267.265,
+            "min": 47338.765,
+            "max": 58212.658
+          },
+          "completions_per_s": {
+            "median": 22.446905984756505,
+            "min": 22.10274427405347,
+            "max": 23.26640233086541
+          },
+          "confirmed_payload_mib_s": {
+            "median": 22.446905984756505,
+            "min": 22.10274427405347,
+            "max": 23.26640233086541
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 109.87169771486079,
+            "min": 109.350419040054,
+            "max": 113.88291667213069
+          },
+          "aggregate_rss_before_mib": {
+            "median": 101.91015625,
+            "min": 97.765625,
+            "max": 106.98828125
+          },
+          "aggregate_rss_after_mib": {
+            "median": 203.94921875,
+            "min": 202.25390625,
+            "max": 206.6015625
+          }
+        }
+      },
+      "r2r/service/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 117889.047,
+            "min": 114224.757,
+            "max": 121173.603
+          },
+          "p95_us": {
+            "median": 166518.684,
+            "min": 139607.154,
+            "max": 205228.191
+          },
+          "p99_us": {
+            "median": 166518.684,
+            "min": 139607.154,
+            "max": 205228.191
+          },
+          "completions_per_s": {
+            "median": 31.698258471820452,
+            "min": 31.318687341505807,
+            "max": 31.771806192483883
+          },
+          "confirmed_payload_mib_s": {
+            "median": 31.698258471820452,
+            "min": 31.318687341505807,
+            "max": 31.771806192483883
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 148.8258290068982,
+            "min": 146.8129866063263,
+            "max": 151.6483808115018
+          },
+          "aggregate_rss_before_mib": {
+            "median": 107.390625,
+            "min": 97.2578125,
+            "max": 108.1484375
+          },
+          "aggregate_rss_after_mib": {
+            "median": 231.33984375,
+            "min": 230.0859375,
+            "max": 231.58984375
+          }
+        }
+      },
+      "r2r/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 169.931,
+            "min": 155.158,
+            "max": 235.977
+          },
+          "p95_us": {
+            "median": 210.01,
+            "min": 198.523,
+            "max": 477.925
+          },
+          "p99_us": {
+            "median": 286.449,
+            "min": 256.447,
+            "max": 587.428
+          },
+          "completions_per_s": {
+            "median": 5675.414529912508,
+            "min": 3731.5087880639085,
+            "max": 6278.625561984078
+          },
+          "confirmed_payload_mib_s": {
+            "median": 1.385599250466921,
+            "min": 0.9110128877109152,
+            "max": 1.532867568843769
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 125.57251123968156,
+            "min": 124.38362626879696,
+            "max": 132.4263390312919
+          },
+          "aggregate_rss_before_mib": {
+            "median": 51.0,
+            "min": 50.75,
+            "max": 51.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 51.25,
+            "min": 51.25,
+            "max": 51.5
+          }
+        }
+      },
+      "r2r/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 190.848,
+            "min": 187.42,
+            "max": 218.911
+          },
+          "p95_us": {
+            "median": 372.842,
+            "min": 302.124,
+            "max": 484.07
+          },
+          "p99_us": {
+            "median": 637.577,
+            "min": 348.564,
+            "max": 735.767
+          },
+          "completions_per_s": {
+            "median": 15724.823555030895,
+            "min": 15242.5396723296,
+            "max": 18844.113982894756
+          },
+          "confirmed_payload_mib_s": {
+            "median": 3.8390682507399645,
+            "min": 3.7213231621898437,
+            "max": 4.600613765355165
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 366.9125496173875,
+            "min": 330.25502623380805,
+            "max": 376.8822796578952
+          },
+          "aggregate_rss_before_mib": {
+            "median": 50.25,
+            "min": 50.25,
+            "max": 50.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 51.75,
+            "min": 51.0,
+            "max": 52.0
+          }
+        }
+      },
+      "r2r/service/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 3205.772,
+            "min": 3121.712,
+            "max": 3213.109
+          },
+          "p95_us": {
+            "median": 5396.092,
+            "min": 5327.11,
+            "max": 6560.651
+          },
+          "p99_us": {
+            "median": 6275.685,
+            "min": 5878.464,
+            "max": 8277.829
+          },
+          "completions_per_s": {
+            "median": 281.49480169038867,
+            "min": 275.8810538946486,
+            "max": 295.1157705475474
+          },
+          "confirmed_payload_mib_s": {
+            "median": 17.593425105649292,
+            "min": 17.242565868415536,
+            "max": 18.444735659221713
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 101.32308122132459,
+            "min": 96.64654858036675,
+            "max": 102.99559345400213
+          },
+          "aggregate_rss_before_mib": {
+            "median": 60.87890625,
+            "min": 60.16015625,
+            "max": 61.1484375
+          },
+          "aggregate_rss_after_mib": {
+            "median": 138.72265625,
+            "min": 138.6171875,
+            "max": 139.76953125
+          }
+        }
+      },
+      "r2r/service/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 307,
+        "metrics": {
+          "p50_us": {
+            "median": 8043.364,
+            "min": 7969.821,
+            "max": 8101.074
+          },
+          "p95_us": {
+            "median": 10973.25,
+            "min": 9534.113,
+            "max": 12539.23
+          },
+          "p99_us": {
+            "median": 14349.541,
+            "min": 11512.236,
+            "max": 16470.165
+          },
+          "completions_per_s": {
+            "median": 467.930659559559,
+            "min": 455.79742966624383,
+            "max": 490.12908363638513
+          },
+          "confirmed_payload_mib_s": {
+            "median": 29.245666222472437,
+            "min": 28.48733935414024,
+            "max": 30.63306772727407
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 158.05465563518607,
+            "min": 155.46881848558638,
+            "max": 158.86099340158987
+          },
+          "aggregate_rss_before_mib": {
+            "median": 61.90625,
+            "min": 61.26171875,
+            "max": 62.53515625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 144.12109375,
+            "min": 142.6328125,
+            "max": 144.56640625
+          }
+        }
+      },
+      "r2r/topic/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 27977.819,
+            "min": 27654.001,
+            "max": 27983.534
+          },
+          "p95_us": {
+            "median": 33908.782,
+            "min": 32683.508,
+            "max": 34272.507
+          },
+          "p99_us": {
+            "median": 35394.695,
+            "min": 34909.959,
+            "max": 36335.655
+          },
+          "completions_per_s": {
+            "median": 35.00111526503647,
+            "min": 34.84294704510198,
+            "max": 35.41633174548495
+          },
+          "confirmed_payload_mib_s": {
+            "median": 35.00111526503647,
+            "min": 34.84294704510198,
+            "max": 35.41633174548495
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 102.2032565739065,
+            "min": 101.99903542699667,
+            "max": 102.78669378305084
+          },
+          "aggregate_rss_before_mib": {
+            "median": 64.05078125,
+            "min": 61.28125,
+            "max": 65.25390625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 63.53125,
+            "min": 61.90234375,
+            "max": 64.18359375
+          }
+        }
+      },
+      "r2r/topic/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 56983.221,
+            "min": 56652.664,
+            "max": 58812.908
+          },
+          "p95_us": {
+            "median": 69671.2,
+            "min": 64542.412,
+            "max": 70643.498
+          },
+          "p99_us": {
+            "median": 72699.045,
+            "min": 71280.917,
+            "max": 72868.962
+          },
+          "completions_per_s": {
+            "median": 68.12075945504986,
+            "min": 66.30287824441118,
+            "max": 68.52780571258575
+          },
+          "confirmed_payload_mib_s": {
+            "median": 68.12075945504986,
+            "min": 66.30287824441118,
+            "max": 68.52780571258575
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 198.9126176087456,
+            "min": 196.6748023951211,
+            "max": 204.21286499278642
+          },
+          "aggregate_rss_before_mib": {
+            "median": 64.609375,
+            "min": 64.06640625,
+            "max": 65.30078125
+          },
+          "aggregate_rss_after_mib": {
+            "median": 69.75,
+            "min": 66.75390625,
+            "max": 70.26171875
+          }
+        }
+      },
+      "r2r/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 68.378,
+            "min": 54.832,
+            "max": 139.056
+          },
+          "p95_us": {
+            "median": 184.824,
+            "min": 67.92,
+            "max": 299.194
+          },
+          "p99_us": {
+            "median": 354.77,
+            "min": 149.97,
+            "max": 446.916
+          },
+          "completions_per_s": {
+            "median": 11654.020565228544,
+            "min": 6470.735387429458,
+            "max": 16915.446842108795
+          },
+          "confirmed_payload_mib_s": {
+            "median": 2.84521986455775,
+            "min": 1.579769381696645,
+            "max": 4.1297477641867175
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 129.41470774858914,
+            "min": 112.7696456140586,
+            "max": 155.3869408697139
+          },
+          "aggregate_rss_before_mib": {
+            "median": 49.5,
+            "min": 49.25,
+            "max": 50.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 49.5,
+            "min": 49.25,
+            "max": 50.25
+          }
+        }
+      },
+      "r2r/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 78.688,
+            "min": 58.023,
+            "max": 196.699
+          },
+          "p95_us": {
+            "median": 167.843,
+            "min": 140.157,
+            "max": 386.357
+          },
+          "p99_us": {
+            "median": 290.45,
+            "min": 201.432,
+            "max": 548.568
+          },
+          "completions_per_s": {
+            "median": 45501.291137053755,
+            "min": 19500.27680642927,
+            "max": 55113.46392529848
+          },
+          "confirmed_payload_mib_s": {
+            "median": 11.108713656507264,
+            "min": 4.760809767194646,
+            "max": 13.455435528637324
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 357.5050747845366,
+            "min": 303.3419409136918,
+            "max": 367.42309283532313
+          },
+          "aggregate_rss_before_mib": {
+            "median": 49.75,
+            "min": 49.75,
+            "max": 50.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 49.75,
+            "min": 49.75,
+            "max": 50.25
+          }
+        }
+      },
+      "r2r/topic/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 1978.59,
+            "min": 1930.532,
+            "max": 2107.266
+          },
+          "p95_us": {
+            "median": 3184.012,
+            "min": 3068.805,
+            "max": 3233.025
+          },
+          "p99_us": {
+            "median": 3600.486,
+            "min": 3497.847,
+            "max": 5440.485
+          },
+          "completions_per_s": {
+            "median": 469.05574372595333,
+            "min": 444.3582468442588,
+            "max": 477.84280503359867
+          },
+          "confirmed_payload_mib_s": {
+            "median": 29.315983982872083,
+            "min": 27.772390427766176,
+            "max": 29.865175314599917
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 98.75417970694372,
+            "min": 97.75881430573693,
+            "max": 100.06522532820338
+          },
+          "aggregate_rss_before_mib": {
+            "median": 51.5,
+            "min": 51.25,
+            "max": 51.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 52.25,
+            "min": 52.0,
+            "max": 52.75
+          }
+        }
+      },
+      "r2r/topic/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 3023.034,
+            "min": 2924.472,
+            "max": 3024.979
+          },
+          "p95_us": {
+            "median": 3246.112,
+            "min": 3168.293,
+            "max": 3301.5
+          },
+          "p99_us": {
+            "median": 3512.061,
+            "min": 3260.049,
+            "max": 3818.559
+          },
+          "completions_per_s": {
+            "median": 1307.556946044543,
+            "min": 1307.03476849505,
+            "max": 1360.7195221760826
+          },
+          "confirmed_payload_mib_s": {
+            "median": 81.72230912778394,
+            "min": 81.68967303094063,
+            "max": 85.04497013600516
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 226.64320398105406,
+            "min": 226.55269320580862,
+            "max": 229.05445289964055
+          },
+          "aggregate_rss_before_mib": {
+            "median": 51.25,
+            "min": 51.0,
+            "max": 51.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 51.875,
+            "min": 51.75,
+            "max": 52.25
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_cancel/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 6503.738,
+            "min": 6477.843,
+            "max": 6538.383
+          },
+          "p95_us": {
+            "median": 6996.387,
+            "min": 6982.312,
+            "max": 7189.437
+          },
+          "p99_us": {
+            "median": 7165.735,
+            "min": 7077.048,
+            "max": 7279.829
+          },
+          "completions_per_s": {
+            "median": 152.12446323396568,
+            "min": 150.8591127771616,
+            "max": 152.1665025348048
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 18.25493558807588,
+            "min": 16.59450240548778,
+            "max": 21.303310354872675
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.25,
+            "min": 37.0,
+            "max": 37.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 37.25,
+            "min": 37.0,
+            "max": 37.5
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_cancel/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 6564.933,
+            "min": 6443.21,
+            "max": 6575.852
+          },
+          "p95_us": {
+            "median": 7372.11,
+            "min": 6971.244,
+            "max": 7453.084
+          },
+          "p99_us": {
+            "median": 7810.086,
+            "min": 7502.624,
+            "max": 8089.178
+          },
+          "completions_per_s": {
+            "median": 596.126000076626,
+            "min": 593.7904165302606,
+            "max": 606.4309332171573
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 59.379041653026064,
+            "min": 48.51447465737259,
+            "max": 59.61260000766261
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.0,
+            "min": 37.5,
+            "max": 38.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.0,
+            "min": 37.5,
+            "max": 38.5
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_feedback/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 12799.626,
+            "min": 12733.08,
+            "max": 12815.39
+          },
+          "p95_us": {
+            "median": 13332.272,
+            "min": 13315.572,
+            "max": 13423.353
+          },
+          "p99_us": {
+            "median": 13493.132,
+            "min": 13406.492,
+            "max": 13680.928
+          },
+          "completions_per_s": {
+            "median": 77.78704930261422,
+            "min": 77.72602931607105,
+            "max": 77.96094094489908
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 8.575703503938898,
+            "min": 8.549863224767815,
+            "max": 9.334445916313706
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.25,
+            "min": 37.25,
+            "max": 38.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.25,
+            "min": 37.25,
+            "max": 38.5
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_feedback/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 12790.12,
+            "min": 12691.245,
+            "max": 12821.86
+          },
+          "p95_us": {
+            "median": 13540.2,
+            "min": 13535.359,
+            "max": 13585.431
+          },
+          "p99_us": {
+            "median": 13986.239,
+            "min": 13800.654,
+            "max": 14113.843
+          },
+          "completions_per_s": {
+            "median": 308.62609821047846,
+            "min": 307.3875268117234,
+            "max": 308.7072945326441
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 33.94887080315263,
+            "min": 27.664877413055102,
+            "max": 37.0448753439173
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.0,
+            "min": 37.25,
+            "max": 38.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.0,
+            "min": 37.5,
+            "max": 38.25
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_short/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 326.534,
+            "min": 280.597,
+            "max": 344.509
+          },
+          "p95_us": {
+            "median": 836.873,
+            "min": 566.886,
+            "max": 930.263
+          },
+          "p99_us": {
+            "median": 1191.244,
+            "min": 763.205,
+            "max": 1377.762
+          },
+          "completions_per_s": {
+            "median": 3089.2780026755004,
+            "min": 2212.710582559787,
+            "max": 3181.4236756417245
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 137.8616926111414,
+            "min": 133.8687134492717,
+            "max": 140.13833689545316
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.0,
+            "min": 37.0,
+            "max": 38.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.0,
+            "min": 37.0,
+            "max": 38.5
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/action_short/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 2012.911,
+            "min": 1813.034,
+            "max": 2239.459
+          },
+          "p95_us": {
+            "median": 4866.842,
+            "min": 4023.014,
+            "max": 6182.489
+          },
+          "p99_us": {
+            "median": 8422.608,
+            "min": 5288.802,
+            "max": 8857.433
+          },
+          "completions_per_s": {
+            "median": 1811.1292862295109,
+            "min": 1490.5355538464191,
+            "max": 1833.557553993396
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 147.9088917087434,
+            "min": 143.628675062816,
+            "max": 149.05355538464192
+          },
+          "aggregate_rss_before_mib": {
+            "median": 38.0,
+            "min": 38.0,
+            "max": 38.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.5859375,
+            "min": 38.2890625,
+            "max": 38.91015625
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 2308.562,
+            "min": 1630.814,
+            "max": 2379.049
+          },
+          "p95_us": {
+            "median": 5887.827,
+            "min": 3310.646,
+            "max": 103922.51
+          },
+          "p99_us": {
+            "median": 5887.827,
+            "min": 3310.646,
+            "max": 103922.51
+          },
+          "completions_per_s": {
+            "median": 90.70729192291476,
+            "min": 36.805031677093154,
+            "max": 492.83413973103296
+          },
+          "confirmed_payload_mib_s": {
+            "median": 90.70729192291476,
+            "min": 36.805031677093154,
+            "max": 492.83413973103296
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 33.41847597160018,
+            "min": 11.622641582239943,
+            "max": 155.63183359927356
+          },
+          "aggregate_rss_before_mib": {
+            "median": 53.48828125,
+            "min": 49.1171875,
+            "max": 53.8046875
+          },
+          "aggregate_rss_after_mib": {
+            "median": 60.73046875,
+            "min": 56.5859375,
+            "max": 67.91796875
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 105216.651,
+            "min": 4633.573,
+            "max": 209161.757
+          },
+          "p95_us": {
+            "median": 216594.562,
+            "min": 213506.179,
+            "max": 485440.14
+          },
+          "p99_us": {
+            "median": 216594.562,
+            "min": 213506.179,
+            "max": 485440.14
+          },
+          "completions_per_s": {
+            "median": 55.86151528158784,
+            "min": 16.974636347384816,
+            "max": 80.47162505064577
+          },
+          "confirmed_payload_mib_s": {
+            "median": 55.86151528158784,
+            "min": 16.974636347384816,
+            "max": 80.47162505064577
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 29.400797516625182,
+            "min": 14.294430608324054,
+            "max": 46.58883555563703
+          },
+          "aggregate_rss_before_mib": {
+            "median": 53.1796875,
+            "min": 50.31640625,
+            "max": 55.7421875
+          },
+          "aggregate_rss_after_mib": {
+            "median": 68.99609375,
+            "min": 67.91796875,
+            "max": 73.765625
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 37.504,
+            "min": 24.072,
+            "max": 40.749
+          },
+          "p95_us": {
+            "median": 48.587,
+            "min": 40.87,
+            "max": 62.493
+          },
+          "p99_us": {
+            "median": 61.8,
+            "min": 55.985,
+            "max": 89.288
+          },
+          "completions_per_s": {
+            "median": 25452.900425877928,
+            "min": 24391.637993618657,
+            "max": 36477.16657042774
+          },
+          "confirmed_payload_mib_s": {
+            "median": 6.2140870180366035,
+            "min": 5.954989744535805,
+            "max": 8.905558244733335
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 121.59055523475915,
+            "min": 84.8430014195931,
+            "max": 162.61091995745772
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.25,
+            "min": 37.25,
+            "max": 38.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 37.5,
+            "min": 37.25,
+            "max": 38.25
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 65.191,
+            "min": 52.232,
+            "max": 66.378
+          },
+          "p95_us": {
+            "median": 92.477,
+            "min": 86.282,
+            "max": 122.157
+          },
+          "p99_us": {
+            "median": 245.786,
+            "min": 213.938,
+            "max": 261.161
+          },
+          "completions_per_s": {
+            "median": 58164.59300198516,
+            "min": 56867.88736746228,
+            "max": 65289.9198892683
+          },
+          "confirmed_payload_mib_s": {
+            "median": 14.200340088375283,
+            "min": 13.883761564321846,
+            "max": 15.939921847965893
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 326.4495994463415,
+            "min": 284.33943683731144,
+            "max": 387.76395334656775
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.5,
+            "min": 36.75,
+            "max": 38.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 38.0,
+            "min": 37.0,
+            "max": 38.25
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 75.131,
+            "min": 72.745,
+            "max": 198.26
+          },
+          "p95_us": {
+            "median": 198.282,
+            "min": 157.521,
+            "max": 284.423
+          },
+          "p99_us": {
+            "median": 294.206,
+            "min": 206.194,
+            "max": 366.397
+          },
+          "completions_per_s": {
+            "median": 10565.311799255694,
+            "min": 4779.688846079872,
+            "max": 11289.463306817017
+          },
+          "confirmed_payload_mib_s": {
+            "median": 660.3319874534809,
+            "min": 298.730552879992,
+            "max": 705.5914566760636
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 150.52617742422692,
+            "min": 111.52607307519699,
+            "max": 176.0885299875949
+          },
+          "aggregate_rss_before_mib": {
+            "median": 39.8984375,
+            "min": 39.22265625,
+            "max": 40.1953125
+          },
+          "aggregate_rss_after_mib": {
+            "median": 42.51953125,
+            "min": 42.34765625,
+            "max": 42.6171875
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/service/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 307,
+        "metrics": {
+          "p50_us": {
+            "median": 257.448,
+            "min": 205.035,
+            "max": 271.269
+          },
+          "p95_us": {
+            "median": 497.066,
+            "min": 384.977,
+            "max": 536.551
+          },
+          "p99_us": {
+            "median": 784.428,
+            "min": 574.867,
+            "max": 811.779
+          },
+          "completions_per_s": {
+            "median": 13898.406002228092,
+            "min": 13241.24443199202,
+            "max": 16857.39037603347
+          },
+          "confirmed_payload_mib_s": {
+            "median": 868.6503751392557,
+            "min": 827.5777769995012,
+            "max": 1053.5868985020918
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 329.46039822866715,
+            "min": 301.91762548516004,
+            "max": 362.1734463121327
+          },
+          "aggregate_rss_before_mib": {
+            "median": 40.0859375,
+            "min": 39.9375,
+            "max": 41.09765625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 44.44921875,
+            "min": 41.57421875,
+            "max": 46.296875
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 2023.41,
+            "min": 1626.708,
+            "max": 2027.917
+          },
+          "p95_us": {
+            "median": 105719.104,
+            "min": 4102.469,
+            "max": 152184.069
+          },
+          "p99_us": {
+            "median": 159492.627,
+            "min": 142720.626,
+            "max": 200236.112
+          },
+          "completions_per_s": {
+            "median": 62.02841724999317,
+            "min": 58.335173214974006,
+            "max": 164.66319529865763
+          },
+          "confirmed_payload_mib_s": {
+            "median": 62.02841724999317,
+            "min": 58.335173214974006,
+            "max": 164.66319529865763
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 20.469377692497748,
+            "min": 20.4173106252409,
+            "max": 46.105694683624144
+          },
+          "aggregate_rss_before_mib": {
+            "median": 65.65625,
+            "min": 65.31640625,
+            "max": 67.68359375
+          },
+          "aggregate_rss_after_mib": {
+            "median": 65.23828125,
+            "min": 58.18359375,
+            "max": 71.4921875
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 104074.962,
+            "min": 4749.934,
+            "max": 111359.139
+          },
+          "p95_us": {
+            "median": 252295.653,
+            "min": 159455.585,
+            "max": 333700.263
+          },
+          "p99_us": {
+            "median": 484370.326,
+            "min": 308617.082,
+            "max": 598346.76
+          },
+          "completions_per_s": {
+            "median": 44.88482828654518,
+            "min": 27.392892968759824,
+            "max": 92.40417867552527
+          },
+          "confirmed_payload_mib_s": {
+            "median": 44.88482828654518,
+            "min": 27.392892968759824,
+            "max": 92.40417867552527
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 25.58435212333075,
+            "min": 15.887877921880698,
+            "max": 39.733796830475875
+          },
+          "aggregate_rss_before_mib": {
+            "median": 64.796875,
+            "min": 60.5,
+            "max": 68.53125
+          },
+          "aggregate_rss_after_mib": {
+            "median": 63.890625,
+            "min": 61.8671875,
+            "max": 65.04296875
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 39.327,
+            "min": 28.201,
+            "max": 56.598
+          },
+          "p95_us": {
+            "median": 95.21,
+            "min": 43.796,
+            "max": 110.708
+          },
+          "p99_us": {
+            "median": 170.986,
+            "min": 50.66,
+            "max": 216.65
+          },
+          "completions_per_s": {
+            "median": 19660.748541057772,
+            "min": 14945.767042421518,
+            "max": 32309.18946582571
+          },
+          "confirmed_payload_mib_s": {
+            "median": 4.799987436781683,
+            "min": 3.648868906841191,
+            "max": 7.887985709430105
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 99.63844694947679,
+            "min": 65.53582847019257,
+            "max": 215.39459643883805
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.25,
+            "min": 37.25,
+            "max": 38.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 37.25,
+            "min": 37.25,
+            "max": 38.0
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 65.675,
+            "min": 48.229,
+            "max": 97.02
+          },
+          "p95_us": {
+            "median": 99.062,
+            "min": 93.851,
+            "max": 153.928
+          },
+          "p99_us": {
+            "median": 220.688,
+            "min": 111.864,
+            "max": 269.699
+          },
+          "completions_per_s": {
+            "median": 57423.587389320826,
+            "min": 37495.27325211566,
+            "max": 71274.89765815632
+          },
+          "confirmed_payload_mib_s": {
+            "median": 14.019430514970905,
+            "min": 9.1541194463173,
+            "max": 17.40109806107332
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 287.1179369466041,
+            "min": 249.96848834743764,
+            "max": 356.3744882907816
+          },
+          "aggregate_rss_before_mib": {
+            "median": 37.5,
+            "min": 37.5,
+            "max": 38.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 37.75,
+            "min": 37.5,
+            "max": 38.0
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 75.857,
+            "min": 69.735,
+            "max": 107.254
+          },
+          "p95_us": {
+            "median": 136.101,
+            "min": 133.263,
+            "max": 161.866
+          },
+          "p99_us": {
+            "median": 235.982,
+            "min": 197.409,
+            "max": 269.267
+          },
+          "completions_per_s": {
+            "median": 11201.736478253211,
+            "min": 9260.242445494214,
+            "max": 11472.053790165812
+          },
+          "confirmed_payload_mib_s": {
+            "median": 700.1085298908257,
+            "min": 578.7651528433884,
+            "max": 717.0033618853632
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 154.33737409157024,
+            "min": 112.01736478253213,
+            "max": 191.20089650276353
+          },
+          "aggregate_rss_before_mib": {
+            "median": 40.44921875,
+            "min": 39.91015625,
+            "max": 40.75390625
+          },
+          "aggregate_rss_after_mib": {
+            "median": 42.95703125,
+            "min": 41.45703125,
+            "max": 42.9921875
+          }
+        }
+      },
+      "rmw_cyclonedds_cpp/topic/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 177.067,
+            "min": 123.899,
+            "max": 188.03
+          },
+          "p95_us": {
+            "median": 286.601,
+            "min": 251.733,
+            "max": 430.909
+          },
+          "p99_us": {
+            "median": 387.342,
+            "min": 305.713,
+            "max": 596.905
+          },
+          "completions_per_s": {
+            "median": 20825.671944643975,
+            "min": 17759.953099515857,
+            "max": 24875.889007265872
+          },
+          "confirmed_payload_mib_s": {
+            "median": 1301.6044965402484,
+            "min": 1109.997068719741,
+            "max": 1554.743062954117
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 331.67852009687834,
+            "min": 295.9992183252643,
+            "max": 347.09453241073294
+          },
+          "aggregate_rss_before_mib": {
+            "median": 40.7421875,
+            "min": 39.9609375,
+            "max": 40.83984375
+          },
+          "aggregate_rss_after_mib": {
+            "median": 44.25,
+            "min": 42.671875,
+            "max": 44.87109375
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_cancel/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 6471.991,
+            "min": 6457.337,
+            "max": 6485.216
+          },
+          "p95_us": {
+            "median": 6872.161,
+            "min": 6792.485,
+            "max": 6902.709
+          },
+          "p99_us": {
+            "median": 6986.611,
+            "min": 6922.183,
+            "max": 7060.368
+          },
+          "completions_per_s": {
+            "median": 153.47974527494645,
+            "min": 153.39154308215544,
+            "max": 153.666040933938
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 18.417569432993577,
+            "min": 18.406985169858654,
+            "max": 18.439924912072563
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.25,
+            "min": 56.0,
+            "max": 56.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.25,
+            "min": 56.0,
+            "max": 56.25
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_cancel/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 6371.3,
+            "min": 6361.66,
+            "max": 6403.262
+          },
+          "p95_us": {
+            "median": 6832.54,
+            "min": 6782.064,
+            "max": 7044.212
+          },
+          "p99_us": {
+            "median": 6958.726,
+            "min": 6938.663,
+            "max": 7273.514
+          },
+          "completions_per_s": {
+            "median": 616.4580072411746,
+            "min": 610.2670920586321,
+            "max": 618.5268803834144
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 54.924038285276886,
+            "min": 49.48215043067316,
+            "max": 61.645800724117464
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.5,
+            "min": 55.5,
+            "max": 56.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.5,
+            "min": 55.5,
+            "max": 56.75
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_feedback/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 12660.828,
+            "min": 12649.362,
+            "max": 12705.654
+          },
+          "p95_us": {
+            "median": 13139.32,
+            "min": 13009.157,
+            "max": 13214.011
+          },
+          "p99_us": {
+            "median": 13222.773,
+            "min": 13203.054,
+            "max": 13466.92
+          },
+          "completions_per_s": {
+            "median": 78.57323748450195,
+            "min": 78.5166151129189,
+            "max": 78.70739970845362
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 9.428788498140234,
+            "min": 9.421993813550268,
+            "max": 9.444887965014436
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.75,
+            "min": 56.0,
+            "max": 56.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.75,
+            "min": 56.25,
+            "max": 57.0
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_feedback/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 12599.595,
+            "min": 12592.452,
+            "max": 12634.995
+          },
+          "p95_us": {
+            "median": 13111.244,
+            "min": 13103.756,
+            "max": 13160.541
+          },
+          "p99_us": {
+            "median": 13350.142,
+            "min": 13173.209,
+            "max": 13550.415
+          },
+          "completions_per_s": {
+            "median": 315.0853898421083,
+            "min": 314.29288869438346,
+            "max": 315.28384402285235
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 28.357685085789747,
+            "min": 25.143431095550678,
+            "max": 28.37554596205671
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.75,
+            "min": 56.25,
+            "max": 56.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.75,
+            "min": 56.5,
+            "max": 56.75
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_short/16/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 156.757,
+            "min": 111.577,
+            "max": 212.862
+          },
+          "p95_us": {
+            "median": 365.399,
+            "min": 205.571,
+            "max": 382.961
+          },
+          "p99_us": {
+            "median": 415.247,
+            "min": 414.795,
+            "max": 431.149
+          },
+          "completions_per_s": {
+            "median": 5409.470793275451,
+            "min": 4815.494721054041,
+            "max": 7819.788083221625
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 224.72308698252195,
+            "min": 182.46172194183794,
+            "max": 234.4104010419362
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.5,
+            "min": 56.5,
+            "max": 56.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.5,
+            "min": 56.5,
+            "max": 56.75
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/action_short/16/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 348.683,
+            "min": 329.324,
+            "max": 410.191
+          },
+          "p95_us": {
+            "median": 584.116,
+            "min": 560.078,
+            "max": 779.294
+          },
+          "p99_us": {
+            "median": 815.916,
+            "min": 804.798,
+            "max": 1000.58
+          },
+          "completions_per_s": {
+            "median": 10647.274619777394,
+            "min": 8965.776599654808,
+            "max": 11207.676451416515
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 266.1818654944348,
+            "min": 254.03033699021958,
+            "max": 280.19191128541297
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.25,
+            "min": 56.0,
+            "max": 56.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.25,
+            "min": 56.25,
+            "max": 56.5
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 1877.474,
+            "min": 1223.374,
+            "max": 10332.385
+          },
+          "p95_us": {
+            "median": 10524.1,
+            "min": 4616.152,
+            "max": 23908.583
+          },
+          "p99_us": {
+            "median": 10524.1,
+            "min": 4616.152,
+            "max": 23908.583
+          },
+          "completions_per_s": {
+            "median": 292.42181779498185,
+            "min": 72.97008897292875,
+            "max": 384.18703939765294
+          },
+          "confirmed_payload_mib_s": {
+            "median": 292.42181779498185,
+            "min": 72.97008897292875,
+            "max": 384.18703939765294
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 60.66111148383994,
+            "min": 23.04318599145119,
+            "max": 76.95310994604786
+          },
+          "aggregate_rss_before_mib": {
+            "median": 66.92578125,
+            "min": 66.23828125,
+            "max": 67.51171875
+          },
+          "aggregate_rss_after_mib": {
+            "median": 75.51171875,
+            "min": 69.98828125,
+            "max": 75.92578125
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 19,
+        "metrics": {
+          "p50_us": {
+            "median": 11575.984,
+            "min": 11304.413,
+            "max": 22832.911
+          },
+          "p95_us": {
+            "median": 22717.663,
+            "min": 21228.139,
+            "max": 42095.538
+          },
+          "p99_us": {
+            "median": 22717.663,
+            "min": 21228.139,
+            "max": 42095.538
+          },
+          "completions_per_s": {
+            "median": 292.3553147395764,
+            "min": 149.8776698458718,
+            "max": 303.905463519652
+          },
+          "confirmed_payload_mib_s": {
+            "median": 292.3553147395764,
+            "min": 149.8776698458718,
+            "max": 303.905463519652
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 92.32273097039254,
+            "min": 63.10638730352498,
+            "max": 111.96517077039813
+          },
+          "aggregate_rss_before_mib": {
+            "median": 68.83203125,
+            "min": 66.67578125,
+            "max": 69.8046875
+          },
+          "aggregate_rss_after_mib": {
+            "median": 91.40625,
+            "min": 87.72265625,
+            "max": 92.40234375
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 42.676,
+            "min": 36.599,
+            "max": 49.169
+          },
+          "p95_us": {
+            "median": 62.984,
+            "min": 56.886,
+            "max": 98.731
+          },
+          "p99_us": {
+            "median": 157.267,
+            "min": 68.209,
+            "max": 191.853
+          },
+          "completions_per_s": {
+            "median": 20814.1929484012,
+            "min": 20782.662604071782,
+            "max": 22784.665919835952
+          },
+          "confirmed_payload_mib_s": {
+            "median": 5.081590075293262,
+            "min": 5.073892237322212,
+            "max": 5.562662578084949
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 208.14192948401202,
+            "min": 75.94888639945319,
+            "max": 277.1021680542904
+          },
+          "aggregate_rss_before_mib": {
+            "median": 55.5,
+            "min": 55.5,
+            "max": 55.75
+          },
+          "aggregate_rss_after_mib": {
+            "median": 55.5,
+            "min": 55.5,
+            "max": 55.75
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 70.608,
+            "min": 66.742,
+            "max": 71.685
+          },
+          "p95_us": {
+            "median": 88.845,
+            "min": 84.832,
+            "max": 92.892
+          },
+          "p99_us": {
+            "median": 126.181,
+            "min": 126.109,
+            "max": 133.524
+          },
+          "completions_per_s": {
+            "median": 55945.00009743754,
+            "min": 53216.488845247426,
+            "max": 55969.21991407232
+          },
+          "confirmed_payload_mib_s": {
+            "median": 13.658447289413463,
+            "min": 12.992306846984235,
+            "max": 13.664360330584062
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 373.12813276048206,
+            "min": 279.7250004871877,
+            "max": 532.1648884524742
+          },
+          "aggregate_rss_before_mib": {
+            "median": 55.75,
+            "min": 55.5,
+            "max": 56.0
+          },
+          "aggregate_rss_after_mib": {
+            "median": 55.75,
+            "min": 55.75,
+            "max": 56.0
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 117.129,
+            "min": 91.833,
+            "max": 194.316
+          },
+          "p95_us": {
+            "median": 201.413,
+            "min": 120.309,
+            "max": 357.305
+          },
+          "p99_us": {
+            "median": 262.125,
+            "min": 254.132,
+            "max": 513.943
+          },
+          "completions_per_s": {
+            "median": 8003.550374946327,
+            "min": 4941.743922322111,
+            "max": 10613.846130223543
+          },
+          "confirmed_payload_mib_s": {
+            "median": 500.22189843414543,
+            "min": 308.8589951451319,
+            "max": 663.3653831389714
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 106.71400499928436,
+            "min": 106.13846130223546,
+            "max": 115.30735818751594
+          },
+          "aggregate_rss_before_mib": {
+            "median": 57.0,
+            "min": 57.0,
+            "max": 57.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 57.25,
+            "min": 57.0,
+            "max": 57.25
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/service/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 307,
+        "metrics": {
+          "p50_us": {
+            "median": 169.011,
+            "min": 168.887,
+            "max": 192.161
+          },
+          "p95_us": {
+            "median": 230.275,
+            "min": 229.255,
+            "max": 338.554
+          },
+          "p99_us": {
+            "median": 346.559,
+            "min": 334.873,
+            "max": 463.101
+          },
+          "completions_per_s": {
+            "median": 22430.252872972,
+            "min": 18076.10428510833,
+            "max": 22490.94135212316
+          },
+          "confirmed_payload_mib_s": {
+            "median": 1401.89080456075,
+            "min": 1129.7565178192706,
+            "max": 1405.6838345076976
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 294.39909259134083,
+            "min": 292.2508517651074,
+            "max": 439.5623717027328
+          },
+          "aggregate_rss_before_mib": {
+            "median": 57.0,
+            "min": 56.75,
+            "max": 57.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 58.0859375,
+            "min": 57.5,
+            "max": 58.12109375
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/1048576/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 2540.428,
+            "min": 2094.154,
+            "max": 3438.144
+          },
+          "p95_us": {
+            "median": 22181.733,
+            "min": 20823.615,
+            "max": 22777.814
+          },
+          "p99_us": {
+            "median": 23668.468,
+            "min": 23481.226,
+            "max": 24187.044
+          },
+          "completions_per_s": {
+            "median": 135.12553063154033,
+            "min": 129.54835698806443,
+            "max": 179.2577999653283
+          },
+          "confirmed_payload_mib_s": {
+            "median": 135.12553063154033,
+            "min": 129.54835698806443,
+            "max": 179.2577999653283
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 32.43012735156967,
+            "min": 29.796122107254813,
+            "max": 37.644137992718946
+          },
+          "aggregate_rss_before_mib": {
+            "median": 69.46875,
+            "min": 68.58984375,
+            "max": 72.29296875
+          },
+          "aggregate_rss_after_mib": {
+            "median": 76.29296875,
+            "min": 74.46875,
+            "max": 76.58984375
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/1048576/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 100,
+        "metrics": {
+          "p50_us": {
+            "median": 11612.736,
+            "min": 11598.739,
+            "max": 21023.804
+          },
+          "p95_us": {
+            "median": 32838.201,
+            "min": 31435.485,
+            "max": 42418.78
+          },
+          "p99_us": {
+            "median": 42653.643,
+            "min": 42023.754,
+            "max": 43462.021
+          },
+          "completions_per_s": {
+            "median": 269.48996571629505,
+            "min": 187.74788364812304,
+            "max": 299.7404409641089
+          },
+          "confirmed_payload_mib_s": {
+            "median": 269.48996571629505,
+            "min": 187.74788364812304,
+            "max": 299.7404409641089
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 59.28779245758491,
+            "min": 46.93697091203076,
+            "max": 71.93770583138613
+          },
+          "aggregate_rss_before_mib": {
+            "median": 72.65234375,
+            "min": 72.4609375,
+            "max": 74.05859375
+          },
+          "aggregate_rss_after_mib": {
+            "median": 95.65234375,
+            "min": 86.59375,
+            "max": 96.93359375
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/256/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 32.858,
+            "min": 22.484,
+            "max": 34.113
+          },
+          "p95_us": {
+            "median": 44.744,
+            "min": 34.549,
+            "max": 48.274
+          },
+          "p99_us": {
+            "median": 95.18,
+            "min": 56.458,
+            "max": 181.682
+          },
+          "completions_per_s": {
+            "median": 28360.45380507482,
+            "min": 26969.504233088435,
+            "max": 38185.40413840681
+          },
+          "confirmed_payload_mib_s": {
+            "median": 6.923938917254595,
+            "min": 6.584351619406356,
+            "max": 9.322608432228225
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 189.0696920338321,
+            "min": 179.79669488725625,
+            "max": 254.56936092271212
+          },
+          "aggregate_rss_before_mib": {
+            "median": 56.0,
+            "min": 55.5,
+            "max": 56.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.0,
+            "min": 55.5,
+            "max": 56.25
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/256/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 86.441,
+            "min": 32.839,
+            "max": 171.077
+          },
+          "p95_us": {
+            "median": 119.017,
+            "min": 41.611,
+            "max": 217.111
+          },
+          "p99_us": {
+            "median": 136.316,
+            "min": 50.285,
+            "max": 292.019
+          },
+          "completions_per_s": {
+            "median": 44481.52556212416,
+            "min": 26645.368135736833,
+            "max": 115350.74219551297
+          },
+          "confirmed_payload_mib_s": {
+            "median": 10.859747451690469,
+            "min": 6.505216830013875,
+            "max": 28.16180229382641
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 296.54350374749436,
+            "min": 266.45368135736834,
+            "max": 384.50247398504325
+          },
+          "aggregate_rss_before_mib": {
+            "median": 55.75,
+            "min": 55.75,
+            "max": 56.25
+          },
+          "aggregate_rss_after_mib": {
+            "median": 56.0,
+            "min": 55.75,
+            "max": 56.5
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/65536/window1/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 300,
+        "metrics": {
+          "p50_us": {
+            "median": 85.286,
+            "min": 68.32,
+            "max": 183.734
+          },
+          "p95_us": {
+            "median": 120.21,
+            "min": 100.37,
+            "max": 373.238
+          },
+          "p99_us": {
+            "median": 181.552,
+            "min": 148.422,
+            "max": 444.268
+          },
+          "completions_per_s": {
+            "median": 11150.848605597532,
+            "min": 5008.0047112637385,
+            "max": 12954.523490739717
+          },
+          "confirmed_payload_mib_s": {
+            "median": 696.9280378498457,
+            "min": 313.00029445398366,
+            "max": 809.6577181712323
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 116.85344326282056,
+            "min": 111.50848605597534,
+            "max": 215.90872484566194
+          },
+          "aggregate_rss_before_mib": {
+            "median": 57.5,
+            "min": 57.25,
+            "max": 57.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 57.5,
+            "min": 57.25,
+            "max": 57.5
+          }
+        }
+      },
+      "rmw_fastrtps_cpp/topic/65536/window4/threads1": {
+        "repeats": 3,
+        "samples_per_repeat": 600,
+        "metrics": {
+          "p50_us": {
+            "median": 142.649,
+            "min": 105.407,
+            "max": 170.209
+          },
+          "p95_us": {
+            "median": 189.972,
+            "min": 177.168,
+            "max": 214.238
+          },
+          "p99_us": {
+            "median": 251.041,
+            "min": 222.784,
+            "max": 327.614
+          },
+          "completions_per_s": {
+            "median": 26985.34803543068,
+            "min": 22556.9557493432,
+            "max": 30730.974645665458
+          },
+          "confirmed_payload_mib_s": {
+            "median": 1686.5842522144176,
+            "min": 1409.80973433395,
+            "max": 1920.685915354091
+          },
+          "aggregate_cpu_core_percent": {
+            "median": 338.35433624014803,
+            "min": 314.8290604133579,
+            "max": 358.5280375327637
+          },
+          "aggregate_rss_before_mib": {
+            "median": 57.25,
+            "min": 57.25,
+            "max": 57.5
+          },
+          "aggregate_rss_after_mib": {
+            "median": 57.75,
+            "min": 57.25,
+            "max": 58.0
+          }
+        }
+      }
+    }
+  },
+  "transport_diagnostic": {
+    "status": "passed",
+    "runs": 54,
+    "skipped": [],
+    "completed_events": 40500,
+    "latency_unit": "microseconds, RTT/2, not synchronized one-way latency",
+    "notes": [
+      "Median and tails are RTT/2, not synchronized one-way latency.",
+      "Sequential stop-and-wait payload rate is not saturation throughput.",
+      "SHM and Zenoh use opaque bytes; ROS uses UInt8MultiArray serialization.",
+      "ros_intra uses one process and ownership transfer; all other modes use two processes.",
+      "R2R daemon/Worker scheduling, CDR envelope, encryption and Python are excluded.",
+      "Per-exchange sequence and full payload content are validated inside the RTT interval.",
+      "Probe and R2R ring/bridge source files are compiled in Release; helpers use the existing R2R library."
+    ],
+    "cases": {
+      "ros/rmw_cyclonedds_cpp/1048576": {
+        "repeats": 3,
+        "samples_per_repeat": 250,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 1105.46,
+            "min": 1047.26,
+            "max": 1469.78
+          },
+          "half_rtt_us_p95": {
+            "median": 52593.8,
+            "min": 51886.3,
+            "max": 55134.9
+          },
+          "half_rtt_us_p99": {
+            "median": 87725.2,
+            "min": 69629.9,
+            "max": 93013.5
+          },
+          "sequential_payload_mib_s": {
+            "median": 171.637,
+            "min": 104.239,
+            "max": 176.981
+          },
+          "initiator_cpu_s": {
+            "median": 0.511405,
+            "min": 0.46708,
+            "max": 0.645483
+          },
+          "elapsed_s": {
+            "median": 2.91313,
+            "min": 2.82516,
+            "max": 4.79668
+          }
+        }
+      },
+      "ros/rmw_cyclonedds_cpp/4096": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 17.7385,
+            "min": 17.4165,
+            "max": 21.753
+          },
+          "half_rtt_us_p95": {
+            "median": 60.475,
+            "min": 33.6735,
+            "max": 60.8515
+          },
+          "half_rtt_us_p99": {
+            "median": 66.695,
+            "min": 43.6065,
+            "max": 91.0185
+          },
+          "sequential_payload_mib_s": {
+            "median": 174.632,
+            "min": 156.753,
+            "max": 176.323
+          },
+          "initiator_cpu_s": {
+            "median": 0.033849,
+            "min": 0.026501,
+            "max": 0.037968
+          },
+          "elapsed_s": {
+            "median": 0.0447369,
+            "min": 0.0443079,
+            "max": 0.0498395
+          }
+        }
+      },
+      "ros/rmw_cyclonedds_cpp/64": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 13.3395,
+            "min": 10.7105,
+            "max": 14.5345
+          },
+          "half_rtt_us_p95": {
+            "median": 22.7875,
+            "min": 20.5395,
+            "max": 30.644
+          },
+          "half_rtt_us_p99": {
+            "median": 39.5145,
+            "min": 29.178,
+            "max": 58.8
+          },
+          "sequential_payload_mib_s": {
+            "median": 4.09962,
+            "min": 3.95547,
+            "max": 4.24361
+          },
+          "initiator_cpu_s": {
+            "median": 0.026383,
+            "min": 0.01919,
+            "max": 0.027467
+          },
+          "elapsed_s": {
+            "median": 0.029776,
+            "min": 0.0287656,
+            "max": 0.0308611
+          }
+        }
+      },
+      "ros/rmw_fastrtps_cpp/1048576": {
+        "repeats": 3,
+        "samples_per_repeat": 250,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 1333.79,
+            "min": 1296.71,
+            "max": 3421.53
+          },
+          "half_rtt_us_p95": {
+            "median": 11563.9,
+            "min": 10925.7,
+            "max": 11651
+          },
+          "half_rtt_us_p99": {
+            "median": 15979.9,
+            "min": 11966.9,
+            "max": 16129.5
+          },
+          "sequential_payload_mib_s": {
+            "median": 263.101,
+            "min": 219.353,
+            "max": 292.843
+          },
+          "initiator_cpu_s": {
+            "median": 0.371498,
+            "min": 0.311262,
+            "max": 0.378676
+          },
+          "elapsed_s": {
+            "median": 1.90041,
+            "min": 1.7074,
+            "max": 2.27943
+          }
+        }
+      },
+      "ros/rmw_fastrtps_cpp/4096": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 18.2625,
+            "min": 17.698,
+            "max": 23.6235
+          },
+          "half_rtt_us_p95": {
+            "median": 29.9645,
+            "min": 27.4605,
+            "max": 37.8585
+          },
+          "half_rtt_us_p99": {
+            "median": 38.82,
+            "min": 34.3105,
+            "max": 94.269
+          },
+          "sequential_payload_mib_s": {
+            "median": 175.855,
+            "min": 174.874,
+            "max": 199.625
+          },
+          "initiator_cpu_s": {
+            "median": 0.037544,
+            "min": 0.03697,
+            "max": 0.038638
+          },
+          "elapsed_s": {
+            "median": 0.0444257,
+            "min": 0.0391358,
+            "max": 0.0446751
+          }
+        }
+      },
+      "ros/rmw_fastrtps_cpp/64": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 18.2475,
+            "min": 10.5105,
+            "max": 18.295
+          },
+          "half_rtt_us_p95": {
+            "median": 35.8255,
+            "min": 27.429,
+            "max": 53.4305
+          },
+          "half_rtt_us_p99": {
+            "median": 44.3665,
+            "min": 36.6235,
+            "max": 64.6575
+          },
+          "sequential_payload_mib_s": {
+            "median": 2.85313,
+            "min": 2.39469,
+            "max": 4.51532
+          },
+          "initiator_cpu_s": {
+            "median": 0.033837,
+            "min": 0.024965,
+            "max": 0.051061
+          },
+          "elapsed_s": {
+            "median": 0.0427847,
+            "min": 0.0270347,
+            "max": 0.0509755
+          }
+        }
+      },
+      "ros_intra/rmw_cyclonedds_cpp/1048576": {
+        "repeats": 3,
+        "samples_per_repeat": 250,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 109.8,
+            "min": 109.323,
+            "max": 111.573
+          },
+          "half_rtt_us_p95": {
+            "median": 171.912,
+            "min": 123.329,
+            "max": 183.796
+          },
+          "half_rtt_us_p99": {
+            "median": 209.459,
+            "min": 155.049,
+            "max": 228.195
+          },
+          "sequential_payload_mib_s": {
+            "median": 8576.46,
+            "min": 7879.44,
+            "max": 9008.94
+          },
+          "initiator_cpu_s": {
+            "median": 0.058875,
+            "min": 0.056599,
+            "max": 0.062659
+          },
+          "elapsed_s": {
+            "median": 0.0582991,
+            "min": 0.0555004,
+            "max": 0.0634563
+          }
+        }
+      },
+      "ros_intra/rmw_cyclonedds_cpp/4096": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 11.7715,
+            "min": 3.7265,
+            "max": 15.9385
+          },
+          "half_rtt_us_p95": {
+            "median": 12.854,
+            "min": 6.0625,
+            "max": 21.095
+          },
+          "half_rtt_us_p99": {
+            "median": 19.2945,
+            "min": 6.474,
+            "max": 59.361
+          },
+          "sequential_payload_mib_s": {
+            "median": 352.97,
+            "min": 246.428,
+            "max": 983.236
+          },
+          "initiator_cpu_s": {
+            "median": 0.0293,
+            "min": 0.010807,
+            "max": 0.042953
+          },
+          "elapsed_s": {
+            "median": 0.0221336,
+            "min": 0.0079457,
+            "max": 0.031703
+          }
+        }
+      },
+      "ros_intra/rmw_cyclonedds_cpp/64": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 10.206,
+            "min": 3.2005,
+            "max": 11.215
+          },
+          "half_rtt_us_p95": {
+            "median": 15.609,
+            "min": 4.6465,
+            "max": 19.055
+          },
+          "half_rtt_us_p99": {
+            "median": 19.0525,
+            "min": 4.944,
+            "max": 23.968
+          },
+          "sequential_payload_mib_s": {
+            "median": 5.57733,
+            "min": 5.10809,
+            "max": 18.0422
+          },
+          "initiator_cpu_s": {
+            "median": 0.029122,
+            "min": 0.009879,
+            "max": 0.032367
+          },
+          "elapsed_s": {
+            "median": 0.0218869,
+            "min": 0.00676583,
+            "max": 0.0238974
+          }
+        }
+      },
+      "ros_intra/rmw_fastrtps_cpp/1048576": {
+        "repeats": 3,
+        "samples_per_repeat": 250,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 109.827,
+            "min": 108.4,
+            "max": 109.944
+          },
+          "half_rtt_us_p95": {
+            "median": 137.83,
+            "min": 126.2,
+            "max": 146.263
+          },
+          "half_rtt_us_p99": {
+            "median": 159.233,
+            "min": 132.52,
+            "max": 194.241
+          },
+          "sequential_payload_mib_s": {
+            "median": 8910.11,
+            "min": 8792.63,
+            "max": 8916.45
+          },
+          "initiator_cpu_s": {
+            "median": 0.057768,
+            "min": 0.056518,
+            "max": 0.058474
+          },
+          "elapsed_s": {
+            "median": 0.0561161,
+            "min": 0.0560761,
+            "max": 0.0568658
+          }
+        }
+      },
+      "ros_intra/rmw_fastrtps_cpp/4096": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 6.95,
+            "min": 4.4875,
+            "max": 11.9225
+          },
+          "half_rtt_us_p95": {
+            "median": 11.0835,
+            "min": 4.686,
+            "max": 21.282
+          },
+          "half_rtt_us_p99": {
+            "median": 12.1805,
+            "min": 5.455,
+            "max": 24.0625
+          },
+          "sequential_payload_mib_s": {
+            "median": 484.334,
+            "min": 294.343,
+            "max": 871.476
+          },
+          "initiator_cpu_s": {
+            "median": 0.021419,
+            "min": 0.011941,
+            "max": 0.034524
+          },
+          "elapsed_s": {
+            "median": 0.0161304,
+            "min": 0.00896467,
+            "max": 0.0265421
+          }
+        }
+      },
+      "ros_intra/rmw_fastrtps_cpp/64": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 4.647,
+            "min": 4.575,
+            "max": 11.3905
+          },
+          "half_rtt_us_p95": {
+            "median": 8.279,
+            "min": 4.655,
+            "max": 18.2095
+          },
+          "half_rtt_us_p99": {
+            "median": 10.888,
+            "min": 6.2825,
+            "max": 19.341
+          },
+          "sequential_payload_mib_s": {
+            "median": 10.4145,
+            "min": 4.85155,
+            "max": 12.4605
+          },
+          "initiator_cpu_s": {
+            "median": 0.013178,
+            "min": 0.011225,
+            "max": 0.029552
+          },
+          "elapsed_s": {
+            "median": 0.0117212,
+            "min": 0.00979655,
+            "max": 0.0251611
+          }
+        }
+      },
+      "shm/none/1048576": {
+        "repeats": 3,
+        "samples_per_repeat": 250,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 168.358,
+            "min": 167.84,
+            "max": 171.791
+          },
+          "half_rtt_us_p95": {
+            "median": 231.6,
+            "min": 217.457,
+            "max": 247.927
+          },
+          "half_rtt_us_p99": {
+            "median": 278.06,
+            "min": 271.543,
+            "max": 304.421
+          },
+          "sequential_payload_mib_s": {
+            "median": 5721.1,
+            "min": 5618.18,
+            "max": 5771.82
+          },
+          "initiator_cpu_s": {
+            "median": 0.077597,
+            "min": 0.077432,
+            "max": 0.081144
+          },
+          "elapsed_s": {
+            "median": 0.0873957,
+            "min": 0.0866278,
+            "max": 0.0889969
+          }
+        }
+      },
+      "shm/none/4096": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 1.307,
+            "min": 1.0875,
+            "max": 2.7295
+          },
+          "half_rtt_us_p95": {
+            "median": 3.912,
+            "min": 3.8235,
+            "max": 5.317
+          },
+          "half_rtt_us_p99": {
+            "median": 4.5085,
+            "min": 4.465,
+            "max": 6.4185
+          },
+          "sequential_payload_mib_s": {
+            "median": 2162.72,
+            "min": 1233.58,
+            "max": 2523.69
+          },
+          "initiator_cpu_s": {
+            "median": 0.003557,
+            "min": 0.003097,
+            "max": 0.006324
+          },
+          "elapsed_s": {
+            "median": 0.00361235,
+            "min": 0.00309567,
+            "max": 0.00633319
+          }
+        }
+      },
+      "shm/none/64": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 0.3545,
+            "min": 0.285,
+            "max": 0.361
+          },
+          "half_rtt_us_p95": {
+            "median": 0.4205,
+            "min": 0.369,
+            "max": 0.4845
+          },
+          "half_rtt_us_p99": {
+            "median": 2.644,
+            "min": 1.9235,
+            "max": 2.8455
+          },
+          "sequential_payload_mib_s": {
+            "median": 147.727,
+            "min": 131.093,
+            "max": 173.155
+          },
+          "initiator_cpu_s": {
+            "median": 0.000827,
+            "min": 0.000705,
+            "max": 0.000931
+          },
+          "elapsed_s": {
+            "median": 0.000826326,
+            "min": 0.000704977,
+            "max": 0.000931175
+          }
+        }
+      },
+      "zenoh/none/1048576": {
+        "repeats": 3,
+        "samples_per_repeat": 250,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 624.706,
+            "min": 533.487,
+            "max": 655.245
+          },
+          "half_rtt_us_p95": {
+            "median": 1096.81,
+            "min": 905.446,
+            "max": 1428.32
+          },
+          "half_rtt_us_p99": {
+            "median": 1392.18,
+            "min": 1232.32,
+            "max": 1664.57
+          },
+          "sequential_payload_mib_s": {
+            "median": 1446.85,
+            "min": 1307.6,
+            "max": 1699.24
+          },
+          "initiator_cpu_s": {
+            "median": 0.29407,
+            "min": 0.251562,
+            "max": 0.334486
+          },
+          "elapsed_s": {
+            "median": 0.345578,
+            "min": 0.29425,
+            "max": 0.382379
+          }
+        }
+      },
+      "zenoh/none/4096": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 24.191,
+            "min": 21.658,
+            "max": 25.213
+          },
+          "half_rtt_us_p95": {
+            "median": 40.4445,
+            "min": 30.5395,
+            "max": 72.0475
+          },
+          "half_rtt_us_p99": {
+            "median": 65.4525,
+            "min": 39.0475,
+            "max": 125.498
+          },
+          "sequential_payload_mib_s": {
+            "median": 143.546,
+            "min": 109.192,
+            "max": 158.724
+          },
+          "initiator_cpu_s": {
+            "median": 0.037455,
+            "min": 0.034478,
+            "max": 0.049029
+          },
+          "elapsed_s": {
+            "median": 0.0544251,
+            "min": 0.0492207,
+            "max": 0.0715483
+          }
+        }
+      },
+      "zenoh/none/64": {
+        "repeats": 3,
+        "samples_per_repeat": 1000,
+        "metrics": {
+          "half_rtt_us_p50": {
+            "median": 22.981,
+            "min": 17.1585,
+            "max": 23.347
+          },
+          "half_rtt_us_p95": {
+            "median": 30.233,
+            "min": 27.926,
+            "max": 42.3985
+          },
+          "half_rtt_us_p99": {
+            "median": 50.397,
+            "min": 39.282,
+            "max": 102.442
+          },
+          "sequential_payload_mib_s": {
+            "median": 2.58393,
+            "min": 2.40176,
+            "max": 2.95982
+          },
+          "initiator_cpu_s": {
+            "median": 0.034465,
+            "min": 0.026041,
+            "max": 0.03539
+          },
+          "elapsed_s": {
+            "median": 0.0472422,
+            "min": 0.0412425,
+            "max": 0.0508253
+          }
+        }
+      }
+    },
+    "binary_sha256": "1d040f35126263d52c0d401bf09674b179c819d82a48c59d101378744fec71c9",
+    "source_sha256": {
+      "tests/performance/transport_probe.cpp": "cd3f026a913b42579f98b1328d20fed8b2068c3749b227aa6f1259e24702308f",
+      "tests/performance/run_transport_probe.py": "95215aca1c53d6b4e92f102f6633e67e5c66c4951fa06133963ace0e4d98b6be",
+      "tests/performance/CMakeLists.txt": "8be38bc915f63e782cff918123a17af8ebb6c6f020ff3e4834bd467fa6b92cf7"
+    }
+  },
+  "supplementary": {
+    "ros_action_concurrency": {
+      "status": "passed",
+      "runs": 4,
+      "completed_events": 12000,
+      "window": 4,
+      "samples_per_run": 3000,
+      "repeats_per_rmw": 2
+    },
+    "four_thread_timeout_recheck": {
+      "status": "passed",
+      "runs": 3,
+      "completed_events": 900
+    },
+    "four_thread_matrix": {
+      "status": "passed",
+      "runs": 36,
+      "completed_events": 9690,
+      "repeats": 1,
+      "qualification": "executor sensitivity diagnostic; not a three-repeat baseline"
+    },
+    "unresolved_observation": "First four-thread extension had one Fast DDS Topic 256 B window-1 timeout. Same-case three-repeat and full 36-case reruns passed. Cause remains unassigned; failed run is excluded from the primary matrix."
+  },
+  "evidence_root_relative_to_project": "artifacts/verification/cpp-communication-2026-11-30",
+  "evidence_files": {
+    "baseline-final/manifest.json": "1b899039037c4aa7d8f9ebf4f7cbe5559412f8c2497bf89d23b8b95e69f54d8d",
+    "baseline-final/summary.json": "97f1891fa303a7edf962d3a9c47ec39b0f6186ddde868dde6936868b76c164b1",
+    "transport.json": "9afbf73ee5fc1f4b1feeb48bcc76d34378024e77bfb24779eb0b83620d926707",
+    "executor-four/manifest.json": "6ca42bd8e685a554938a6c49d4d1934c6b67ccd720a3491876b1cddf0bc18840",
+    "executor-four-repeat/summary.json": "60c09be3ecd781f8ec9762f9fc684379ee0cfc5c776e294350af414fcd6bd846"
+  },
+  "reproduce": "tests/performance/README.md#c-sdk-topic--service--action-baseline"
+}

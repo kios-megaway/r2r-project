@@ -1,0 +1,52 @@
+{
+  "texts": [
+    {
+      "file": "EPL-2.0.txt",
+      "source": "https://raw.githubusercontent.com/spdx/license-list-data/v3.25.0/text/EPL-2.0.txt",
+      "sha256": "61616a4066701bc7888ad910de1633dbc55eb4d4d30d930feef55afb9492e33c"
+    },
+    {
+      "file": "Apache-2.0.txt",
+      "source": "https://raw.githubusercontent.com/spdx/license-list-data/v3.25.0/text/Apache-2.0.txt",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    }
+  ],
+  "components": [
+    {
+      "name": "keyed-set",
+      "version": "0.4.5",
+      "distributed_license": "EPL-2.0",
+      "basis": "Published crate manifest license declaration; original complete crate source and manifest are included. Upstream archive omits a standalone license text, so supply the standard license text separately."
+    },
+    {
+      "name": "token-cell",
+      "version": "1.5.0",
+      "distributed_license": "EPL-2.0",
+      "basis": "Published crate manifest license declaration; original complete crate source and manifest are included. Upstream archive omits a standalone license text, so supply the standard license text separately."
+    },
+    {
+      "name": "validated_struct",
+      "version": "2.1.0",
+      "distributed_license": "EPL-2.0",
+      "basis": "Published crate manifest license declaration; original complete crate source and manifest are included. Upstream archive omits a standalone license text, so supply the standard license text separately."
+    },
+    {
+      "name": "validated_struct_macros",
+      "version": "2.1.0",
+      "distributed_license": "EPL-2.0",
+      "basis": "Published crate manifest license declaration; original complete crate source and manifest are included. Upstream archive omits a standalone license text, so supply the standard license text separately."
+    },
+    {
+      "name": "shared_memory",
+      "version": "0.12.4",
+      "distributed_license": "Apache-2.0",
+      "basis": "Published crate manifest license declaration; original complete crate source and manifest are included. Upstream archive omits a standalone license text, so supply the standard license text separately."
+    },
+    {
+      "name": "stop-token",
+      "version": "0.7.0",
+      "distributed_license": "Apache-2.0",
+      "basis": "Published crate manifest license declaration; original complete crate source and manifest are included. Upstream archive omits a standalone license text, so supply the standard license text separately."
+    }
+  ]
+}

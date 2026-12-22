@@ -1,0 +1,33 @@
+tasks:
+  - id: multi_algorithm_inference
+    name: 多算法常驻模拟推理
+    type: graph
+    operations:
+      steps: [inference]
+      ready_timeout_ms: 15000
+      operation_timeout_ms: 20000
+    steps:
+      - step_id: inference
+        action: R2R.Perception.Inference
+        # Operations auto-filling background/channel; do not manually overwrite channel.
+        params:
+          simulation_delay_ms: 30
+          algorithms:
+            - id: vibration
+              description: 机械振动异常评分（模拟）
+              version: 1.0.0-sim
+              input_format: r2r.features.v1
+              output_format: r2r.anomaly.v1
+              weights_asset: assets/vibration_mock_weights.json
+            - id: temperature
+              description: 温度偏离评分（模拟）
+              version: 1.0.0-sim
+              input_format: r2r.features.v1
+              output_format: r2r.anomaly.v1
+              weights_asset: assets/temperature_mock_weights.json
+            - id: pressure
+              description: 压力偏离评分（模拟）
+              version: 1.0.0-sim
+              input_format: r2r.features.v1
+              output_format: r2r.anomaly.v1
+              weights_asset: assets/pressure_mock_weights.json

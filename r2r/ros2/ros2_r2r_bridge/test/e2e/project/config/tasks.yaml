@@ -1,0 +1,27 @@
+tasks:
+  # R2R → ROS:5 Twist, 3 Mixed Pose → Bridge Discarded by Type, ROS Collection x = 0,1,3,4
+  - id: "to_ros"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.TwistPub", params: { topic: "demo/to_ros", wrong: true } }
+  # ROS →R2R: probe 5Hz continuous hair/ros_twist
+  - id: "from_ros"
+    type: "graph"
+    steps:
+      - { step_id: "s", action: "R2R.Demo.TwistSub", params: { topic: "demo/from_ros", output_file: "/tmp/r2r_br_from_ros.json" } }
+  # @r2r.blob: R2R Issue 4MB Tensor (reference only in frame) Pull back the bridge → ROS complete data
+  - id: "tensor_to_ros"
+    type: "graph"
+    steps:
+      - { step_id: "p", action: "R2R.Demo.TensorPub", params: { topic: "demo/tensor_to_ros", output_file: "/tmp/r2r_br_tensor_pub.json" } }
+  # @r2r.blob Reverse: ROS Flow 4MB Tensor # Bridge Moves to your sidewalk R2R Walker Cross Process
+  - id: "tensor_from_ros"
+    type: "graph"
+    steps:
+      - { step_id: "s", action: "R2R.Demo.TensorSub", params: { topic: "demo/tensor_from_ros", output_file: "/tmp/r2r_br_tensor_sub.json" } }
+  # Two-way map echo loop inhibition: R2R 5 and R2R subscriptions and ROS / loop should match 5
+  - id: "loop"
+    type: "graph"
+    steps:
+      - { step_id: "s", action: "R2R.Demo.TwistSub", params: { topic: "demo/loop", output_file: "/tmp/r2r_br_loop.json" } }
+      - { step_id: "p", action: "R2R.Demo.TwistPub", params: { topic: "demo/loop" } }

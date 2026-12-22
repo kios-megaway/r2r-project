@@ -1,0 +1,2 @@
+# 仅演示客户端用；原语运行时只依赖 R2R SDK + Python 标准库。
+websockets>=10

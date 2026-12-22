@@ -1,0 +1,251 @@
+--- a/io/zenoh-transport/src/common/pipeline.rs
++++ b/io/zenoh-transport/src/common/pipeline.rs
+@@ -22,7 +22,7 @@
+ use std::sync::{Arc, Mutex, MutexGuard};
+ use std::time::Duration;
+ use std::{
+-    sync::atomic::{AtomicBool, AtomicU16, Ordering},
++    sync::atomic::{AtomicBool, Ordering},
+     time::Instant,
+ };
+ use zenoh_buffers::{
+@@ -75,23 +75,18 @@
+ struct StageInOut {
+     n_out_w: Sender<()>,
+     s_out_w: RingBufferWriter<WBatch, RBLEN>,
+-    bytes: Arc<AtomicU16>,
+-    backoff: Arc<AtomicBool>,
+ }
+ 
+ impl StageInOut {
+     #[inline]
+-    fn notify(&self, bytes: BatchSize) {
+-        self.bytes.store(bytes, Ordering::Relaxed);
+-        if !self.backoff.load(Ordering::Relaxed) {
+-            let _ = self.n_out_w.try_send(());
+-        }
++    fn notify(&self) {
++        // Wake even after contention: the writer has released current.
++        let _ = self.n_out_w.try_send(());
+     }
+ 
+     #[inline]
+     fn move_batch(&mut self, batch: WBatch) {
+         let _ = self.s_out_w.push(batch);
+-        self.bytes.store(0, Ordering::Relaxed);
+         let _ = self.n_out_w.try_send(());
+     }
+ }
+@@ -179,10 +174,9 @@
+ 
+         macro_rules! zretok {
+             ($batch:expr) => {{
+-                let bytes = $batch.len();
+                 *c_guard = Some($batch);
+                 drop(c_guard);
+-                self.s_out.notify(bytes);
++                self.s_out.notify();
+                 return true;
+             }};
+         }
+@@ -309,10 +303,9 @@
+ 
+         macro_rules! zretok {
+             ($batch:expr) => {{
+-                let bytes = $batch.len();
+                 *c_guard = Some($batch);
+                 drop(c_guard);
+-                self.s_out.notify(bytes);
++                self.s_out.notify();
+                 return true;
+             }};
+         }
+@@ -348,25 +341,18 @@
+ #[derive(Clone)]
+ struct Backoff {
+     retry_time: NanoSeconds,
+-    last_bytes: BatchSize,
+-    bytes: Arc<AtomicU16>,
+-    backoff: Arc<AtomicBool>,
+ }
+ 
+ impl Backoff {
+-    fn new(bytes: Arc<AtomicU16>, backoff: Arc<AtomicBool>) -> Self {
++    fn new() -> Self {
+         Self {
+             retry_time: 0,
+-            last_bytes: 0,
+-            bytes,
+-            backoff,
+         }
+     }
+ 
+     fn next(&mut self) {
+         if self.retry_time == 0 {
+             self.retry_time = TSLOT;
+-            self.backoff.store(true, Ordering::Relaxed);
+         } else {
+             match self.retry_time.checked_mul(2) {
+                 Some(rt) => {
+@@ -385,7 +371,6 @@
+ 
+     fn stop(&mut self) {
+         self.retry_time = 0;
+-        self.backoff.store(false, Ordering::Relaxed);
+     }
+ }
+ 
+@@ -408,45 +393,20 @@
+     }
+ 
+     fn try_pull_deep(&mut self) -> Pull {
+-        let new_bytes = self.backoff.bytes.load(Ordering::Relaxed);
+-        let old_bytes = self.backoff.last_bytes;
+-        self.backoff.last_bytes = new_bytes;
+-
+-        match new_bytes.cmp(&old_bytes) {
+-            std::cmp::Ordering::Equal => {
+-                // No new bytes have been written on the batch, try to pull
+-                if let Ok(mut g) = self.current.try_lock() {
+-                    // First try to pull from stage OUT
+-                    if let Some(batch) = self.s_out_r.pull() {
+-                        self.backoff.stop();
+-                        return Pull::Some(batch);
+-                    }
+-
+-                    // An incomplete (non-empty) batch is available in the state IN pipeline.
+-                    match g.take() {
+-                        Some(batch) => {
+-                            self.backoff.stop();
+-                            return Pull::Some(batch);
+-                        }
+-                        None => {
+-                            self.backoff.stop();
+-                            return Pull::None;
+-                        }
+-                    }
+-                }
+-                // Go to backoff
+-            }
+-            std::cmp::Ordering::Less => {
+-                // There should be a new batch in Stage OUT
+-                if let Some(batch) = self.s_out_r.pull() {
+-                    self.backoff.stop();
+-                    return Pull::Some(batch);
+-                }
+-                // Go to backoff
+-            }
+-            std::cmp::Ordering::Greater => {
+-                // Go to backoff
+-            }
++        // A writer releases current before notifying. If the batch can be
++        // locked, it is ready to send even when its byte count has increased.
++        // Waiting for a second observation adds a timer tick to short bursts.
++        if let Ok(mut current) = self.current.try_lock() {
++            // Full batches precede the partial batch and must retain ordering.
++            if let Some(batch) = self.s_out_r.pull() {
++                self.backoff.stop();
++                return Pull::Some(batch);
++            }
++            self.backoff.stop();
++            return match current.take() {
++                Some(batch) => Pull::Some(batch),
++                None => Pull::None,
++            };
+         }
+ 
+         // Do backoff
+@@ -546,16 +506,12 @@
+             // This is a SPSC ring buffer
+             let (s_out_w, s_out_r) = RingBuffer::<WBatch, RBLEN>::init();
+             let current = Arc::new(Mutex::new(None));
+-            let bytes = Arc::new(AtomicU16::new(0));
+-            let backoff = Arc::new(AtomicBool::new(false));
+ 
+             stage_in.push(Mutex::new(StageIn {
+                 s_ref: StageInRefill { n_ref_r, s_ref_r },
+                 s_out: StageInOut {
+                     n_out_w: n_out_w.clone(),
+                     s_out_w,
+-                    bytes: bytes.clone(),
+-                    backoff: backoff.clone(),
+                 },
+                 mutex: StageInMutex {
+                     current: current.clone(),
+@@ -569,7 +525,7 @@
+                 s_in: StageOutIn {
+                     s_out_r,
+                     current,
+-                    backoff: Backoff::new(bytes, backoff),
++                    backoff: Backoff::new(),
+                 },
+                 s_ref: StageOutRefill { n_ref_w, s_ref_w },
+             });
+@@ -643,7 +599,7 @@
+ 
+         // Unblock waiting pullers
+         for ig in in_guards.iter_mut() {
+-            ig.s_out.notify(BatchSize::MAX);
++            ig.s_out.notify();
+         }
+     }
+ }
+@@ -763,6 +719,58 @@
+         wait_before_drop: Duration::from_millis(1),
+         backoff: Duration::from_micros(1),
+     };
++
++    #[test]
++    fn r2r_writer_contention_notifies_ready_batch() -> ZResult<()> {
++        let priorities = vec![TransportPriorityTx::make(Bits::from(TransportSn::MAX))?];
++        let (producer, mut consumer) = TransmissionPipeline::make(CONFIG_STREAMED, &priorities);
++        let current = consumer.stage_out[0].s_in.current.clone();
++        let guard = current.lock().unwrap();
++        assert!(matches!(consumer.stage_out[0].try_pull(), Pull::Backoff(_)));
++        drop(guard);
++        producer.stage_in[0].lock().unwrap().s_out.notify();
++        assert!(consumer.n_out_r.try_recv().is_ok());
++        Ok(())
++    }
++
++    #[test]
++    fn r2r_ready_partial_batch_does_not_wait_for_timer() -> ZResult<()> {
++        let priorities = vec![TransportPriorityTx::make(Bits::from(TransportSn::MAX))?];
++        let (producer, mut consumer) = TransmissionPipeline::make(CONFIG_NOT_STREAMED, &priorities);
++        let message: NetworkMessage = Push {
++            wire_expr: "r2r/test".into(),
++            ext_qos: ext::QoSType::new(Priority::Data, CongestionControl::Block, false),
++            ext_tstamp: None,
++            ext_nodeid: ext::NodeIdType::default(),
++            payload: PushBody::Put(Put {
++                timestamp: None,
++                encoding: Encoding::default(),
++                ext_sinfo: None,
++                #[cfg(feature = "shared-memory")]
++                ext_shm: None,
++                ext_attachment: None,
++                ext_unknown: vec![],
++                payload: ZBuf::from(vec![0_u8; 256]),
++            }),
++        }.into();
++        for count in [1, 4, 8] {
++            for _ in 0..count {
++                assert!(producer.push_network_message(message.clone()));
++            }
++            let batch = match consumer.stage_out[0].try_pull() {
++                Pull::Some(batch) => batch,
++                _ => panic!("ready partial batch deferred to a timer"),
++            };
++            let mut reader = batch.as_slice().reader();
++            let decoded: TransportMessage = Zenoh080::new().read(&mut reader).unwrap();
++            match decoded.body {
++                TransportBody::Frame(frame) => assert_eq!(frame.payload.len(), count),
++                _ => panic!("expected a frame"),
++            }
++            consumer.refill(batch, 0);
++        }
++        Ok(())
++    }
+ 
+     #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+     async fn tx_pipeline_flow() -> ZResult<()> {

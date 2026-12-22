@@ -1,0 +1,2 @@
+jobs:
+  - { id: jsvc, task: j_task, trigger: { type: boot }, restart: { on: always } }

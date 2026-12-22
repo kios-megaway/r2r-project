@@ -1,0 +1,27 @@
+node:
+  uuid: "lifecycle_test_node"
+  type: "Workstation"
+
+zenoh:
+  mode: "peer"
+  listen: ["tcp/127.0.0.1:7448"]
+  connect: []
+
+socket:
+  path: "/tmp/r2r_daemon.sock"
+
+manifest: "node_a_manifest.yaml"
+
+tasks:
+  config_path: "test_lifecycle_tasks.yaml"
+
+auction:
+  weights:
+    cost: 0.3
+    semantic: 0.2
+    mobility: 0.2
+    reliability: 0.1
+
+extensions:
+  python_primitive_dir: "../primitives/python"
+  cpp_primitive_dir: "../primitives/cpp"

@@ -1,0 +1,85 @@
+uuid: resident_demo
+morphology:
+  type: TestNode
+capabilities:
+  - id: R2R.Test.CameraStream
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.Test.OperationDriver
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.Test.ResidentAction
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.VLM.Milestone
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.VLM.ResidentMilestone
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.Core.OperationPipeline
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.Test.OperationClient
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.Test.OperationResultObserver
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01
+  - id: R2R.Test.ManualResidentAction
+    implementations:
+      - name: python
+        profiles:
+          - name: default
+            quality: 1.0
+            costs:
+              latency: 0.01
+              energy: 0.01

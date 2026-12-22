@@ -1,0 +1,10 @@
+# Simplified testing: not using sstream connections
+tasks:
+  - id: "simple_test"
+    name: "简单测试"
+    type: "graph"
+    steps:
+      - step_id: "test1"
+        action: "R2R.Test.Marker"
+        params:
+          delay_ms: 100

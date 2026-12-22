@@ -1,0 +1,2 @@
+# Probe is sent dynamically by object_plan, without predefined task.
+tasks: []

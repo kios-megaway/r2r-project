@@ -1,0 +1,5 @@
+# Source archives contain source, not architecture-specific prebuilt libraries.
+/deps/zenoh-c/lib/ export-ignore
+
+# Unified diffs preserve the required context marker on empty lines.
+*.patch whitespace=-blank-at-eol

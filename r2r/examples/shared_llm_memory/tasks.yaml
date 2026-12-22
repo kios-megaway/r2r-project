@@ -1,0 +1,14 @@
+tasks:
+  - id: shared_llm_memory
+    name: 共享 LLM 会话历史
+    services:
+      assistant:
+        primitive: R2R.Example.MemoryChat
+    steps:
+      - step_id: introduce
+        service: assistant
+        request: {text: "My name is Ada."}
+      - step_id: followup
+        service: assistant
+        depends_on: [introduce]
+        request: {text: "What is my name?"}

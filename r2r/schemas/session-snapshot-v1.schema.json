@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R2R execution snapshot",
+  "type": "object",
+  "required": [
+    "session_id",
+    "cursor",
+    "summary",
+    "steps",
+    "structure",
+    "definition",
+    "details"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string"
+    },
+    "cursor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "summary": {
+      "type": "object"
+    },
+    "steps": {
+      "type": "array"
+    },
+    "structure": {
+      "type": "array"
+    },
+    "details": {
+      "type": "array"
+    },
+    "definition": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "debug": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "next_offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "has_more": {
+      "type": "boolean"
+    },
+    "total_steps": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_structure": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_details": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

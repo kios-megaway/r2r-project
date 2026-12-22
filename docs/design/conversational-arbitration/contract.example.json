@@ -1,0 +1,69 @@
+{
+  "schema_version": "r2r.arbitration.contract.v1",
+  "task_id": "reception",
+  "scope_path": "/task",
+  "parent_scope_path": null,
+  "intents": {
+    "drink": {
+      "title": "饮品服务",
+      "description": "为当前访客准备饮品。饮品类型明确且设备就绪后启动。",
+      "slots_schema": {
+        "type": "object",
+        "properties": {
+          "beverage": {
+            "type": "string",
+            "enum": [
+              "water",
+              "coffee"
+            ],
+            "description": "访客选择的饮品"
+          }
+        },
+        "required": [
+          "beverage"
+        ],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "delivered": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "delivered"
+        ],
+        "additionalProperties": false
+      },
+      "transition": {
+        "mode": "insert",
+        "after_success": "resume",
+        "after_failure": "hold"
+      },
+      "resume": {
+        "mode": "after_step"
+      },
+      "allow_new_instance": false,
+      "bindings": [
+        {
+          "role": "robot",
+          "primitive_reference": "R2R.Example.RobotAdapter@1.0.0",
+          "contract_sha256": "f8ec4f14ce329ffc138f546c6add14ee261964152fe66e6ef1c629682fb4d511",
+          "execution": {
+            "side_effects": [
+              "device-motion"
+            ],
+            "idempotent": false,
+            "retry": "never",
+            "cancellation": "controller_confirmed"
+          },
+          "devices": [
+            "robot01.arm"
+          ]
+        }
+      ]
+    }
+  },
+  "contract_sha256": "27d2917cf602ddb15f3e9a51ed86f8d57dd2a67ca7709c39513492f7f483a7bb"
+}

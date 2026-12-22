@@ -1,0 +1,53 @@
+# Deterministic camera/VLA substitutes, not production hardware drivers.
+# All image transport below is Stream; no Blob outputs or image RPC.
+tasks:
+  - id: milestone_visual_gate
+    type: graph
+    steps:
+      - step_id: camera
+        action: R2R.Test.CameraStream
+        background: true
+        params:
+          evidence_dir: /tmp/r2r-milestone-demo
+        outputs:
+          frames: front_camera_stream
+
+      - step_id: grasp
+        action: R2R.Test.StreamAction
+        waits:
+          start: camera
+        inputs:
+          image: front_camera_stream
+        params:
+          evidence_dir: /tmp/r2r-milestone-demo
+          label: action
+          duration_ms: 700
+        milestone:
+          enabled: true
+          inputs:
+            image: front_camera_stream
+          observation:
+            selection: first_after_action
+            settle_ms: 100
+            timeout_ms: 3000
+            max_age_ms: 2000
+          evaluator:
+            # API/model/key use the node-global milestone.json
+            timeout_ms: 15000
+          criteria:
+            - id: marker_visible
+              description: 图像中可以看到绿色标记
+          decision:
+            aggregation: all
+            min_confidence: 0.8
+          on_fail: fail
+          on_uncertain: fail
+          on_error: fail
+
+      - step_id: next
+        action: R2R.Test.StreamAction
+        waits:
+          start: grasp
+        params:
+          evidence_dir: /tmp/r2r-milestone-demo
+          label: next

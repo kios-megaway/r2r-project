@@ -1,0 +1,182 @@
+schema_version: r2r.workflow.v1
+id: reception_events
+input_schema:
+  type: object
+  properties:
+    visitor:
+      type: string
+  required:
+  - visitor
+  additionalProperties: false
+output_schema: &id002
+  type: object
+  properties:
+    visitor:
+      type: string
+    status:
+      type: string
+      enum:
+      - completed
+      - visitor_left
+  required:
+  - visitor
+  - status
+  additionalProperties: false
+steps:
+- id: service
+  type: scope
+  timeout_s: 30
+  steps:
+  - id: to_door
+    type: call
+    capability: navigate
+    inputs:
+      place: entrance
+  - id: door
+    type: parallel
+    mode: all
+    branches:
+    - id: command
+      steps:
+      - id: open_door
+        type: call
+        capability: press_door
+        inputs:
+          visitor: &id001
+            $ref: input.visitor
+      output_schema:
+        type: object
+        properties:
+          completed:
+            type: boolean
+            enum:
+            - true
+        required:
+        - completed
+        additionalProperties: false
+      outputs:
+        $ref: steps.open_door
+    - id: confirm
+      steps:
+      - id: door_state
+        type: wait_event
+        event: door_opened
+        correlation:
+          $ref: input.visitor
+        timeout_s: 5
+        since: run_start
+      output_schema: &id003
+        type: object
+        properties:
+          open:
+            type: boolean
+            enum:
+            - true
+        required:
+        - open
+        additionalProperties: false
+      outputs:
+        $ref: steps.door_state
+  - id: purpose
+    type: call
+    capability: ask_purpose
+    inputs:
+      visitor: *id001
+  - id: to_reception
+    type: call
+    capability: navigate
+    inputs:
+      place: reception
+  - id: visitor_followed
+    type: wait_event
+    event: visitor_at_reception
+    correlation:
+      $ref: input.visitor
+    timeout_s: 5
+  - id: drink
+    type: subflow
+    workflow: drink_dialogue
+    inputs:
+      visitor:
+        $ref: input.visitor
+  - id: choose_drink
+    type: switch
+    value:
+      $ref: steps.drink.choice
+    cases:
+    - equals: coffee
+      steps:
+      - id: coffee
+        type: subflow
+        workflow: coffee_service
+        inputs:
+          visitor: *id001
+    - equals: beverage
+      steps:
+      - id: beverage
+        type: subflow
+        workflow: beverage_service
+        inputs:
+          visitor: *id001
+    - equals: none
+      steps: []
+    default:
+    - id: clarify_drink
+      type: call
+      capability: clarify
+      inputs:
+        visitor: *id001
+  - id: showroom
+    type: call
+    capability: tour
+    inputs:
+      visitor: *id001
+      purpose:
+        $ref: steps.purpose.purpose
+  - id: return
+    type: call
+    capability: navigate
+    inputs:
+      place: reception
+  output_schema: *id002
+  outputs:
+    visitor:
+      $ref: input.visitor
+    status: completed
+  interrupt:
+    event: visitor_left
+    correlation:
+      $ref: input.visitor
+  on_interrupt:
+    steps: []
+    outputs:
+      visitor:
+        $ref: input.visitor
+      status: visitor_left
+outputs:
+  $ref: steps.service
+events:
+  visitor_arrived:
+    type: object
+    properties:
+      visitor:
+        type: string
+    required:
+    - visitor
+    additionalProperties: false
+  door_opened: *id003
+  visitor_at_reception:
+    type: object
+    properties:
+      arrived:
+        type: boolean
+        enum:
+        - true
+    required:
+    - arrived
+    additionalProperties: false
+  visitor_left:
+    type: object
+    properties: {}
+    required: []
+    additionalProperties: false

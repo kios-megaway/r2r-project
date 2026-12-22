@@ -1,0 +1,11 @@
+tasks:
+  - id: policy_service
+    name: 同一原语以服务方式调用
+    services:
+      policy:
+        primitive: R2R.Example.ConfigurableModel
+    steps:
+      - step_id: predict
+        service: policy
+        request:
+          value: 5

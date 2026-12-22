@@ -1,0 +1,185 @@
+schema_version: r2r.capabilities.v1
+capabilities:
+  navigate:
+    input_schema:
+      type: object
+      properties:
+        place:
+          type: string
+      required:
+      - place
+      additionalProperties: false
+    output_schema:
+      type: object
+      properties:
+        arrived:
+          type: boolean
+          enum:
+          - true
+      required:
+      - arrived
+      additionalProperties: false
+  ask_purpose:
+    input_schema:
+      type: object
+      properties:
+        visitor:
+          type: string
+      required:
+      - visitor
+      additionalProperties: false
+    output_schema:
+      type: object
+      properties:
+        purpose:
+          type: string
+      required:
+      - purpose
+      additionalProperties: false
+  ask_drink:
+    input_schema:
+      type: object
+      properties:
+        visitor:
+          type: string
+        scenario_choice:
+          type: string
+          enum:
+          - coffee
+          - beverage
+          - none
+          - unclear
+      required:
+      - visitor
+      - scenario_choice
+      additionalProperties: false
+    output_schema:
+      type: object
+      properties:
+        choice:
+          type: string
+          enum:
+          - coffee
+          - beverage
+          - none
+          - unclear
+      required:
+      - choice
+      additionalProperties: false
+  press_door:
+    input_schema:
+      type: object
+      properties:
+        visitor:
+          type: string
+      required:
+      - visitor
+      additionalProperties: false
+    output_schema:
+      type: object
+      properties:
+        completed:
+          type: boolean
+          enum:
+          - true
+      required:
+      - completed
+      additionalProperties: false
+  make_coffee:
+    input_schema:
+      type: object
+      properties:
+        visitor:
+          type: string
+      required:
+      - visitor
+      additionalProperties: false
+    output_schema:
+      type: object
+      properties:
+        completed:
+          type: boolean
+          enum:
+          - true
+      required:
+      - completed
+      additionalProperties: false
+  fetch_beverage:
+    input_schema:
+      type: object
+      properties:
+        visitor:
+          type: string
+      required:
+      - visitor
+      additionalProperties: false
+    output_schema:
+      type: object
+      properties:
+        completed:
+          type: boolean
+          enum:
+          - true
+      required:
+      - completed
+      additionalProperties: false
+  deliver:
+    input_schema:
+      type: object
+      properties:
+        visitor:
+          type: string
+      required:
+      - visitor
+      additionalProperties: false
+    output_schema:
+      type: object
+      properties:
+        completed:
+          type: boolean
+          enum:
+          - true
+      required:
+      - completed
+      additionalProperties: false
+  tour:
+    input_schema:
+      type: object
+      properties:
+        visitor:
+          type: string
+        purpose:
+          type: string
+      required:
+      - visitor
+      - purpose
+      additionalProperties: false
+    output_schema:
+      type: object
+      properties:
+        completed:
+          type: boolean
+          enum:
+          - true
+      required:
+      - completed
+      additionalProperties: false
+  clarify:
+    input_schema:
+      type: object
+      properties:
+        visitor:
+          type: string
+      required:
+      - visitor
+      additionalProperties: false
+    output_schema:
+      type: object
+      properties:
+        completed:
+          type: boolean
+          enum:
+          - true
+      required:
+      - completed
+      additionalProperties: false

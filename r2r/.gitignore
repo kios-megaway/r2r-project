@@ -1,0 +1,114 @@
+# R2R Core - Git Ignore
+
+# ============================================================================
+# 构建产物
+# ============================================================================
+build/
+build-e2e/
+build-release/
+*.o
+*.a
+*.so
+*.dylib
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+*.cmake
+!CMakeLists.txt
+!cpp_sdk/cmake/R2RPrimitiveSDKConfig.cmake
+!cpp_sdk/cmake/R2RBundleRuntime.cmake
+!deps/zenoh-cpp/lib/cmake/zenohcxx/*.cmake
+
+# ============================================================================
+# Python
+# ============================================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ============================================================================
+# 编辑器 / IDE
+# ============================================================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ============================================================================
+# 日志与临时产物
+# ============================================================================
+*.log
+logs/
+
+# ============================================================================
+# 备份文件（历史遗留，不入版本控制）
+# ============================================================================
+*.backup
+*.bak
+config/r2r_config_backup.yaml
+
+# ============================================================================
+# 路径修复遗留的自引用符号链接
+# 两者都最终解析回 r2r/primitives/python 自身，会造成目录遍历死循环
+#   primitives/python/python -> ../../primitives/python
+#   r2r/primitives/python    -> ../../primitives/python
+# ============================================================================
+primitives/python/python
+r2r/primitives/python
+
+# E2E 脚本生成的临时配置
+config/.e2e_generated.yaml
+config/.cancel_e2e_generated.yaml
+config/.e2e_kill_worker.yaml
+config/.e2e_relay_generated.yaml
+
+# 分发包产物。压缩包约 114M，不进版本库；用 packaging/build_dist.sh 重新生成
+dist/
+
+# 命名环境的 venv（③a/③b）。每个约百 MB、数千文件、含解释器副本与三方包二进制，
+# 不进版本库；用 `r2r env create` 或手动 python -m venv 重新生成
+venvs/
+
+# pytest
+.pytest_cache/
+
+# Standalone Python SDK packaging outputs
+python_sdk/build/
+python_sdk/*.egg-info/
+
+# Local credentials, CTest state and optional model binaries are not source releases.
+/certs/
+Testing/
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+*.onnx
+*.pt
+*.pth
+*.safetensors
+workspaces/**/assets/bus-320.jpg
+
+# Generated node configurations and retired local test runners
+/config/.*.yaml
+/config/*.local.yaml
+/config/*.local.yml
+/run_all_tests.sh
+/run_all_tests_complete.sh
+!.env.example
+!.env.sample
+
+# Local interaction gateway state and credentials
+*.tokens.json
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Persistent dependency builds and verification output
+/artifacts/
+/.local/

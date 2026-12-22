@@ -1,0 +1,11 @@
+id: R2R.Example.ResourceInference__demo
+version: 0.1.0
+author: demo
+summary: Generic resource lifecycle and model switching (deterministic mock)
+assets:
+  - assets/general/weights.json
+  - assets/general/config.json
+  - assets/precision/weights.json
+  - assets/precision/config.json
+  - assets/calibration.json
+dependencies: []

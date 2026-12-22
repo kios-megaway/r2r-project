@@ -1,0 +1,27 @@
+# Relative paths are resolved from this file's directory.
+node:
+  manifest_path: manifest.example.yaml
+  log_level: info
+network:
+  interface_ip: 127.0.0.1
+  zenoh:
+    mode: peer
+    listen: ["tcp/127.0.0.1:7447"]
+    connect: []
+  visualization:
+    host: 127.0.0.1
+    port: 30928
+tasks:
+  config_path: tasks.example.yaml
+  journal_dir: ../.local/run/sessions
+extensions:
+  # worker_cpu_cores: [1, 2, 3]  # Optional, use CPU IDs available on this host.
+  python_primitive_dir: ../r2r/primitives/python
+  cpp_primitive_dir: ../r2r/primitives/cpp
+security:
+  local_auth: true
+time_sync:
+  enabled: false
+daemon:
+  # cpu_cores: [0]  # Optional, independent from the Worker allocation.
+  socket_path: /tmp/r2r-workspace.sock

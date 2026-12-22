@@ -1,0 +1,18 @@
+tasks:
+  # Test type: Any wildcard
+  - id: "test_type_any"
+    type: "graph"
+    description: "Test that type: Any wildcard matches any node type"
+    roles:
+      - id: "worker"
+        requirements: { "type": "Any" }  # 通配符，应匹配任何类型的节点
+    steps:
+      - step_id: "mark_any"
+        role: "worker"
+        action: "R2R.Test.Marker"
+        params:
+          marker_file: "/tmp/r2r_test_type_any.json"
+          step_id: "mark_any"
+          data:
+            test: "type_any_wildcard"
+            message: "Should work with Any type"

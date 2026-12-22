@@ -1,0 +1,57 @@
+tasks:
+- id: peer_reception
+  graph_version: 2
+  arbitrators:
+    reception:
+      primitive: R2R.Core.ConversationalArbiter@0.1.0
+      params:
+        model:
+          endpoint: https://model.example/v1/chat/completions
+          model: receptionist
+          api_key_env: ROBOT_MODEL_API_KEY
+          stream: true
+    guide:
+      primitive: R2R.Core.ConversationalArbiter@0.1.0
+      params:
+        model:
+          endpoint: https://model.example/v1/chat/completions
+          model: guide
+          api_key_env: ROBOT_MODEL_API_KEY
+          stream: true
+  services:
+    robot:
+      primitive: R2R.Example.ReceptionActivity@0.1.0
+  steps:
+  - step_id: drink
+    arbiter: reception
+    description: 确认访客选择的饮品
+    slots:
+      beverage:
+        type: string
+        enum:
+        - water
+        - coffee
+        required: true
+    service: robot
+    request:
+      operation: ask_drink
+      slots: ${context.intent.slots}
+  - step_id: introduce
+    arbiter: guide
+    description: 使用 Mock 服务介绍公司
+    service: robot
+    request:
+      operation: introduce
+  data_sources:
+    speech:
+      type: r2r_msgs/msg/Prompt
+      external: input
+      target: arbitrators.reception
+    reply:
+      type: r2r_msgs/msg/Json
+      external: output
+      target: arbitration
+    guide_request:
+      type: r2r_msgs/msg/Prompt
+      external: input
+      target: arbitrators.guide

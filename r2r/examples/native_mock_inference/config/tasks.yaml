@@ -1,0 +1,34 @@
+tasks:
+  - id: native_mock_batch
+    type: graph
+    steps:
+      - step_id: first_batch
+        action: R2R.Example.NativeMockInference
+        preload: {model_id: mock-detector-v1, seed: 7, load_delay_ms: 50}
+        params: {request_id: batch-1, batch_size: 3, score_threshold: 0.5, return_blob: true}
+      - step_id: second_batch
+        action: R2R.Example.NativeMockInference
+        depends_on: first_batch
+        params: {request_id: batch-2, batch_size: 2, score_threshold: 0.8}
+      - step_id: statistics
+        action: R2R.Example.NativeMockInference
+        depends_on: second_batch
+        params: {action: stats}
+  - id: native_mock_cancel
+    type: graph
+    steps:
+      - step_id: slow_batch
+        action: R2R.Example.NativeMockInference
+        params: {request_id: cancel-demo, batch_size: 128, frame_delay_ms: 100}
+  - id: native_mock_blob
+    type: graph
+    steps:
+      - step_id: generate_report
+        action: R2R.Example.NativeMockInference
+        params: {request_id: blob-producer, batch_size: 1, return_blob: true}
+        outputs: {report: binary_frame}
+      - step_id: infer_from_blob
+        depends_on: generate_report  # RPC Blob is available after the producer completes.
+        action: R2R.Example.NativeMockInference
+        params: {request_id: blob-consumer, source: blob, batch_size: 1}
+        inputs: {frame: binary_frame}

@@ -1,0 +1,110 @@
+# blob-by-port route validation task (dependent on waits, no obsolete depends_on)
+#
+# blob Passes along the dependency edge: Consumer waits automatically receive output_blobs when successful upstream.
+# - Blob_port_test: Phase 1/2, upstream, consumer press source_port.
+# - Blob_port_multi_test: Phase 2, multiple upstream, with the expectation that the port will not be marked below 0, which will prove location by port.
+# - blob_port_translate_test: Stage 3, object form inputs/outputs trigger pass4 log path sheet,
+#   Consumer uses the self-declared input port name weights, translates the upstream output port.
+tasks:
+  - id: "blob_port_test"
+    name: "blob source_port 端到端保真验证"
+    type: "graph"
+    roles:
+      - id: "node_a"
+        requirements:
+          type: "Humanoid"
+
+    steps:
+      - step_id: "producer"
+        role: "node_a"
+        action: "R2R.Test.BlobPortProducer"
+        params:
+          port: "model"
+          size: 64
+
+      - step_id: "consumer"
+        role: "node_a"
+        action: "R2R.Test.BlobPortConsumer"
+        waits:
+          start: "producer"
+        params:
+          marker_file: "/tmp/r2r_blob_port_consumer.json"
+          expect_port: "model"
+
+  # Multi-upstream scenario: two producers like Consumer, expecting port config(producer2) not to be down 0, but to be able to get a new one.
+  # Supports that you can get_blob(port=) by the endpoint instead of by location.
+  - id: "blob_port_multi_test"
+    name: "blob 多上游按端口取验证"
+    type: "graph"
+    roles:
+      - id: "node_a"
+        requirements:
+          type: "Humanoid"
+
+    steps:
+      - step_id: "producer_model"
+        role: "node_a"
+        action: "R2R.Test.BlobPortProducer"
+        params:
+          port: "model"
+          size: 64
+
+      - step_id: "producer_config"
+        role: "node_a"
+        action: "R2R.Test.BlobPortProducer2"
+        params:
+          port: "config"
+          size: 128
+
+      - step_id: "consumer"
+        role: "node_a"
+        action: "R2R.Test.BlobPortConsumer"
+        waits:
+          start:
+            and: ["producer_model", "producer_config"]
+        params:
+          marker_file: "/tmp/r2r_blob_port_multi.json"
+          expect_port: "config"
+
+  # Phase 3: Port translation. Object form inputs/outputs create rpc port connection, trigger Pass4 records
+  # __blob_routes. Consumers use** their ** input port name weights to translate to upstream
+  # Port config. Multi-upstream: weights corresponding to blob (config, 128B) is not indicated as 0 (model in front).
+  - id: "blob_port_translate_test"
+    name: "blob 端口翻译验证（消费者用自己的输入端口名）"
+    type: "graph"
+    roles:
+      - id: "node_a"
+        requirements:
+          type: "Humanoid"
+
+    steps:
+      - step_id: "producer_model"
+        role: "node_a"
+        action: "R2R.Test.BlobPortProducer"
+        params:
+          port: "model"
+          size: 64
+        outputs:
+          model: "model_link"
+
+      - step_id: "producer_config"
+        role: "node_a"
+        action: "R2R.Test.BlobPortProducer2"
+        params:
+          port: "config"
+          size: 128
+        outputs:
+          config: "cfg_link"
+
+      - step_id: "consumer"
+        role: "node_a"
+        action: "R2R.Test.BlobPortConsumer3"
+        waits:
+          start:
+            and: ["producer_model", "producer_config"]
+        inputs:
+          weights: "cfg_link"
+        params:
+          marker_file: "/tmp/r2r_blob_port3.json"
+          input_port: "weights"
+          expect_source_port: "config"

@@ -1,0 +1,40 @@
+tasks:
+  - name: interruptible_reception
+    description: 访客离开时停止当前动作，确认停止后进入收尾分支
+    steps:
+      - step_id: reception
+        interrupt:
+          when: departure.match
+          timeout_ms: 2000
+        observe:
+          - step_id: departure
+            sources:
+              visitor:
+                signal: camera.state
+                field: present
+                max_age_ms: 2000
+            rule:
+              not: visitor
+            stable_ms: 30
+            timeout_ms: 10000
+        steps:
+          - step_id: camera
+            action: R2R.Example.VisitorState
+            params: {hold_ms: 1500}
+            stop_confirmation: return
+          - step_id: move
+            action: R2R.Example.InterruptibleAction
+            waits: {start: camera.state}
+            params: {duration_ms: 5000, stop_delay_ms: 200}
+          - step_id: serve
+            action: R2R.Example.InterruptibleAction
+            depends_on: move
+            params: {duration_ms: 100}
+      - step_id: finish_interrupted
+        action: R2R.Example.InterruptibleAction
+        waits: {start: reception.interrupted}
+        params: {duration_ms: 10}
+      - step_id: finish_completed
+        action: R2R.Example.InterruptibleAction
+        waits: {start: reception.completed}
+        params: {duration_ms: 10}

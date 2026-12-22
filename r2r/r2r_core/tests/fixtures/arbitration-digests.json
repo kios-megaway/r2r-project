@@ -1,0 +1,55 @@
+[
+  {
+    "value": {},
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+    "value": {
+      "a": 1,
+      "\u4e2d": "\u6587"
+    },
+    "sha256": "0ef39b2cbdb80147e050ece2cf1c46c8ba7926128fa5027842617c9f1cd5ea15"
+  },
+  {
+    "value": {
+      "x": 1.0,
+      "cost": 0.1
+    },
+    "sha256": "cc211c56c10216fab043fcc6ff53876aef29d938f5076aebd96317c477bb9890"
+  },
+  {
+    "value": {
+      "x": -0.0,
+      "tiny": 1e-07,
+      "small": 1e-05,
+      "large": 1e+20
+    },
+    "sha256": "1ca1268a0d1dbcb4dea95e97c6cbaa70edcc21ce8c4852532d923033d827bd34"
+  },
+  {
+    "value": {
+      "limits": [
+        2.2250738585072014e-308,
+        5e-324,
+        1.7976931348623157e+308
+      ]
+    },
+    "sha256": "2fdf990ef315c966f6768d5da1e5d6bcb2891e092e21cc66b2457dd11c0d4145"
+  },
+  {
+    "value": {
+      "id": [
+        "\u00e9",
+        "\ud83d\ude00",
+        "\n"
+      ]
+    },
+    "sha256": "c21b7e6a6da232cc383d0f7df10c9933ff8db7b7e69604031af1c95f02129105"
+  },
+  {
+    "value": {
+      "large_int": 18446744073709551615
+    },
+    "sha256": "74295c00b75a517177e96b3a8ff63c678f0d375238dacd7bab6b1f49e59f0edc"
+  }
+]

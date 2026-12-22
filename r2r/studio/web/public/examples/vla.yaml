@@ -1,0 +1,69 @@
+tasks:
+  - id: vla_once
+    name: 三路相机与关节的 VLA 普通调用
+    input:
+      data_dir: /tmp/r2r-vla-demo
+      instruction: 抓取红色杯子
+    steps:
+      - step_id: capture
+        action: R2R.Example.Observation
+        params:
+          data_dir: {from: input.data_dir}
+          instruction: {from: input.instruction}
+      - step_id: infer
+        action: R2R.Example.VLA
+        params:
+          data_dir: {from: input.data_dir}
+          weights: mock-grasp-v1
+          front_image: {from: steps.capture.result.front_image}
+          left_wrist_image: {from: steps.capture.result.left_wrist_image}
+          right_wrist_image: {from: steps.capture.result.right_wrist_image}
+          joints: {from: steps.capture.result.joints}
+          sample_id: {from: steps.capture.result.sample_id}
+          clock_domain: {from: steps.capture.result.clock_domain}
+          instruction: {from: steps.capture.result.instruction}
+      - step_id: move
+        action: R2R.Example.JointWrite
+        devices: [robot01.arm]
+        params:
+          data_dir: {from: input.data_dir}
+          sample_id: {from: steps.infer.result.command.sample_id}
+          observed_ns: {from: steps.infer.result.command.observed_ns}
+          targets: {from: steps.infer.result.command.targets}
+
+  - id: vla_services
+    name: 相同原语以服务模式执行两轮 VLA
+    input:
+      data_dir: /tmp/r2r-vla-demo
+      instruction: 抓取红色杯子
+    services:
+      sensors:
+        primitive: R2R.Example.Observation
+        params:
+          data_dir: {from: input.data_dir}
+      policy:
+        primitive: R2R.Example.VLA
+        params:
+          data_dir: {from: input.data_dir}
+          weights: mock-grasp-v1
+      arm:
+        primitive: R2R.Example.JointWrite
+        params:
+          data_dir: {from: input.data_dir}
+    steps:
+      - step_id: grasp
+        repeat: 2
+        steps:
+          - step_id: capture
+            service: sensors
+            request:
+              instruction: {from: input.instruction}
+          - step_id: infer
+            service: policy
+            request: {from: steps.capture.result}
+            request_timeout_ms: 5000
+          - step_id: move
+            service: arm
+            devices: [robot01.arm]
+            request: {from: steps.infer.result.command}
+            request_timeout_ms: 5000

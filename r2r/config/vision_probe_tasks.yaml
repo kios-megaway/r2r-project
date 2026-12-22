@@ -1,0 +1,12 @@
+tasks:
+  - id: "vision_probe_task"
+    type: "graph"
+    description: "跑 Vision.Probe，验证命名环境路由到 py311 worker + venv"
+    roles:
+      - id: "worker"
+        requirements: { "type": "Humanoid" }
+    steps:
+      - step_id: "probe"
+        role: "worker"
+        action: "R2R.Vision.Probe"
+        params: {}

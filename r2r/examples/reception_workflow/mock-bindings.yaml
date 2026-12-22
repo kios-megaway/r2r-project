@@ -1,0 +1,57 @@
+schema_version: r2r.workflow.bindings.v1
+capabilities:
+  navigate:
+    adapter: mock
+    config:
+      output:
+        arrived: true
+  ask_purpose:
+    adapter: mock
+    config:
+      output:
+        purpose: 参观
+  ask_drink:
+    adapter: mock
+    config:
+      output:
+        choice:
+          $ref: input.scenario_choice
+  press_door:
+    adapter: mock
+    config:
+      output:
+        completed: true
+      resources:
+        policy: press_door_policy@1
+        robot_config: shared_robot_config@1
+  make_coffee:
+    adapter: mock
+    config:
+      output:
+        completed: true
+      resources:
+        policy: make_coffee_policy@1
+        robot_config: shared_robot_config@1
+  fetch_beverage:
+    adapter: mock
+    config:
+      output:
+        completed: true
+      resources:
+        policy: fetch_beverage_policy@1
+        robot_config: shared_robot_config@1
+  deliver:
+    adapter: mock
+    config:
+      output:
+        completed: true
+  tour:
+    adapter: mock
+    config:
+      output:
+        completed: true
+  clarify:
+    adapter: mock
+    config:
+      output:
+        completed: true

@@ -1,0 +1,23 @@
+# R2R Project List (maintained by `r2r project ').
+name: "migration_demo"
+created_at: "2026-09-10T00:17:05"
+r2r_version: ""
+
+# Path of the components relative to the project roots
+config: "config/node.yaml"
+manifest: "config/manifest.yaml"
+tasks: "config/tasks.yaml"
+primitives: "primitives/python"
+
+# Node Identity and Network
+node_uuid: "migration_demo_node"
+morphology: "Humanoid"
+interface_ip: "127.0.0.1"
+zenoh_port: 7447
+vis_port: 30928
+socket_path: ""
+
+# Named Environment (recreated with this during migration)
+environments:
+  - name: "compute"
+    python: "3.11"
