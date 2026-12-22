@@ -14,10 +14,10 @@ Use the [English developer handbook](docs/en/developer-guide/README.md) for the 
 
 ## Obtain the source
 
-This is the **0.8.0 release candidate source**. Copy the clone URL from the GitHub repository's **Code** menu and set `REPOSITORY_URL` to it before running:
+Clone the **0.8.0 release candidate** from [GitHub](https://github.com/kios-megaway/r2r-project):
 
 ```bash
-git clone --branch main "$REPOSITORY_URL" 0.8.0-rc
+git clone --branch main https://github.com/kios-megaway/r2r-project.git 0.8.0-rc
 cd 0.8.0-rc
 cat r2r/VERSION
 ```

@@ -8,10 +8,10 @@ R2R（Robot-to-Robot）是面向机器人应用的分布式任务运行时。开
 
 ## 代码获取
 
-这是 **0.8.0 候选版源码**。从 GitHub 仓库的 **Code** 菜单复制克隆地址，赋给变量 `REPOSITORY_URL` 后执行：
+从 [GitHub 仓库](https://github.com/kios-megaway/r2r-project) 克隆 **0.8.0 候选版源码**：
 
 ```bash
-git clone --branch main "$REPOSITORY_URL" 0.8.0-rc
+git clone --branch main https://github.com/kios-megaway/r2r-project.git 0.8.0-rc
 cd 0.8.0-rc
 cat r2r/VERSION
 ```
